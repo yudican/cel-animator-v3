@@ -9,7 +9,8 @@
 // klik pilih, drag geser, handle pojok kanan-bawah resize (Shift =
 // proporsional). Preview saja — render final tetap di compose.py.
 import { useCallback, useEffect, useRef, useState } from "react";
-import { actorLayer, actorMotion, actorMouth, backgroundLayer, categoryOf, layerVisibleAt, legacyFace, speakerAt, type Scene, type SceneLayer } from "@/lib/scene";
+import { actorLayer, actorMotion, actorMouth, backgroundLayer, categoryOf, ibFor, layerVisibleAt, legacyFace, poseCelFor, speakerAt, type Scene, type SceneLayer } from "@/lib/scene";
+import { heldFrame } from "@/lib/poses";
 
 const SCALE = 0.5;
 const CW = 960;
@@ -34,7 +35,10 @@ interface Props {
 export default function StageCanvas({ scene, frame, selectedId, onSelect, onChangeLayer, explode = 0, rotate = 0, onRotate, showSubtitle = true }: Props) {
   const cvRef = useRef<HTMLCanvasElement>(null);
   const imagesRef = useRef(new Map<string, HTMLImageElement>());
-  const [, setLoadedTick] = useState(0);
+  // Tick ini HARUS dipakai (lihat draw): gambar dimuat async; setiap
+  // gambar yang selesai memicu draw ulang — tanpanya canvas tetap hitam
+  // sampai frame berubah (bug viewer hitam saat load/ganti scene).
+  const [loadedTick, setLoadedTick] = useState(0);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const dragRef = useRef<null | {
     mode: "move" | "resize" | "rotate";
@@ -66,6 +70,21 @@ export default function StageCanvas({ scene, frame, selectedId, onSelect, onChan
     if (bg?.variant) paths.add(bg.variant);
     if (scene.mouth_parts) for (const p of Object.values(scene.mouth_parts)) if (p) paths.add(p);
     if (scene.eye_parts) for (const p of Object.values(scene.eye_parts)) paths.add(p);
+    // Cel pose (scene.poses): file + part wajah layer sumber tiap pose.
+    if (scene.poses) {
+      for (const perActor of Object.values(scene.poses)) {
+        for (const layerId of Object.values(perActor)) {
+          const src = scene.layers.find((x) => x.id === layerId);
+          if (!src) continue;
+          paths.add(src.file);
+          if (src.face) {
+            for (const p of [src.face.mouth_closed, src.face.mouth_half, src.face.mouth_open, src.face.eye_L_closed, src.face.eye_R_closed]) {
+              if (p) paths.add(p);
+            }
+          }
+        }
+      }
+    }
     let alive = true;
     const loaders = [...paths].map(
       (p) =>
@@ -97,8 +116,11 @@ export default function StageCanvas({ scene, frame, selectedId, onSelect, onChan
     ctx.clearRect(0, 0, CW, CH);
     ctx.fillStyle = "#000";
     ctx.fillRect(0, 0, CW, CH);
-    const t = frame / scene.fps;
-    const ts = scene.timesheet[frame] ?? {
+    // ON-TWOS (ala Manzai): gambar (pose/mulut/kedip) dibaca dari frame
+    // genap ke bawah — tiap gambar unik ditahan 2 frame.
+    const held = heldFrame(frame);
+    const t = held / scene.fps;
+    const ts = scene.timesheet[held] ?? {
       mouth: 0,
       eyes_closed: false,
       cam: { zoom: 1, pan_x: 0, pan_y: 0 },
@@ -118,13 +140,21 @@ export default function StageCanvas({ scene, frame, selectedId, onSelect, onChan
     const grade = scene.grade;
     for (let depth = 0; depth < layers.length; depth++) {
       const l = layers[depth];
-      const im = imagesRef.current.get(l.file);
+      let im = imagesRef.current.get(l.file);
       if (!im) continue;
       const { ox, oy, s } = explodeOffset(depth);
       const r = { x: l.x * SCALE + ox, y: l.y * SCALE + oy, w: l.w * SCALE * s, h: l.h * SCALE * s };
       let dx = r.x;
       let dy = r.y;
       const cat = categoryOf(l);
+      // POSE per segmen (ala Manzai): cel aktor diganti sesuai pose frame
+      // ini — file + anchor wajah dari layer sumber pose itu, digambar di
+      // rect layer yang sama (offset tiap pose tetap).
+      const cel = cat === "actor" ? poseCelFor(scene, l, ts) : null;
+      if (cel) {
+        const celIm = imagesRef.current.get(cel.file);
+        if (celIm) im = celIm;
+      }
       // Filter shooting: grade (tokoh) + hue pakaian — sama seperti compose.py.
       const filters: string[] = [];
       if (cat === "actor" && grade) {
@@ -141,20 +171,27 @@ export default function StageCanvas({ scene, frame, selectedId, onSelect, onChan
           : ts.mouth > 0;
         const motion = actorMotion(l.id, t, speaking);
         const mouthVal = actorMouth(scene, l, ts);
-        const sc = (l.h * s * motion.pulse) / im.height;
+        // IN-BETWEEN (fallback transform): 4 frame pertama pose baru,
+        // cel baru "settle" — membesar 5% -> 100%, turun 8px -> 0,
+        // miring 2° -> 0. Bila file ib ada, cel-nya yang dipakai (lihat cel).
+        const ibInfo = ibFor(l, ts);
+        const settle = ibInfo ? 1 - ibInfo.p : 0;
+        const pulse = motion.pulse * (1 + 0.05 * settle);
+        const sc = (l.h * s * pulse) / im.height;
         const w = im.width * sc;
-        const hh = l.h * SCALE * s * motion.pulse;
+        const hh = l.h * SCALE * s * pulse;
         const dx = r.x + (r.w - w) / 2 + motion.sway_x * SCALE;
         // Kaki tetap menapak: top dihitung dari bawah.
-        const top = r.y + (l.h * SCALE * s - hh) + (ts.breath_y || 0) * SCALE;
+        const top = r.y + (l.h * SCALE * s - hh) + (ts.breath_y || 0) * SCALE + 8 * settle * SCALE;
         const cxA = dx + w / 2;
         const cyA = top + hh / 2;
         ctx.save();
         ctx.translate(cxA, cyA);
-        if (!exploded) ctx.rotate((motion.tilt * Math.PI) / 180);
+        if (!exploded) ctx.rotate(((motion.tilt + 2 * settle) * Math.PI) / 180);
         ctx.drawImage(im, -w / 2, -hh / 2, w, hh);
-        // part mulut/mata per aktor (layer.face, atau legacy scene-level)
-        const face = l.face ?? legacyFace(scene);
+        // part mulut/mata per aktor — anchor wajah ikut bersama cel pose
+        // (cel.face), bukan anchor layer ini.
+        const face = cel?.face ?? l.face ?? legacyFace(scene);
         if (face) {
           const place = (path: string | null | undefined, box: [number, number, number, number]) => {
             if (!path) return;
@@ -186,7 +223,8 @@ export default function StageCanvas({ scene, frame, selectedId, onSelect, onChan
         ctx.lineWidth = l.id === selectedId ? 2.5 : 1.5;
         ctx.strokeRect(r.x, r.y, r.w, r.h);
         if (exploded || l.id === hoveredId || l.id === selectedId) {
-          const label = `${l.id} · ${cat === "background" ? "Background" : cat === "actor" ? "Aktor" : "Aset"}`;
+          const poseTag = cel && l.speaker ? ` · ${ts.poses?.[l.speaker.toLowerCase()] ?? "key"}` : "";
+          const label = `${l.id}${poseTag} · ${cat === "background" ? "Background" : cat === "actor" ? "Aktor" : "Aset"}`;
           ctx.font = "bold 13px system-ui, sans-serif";
           const tw = ctx.measureText(label).width;
           const lx = Math.max(2, Math.min(CW - tw - 14, r.x));
@@ -216,7 +254,7 @@ export default function StageCanvas({ scene, frame, selectedId, onSelect, onChan
         ctx.fillText(sub.text, CW / 2, CH - 26);
       }
     }
-  }, [scene, frame, selectedId, hoveredId, explode, rotate, showSubtitle]);
+  }, [scene, frame, selectedId, hoveredId, explode, rotate, showSubtitle, loadedTick]);
 
   useEffect(() => {
     draw();

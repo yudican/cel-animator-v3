@@ -20,6 +20,11 @@ import sys
 
 from PIL import Image, ImageDraw, ImageEnhance, ImageFont
 
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+
+from poses import classify_pose, held_frame  # noqa: E402  (cerminan src/lib/poses.ts)
+
 W, H = 1920, 1080
 
 
@@ -85,6 +90,42 @@ def actor_mouth(layer, dialogue, ts):
         return ts["mouth"]
     cur = speaker_at(dialogue, ts["t"])
     return ts["mouth"] if cur is not None and cur == str(sp).lower() else 0
+
+
+def pose_at(scene, t, speaker):
+    """Pose satu tokoh pada detik t: dari timesheet frame (hold on-twos),
+    atau diturunkan dari segmen dialog (klasifikasi kalimat) bila scene
+    lama belum punya field poses."""
+    fps = scene["fps"]
+    idx = min(len(scene["timesheet"]) - 1, max(0, held_frame(int(t * fps))))
+    ts = scene["timesheet"][idx]
+    poses = ts.get("poses") or {}
+    if str(speaker).lower() in poses:
+        return poses[str(speaker).lower()]
+    for d in scene.get("dialogue") or []:
+        if d["start"] <= t < d["end"] and str(d["speaker"]).lower() == str(speaker).lower():
+            return d.get("pose") or classify_pose(d.get("text", ""))
+    return "key"
+
+
+def pose_cel(scene, layer, ts):
+    """Cel (file + anchor wajah) untuk layer aktor ini pada frame ts,
+    dari scene.poses. None = tidak ada pemetaan, pakai file+face layer
+    sendiri. Anchor wajah ikut bersama file sumber — ganti pose tidak
+    menggeser mulut/mata."""
+    sp = layer.get("speaker")
+    if not sp:
+        return None
+    sp = str(sp).lower()
+    poses = ts.get("poses") or {}
+    pose = poses.get(sp) or pose_at(scene, ts["t"], sp)
+    source_id = (scene.get("poses") or {}).get(sp, {}).get(pose)
+    if not source_id or source_id == layer["id"]:
+        return None
+    for x in scene["layers"]:
+        if x["id"] == source_id:
+            return {"file": x["file"], "face": x.get("face")}
+    return None
 
 
 def _layer_phase(layer_id):
@@ -155,8 +196,12 @@ class Composer:
 
     def render_actor(self, l, ts, t, grade):
         """Satu layer aktor -> gambar RGBA siap tempel (sudah termasuk part
-        mulut/mata + micro-motion). Mengembalikan (gambar, x, y)."""
-        char_img = self.img(l["file"])  # sudah crop ke bbox orang
+        mulut/mata + micro-motion). Mengembalikan (gambar, x, y).
+        Cel dasar diganti sesuai pose frame ini (scene.poses); anchor
+        wajah ikut bersama cel sumber."""
+        cel = pose_cel(self.scene, l, ts)
+        img_file = cel["file"] if cel else l["file"]
+        char_img = self.img(img_file)
         char_img = apply_grade(char_img, grade)
         actor_hue = l.get("hue") or 0
         if actor_hue:
@@ -167,13 +212,25 @@ class Composer:
         else:
             speaking = ts["mouth"] > 0
         motion = actor_motion(l["id"], t, speaking)
-        scale = (l["h"] / char_img.height) * motion["pulse"]
+        # In-between (fallback transform): 4 frame pertama pose baru,
+        # cel baru "settle" — membesar 5% -> 100%, turun 8px -> 0,
+        # miring 2° -> 0.
+        ib = None
+        if l.get("speaker"):
+            ib = (ts.get("ib") or {}).get(str(l["speaker"]).lower())
+        settle = 1.0 - ib["p"] if ib else 0.0
+        scale = (l["h"] / char_img.height) * motion["pulse"] * (1 + 0.05 * settle)
         cw, chh = int(char_img.width * scale), int(char_img.height * scale)
         canvas = Image.new("RGBA", (cw, chh), (0, 0, 0, 0))
         canvas.alpha_composite(char_img.resize((cw, chh), Image.LANCZOS), (0, 0))
 
-        # --- part mulut/mata per aktor (layer.face, atau legacy scene) ---
-        face = l.get("face")
+        # --- part mulut/mata per aktor (face cel pose, lalu layer.face,
+        #     lalu legacy scene) — anchor wajah ikut bersama cel pose. ---
+        face = None
+        if cel is not None:
+            face = cel.get("face")
+        if face is None:
+            face = l.get("face")
         if face is None:
             n_actors = sum(1 for x in self.scene["layers"]
                            if x.get("category") == "actor" or x.get("id") == "sari")
@@ -205,17 +262,21 @@ class Composer:
 
         # --- micro-motion: tilt (putar di sekitar pusat) + sway + napas ---
         # Kaki tetap menapak: posisi y dihitung dari bawah (l["h"] - chh).
-        if abs(motion["tilt"]) > 0.02:
-            canvas = canvas.rotate(motion["tilt"], resample=Image.BICUBIC,
+        tilt_total = motion["tilt"] + 2.0 * settle
+        if abs(tilt_total) > 0.02:
+            canvas = canvas.rotate(tilt_total, resample=Image.BICUBIC,
                                    center=(cw / 2, chh / 2))
         cx = l["x"] + (l["w"] - cw) // 2 + int(motion["sway_x"])
-        cy = int(l["y"] + (l["h"] - chh) + ts["breath_y"])
+        cy = int(l["y"] + (l["h"] - chh) + ts["breath_y"] + 8 * settle)
         return canvas, cx, cy
 
     def render_frame(self, i):
         sc = self.scene
-        ts = sc["timesheet"][i]
-        t = i / self.fps
+        # ON-TWOS (ala Manzai): gambar (pose/mulut/kedip/kamera) dibaca
+        # dari frame genap ke bawah — tiap gambar unik ditahan 2 frame.
+        held = held_frame(i)
+        ts = sc["timesheet"][held]
+        t = held / self.fps
         frame = Image.new("RGBA", (W, H), (0, 0, 0, 255))
 
         # Layer terlihat saja, urut z. Kategori dari field `category`

@@ -35,6 +35,7 @@ import {
   type TimesheetFrame,
 } from "@/lib/scene";
 import type { ShotPlan, TimesheetResult } from "@/lib/openai";
+import { classifyPose, POSE_LIST, type PoseId } from "@/lib/poses";
 
 interface SceneEntry {
   name: string;
@@ -322,6 +323,30 @@ export default function StudioPage() {
       frames: ts.frames,
       duration: ts.duration,
     };
+    // Peta pose -> cel sumber (ala Manzai): tiap pose tokoh memakai file +
+    // anchor wajah dari layer shot yang dialognya pertama kali menunjukkan
+    // pose itu; pose yang belum muncul memakai layer pertama (key). Tanpa
+    // peta ini, preview/render tetap jalan (fallback ke file layer sendiri).
+    const posesMap: Record<string, Partial<Record<PoseId, string>>> = {};
+    for (const l of layers) {
+      if (categoryOf(l) !== "actor" || !l.speaker) continue;
+      const sp = l.speaker.toLowerCase();
+      posesMap[sp] ??= {};
+      posesMap[sp].key ??= l.id;
+      const from = l.show_from ?? 0;
+      const to = l.show_to ?? Number.POSITIVE_INFINITY;
+      for (const d of ts.dialogue) {
+        if (d.speaker.toLowerCase() !== sp || d.start < from || d.start >= to) continue;
+        const p = d.pose ?? classifyPose(d.text);
+        posesMap[sp][p] ??= l.id;
+      }
+    }
+    for (const sp of Object.keys(posesMap)) {
+      const keyLayer = posesMap[sp].key;
+      if (!keyLayer) continue;
+      for (const p of POSE_LIST) posesMap[sp][p] ??= keyLayer;
+    }
+    if (Object.keys(posesMap).length > 0) full.poses = posesMap;
     await saveScene(created.name, full);
     await loadScenes();
     await loadScene(created.name, created.path);

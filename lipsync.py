@@ -25,6 +25,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 from make_timesheet import median3, rms_per_frame, split_subtitle, wav_of, read_wav  # noqa: E402
+from poses import classify_pose, held_frame, IB_FRAMES  # noqa: E402
 
 
 def main():
@@ -86,19 +87,68 @@ def main():
                          "text": p})
 
     timesheet = []
+    # Pose per segmen (ala Manzai): pembicara dari klasifikasi kalimat,
+    # pendengar = key. Disimpan per segmen di dialogue + per frame di poses.
+    speakers = []
+    for seg in dialogue:
+        s = str(seg["speaker"]).lower()
+        if s != "narator" and s not in speakers:
+            speakers.append(s)
+    seg_poses = []
+    for seg in dialogue:
+        s = str(seg["speaker"]).lower()
+        seg["pose"] = None if s == "narator" else classify_pose(seg.get("text", ""))
+        seg_poses.append(seg["pose"])
+
+    def poses_at(t):
+        out = {s: "key" for s in speakers}
+        for seg in dialogue:
+            if seg["start"] <= t < seg["end"]:
+                s = str(seg["speaker"]).lower()
+                if s != "narator" and seg.get("pose"):
+                    out[s] = seg["pose"]
+                break
+        return out
+
+    def poses_before(t):
+        # Pose tiap tokoh sesaat SEBELUM detik t (untuk deteksi pergantian).
+        return poses_at(max(0.0, t - 0.01))
+
+    # On-twos: mulut ditahan 2 frame (gambar unik dari frame genap).
+    mouth_held = mouth.copy()
+    for i in range(n_frames):
+        mouth_held[i] = mouth[held_frame(i)]
+
     for i in range(n_frames):
         t = i / fps
+        held = held_frame(i)
+        ht = held / fps
         zoom = 1.0 + 0.06 * (t / total) if total else 1.0
         pan_x = -20 * (t / total) if total else 0
         breath = 3.0 * math.sin(2 * math.pi * t / 2.2)
-        timesheet.append({
+        poses = poses_at(ht)
+        # In-between: 4 frame pertama segmen baru yang pose tokohnya berubah.
+        ib = {}
+        for j, seg in enumerate(dialogue):
+            seg_start = int(math.ceil(seg["start"] * fps))
+            if j > 0 and seg_start <= i < seg_start + IB_FRAMES:
+                prev = poses_before(seg["start"])
+                for s in speakers:
+                    if prev.get(s, "key") != poses.get(s, "key"):
+                        ib[s] = {"from": prev.get(s, "key"),
+                                 "p": min(1.0, (i - seg_start) / IB_FRAMES)}
+        fr = {
             "frame": i, "t": round(t, 3),
-            "mouth": int(mouth[i]),
-            "eyes_closed": i in blink_frames,
+            "mouth": int(mouth_held[i]),
+            "eyes_closed": held in blink_frames,
             "cam": {"zoom": round(zoom, 4), "pan_x": round(pan_x, 1),
                     "pan_y": 0},
             "breath_y": round(breath, 1),
-        })
+            "poses": poses,
+        }
+        if ib:
+            fr["ib"] = ib
+        timesheet.append(fr)
 
     out = {"duration": total, "frames": n_frames,
            "dialogue": dialogue, "subtitles": subs, "timesheet": timesheet}

@@ -7,7 +7,8 @@
 // Waveform dihitung dari audio scene (Web Audio API); tanpa audio,
 // amplitudo diturunkan dari bentuk mulut timesheet.
 import { useCallback, useEffect, useRef, useState } from "react";
-import { speakersOf, type Scene } from "@/lib/scene";
+import { poseAt, speakersOf, type Scene } from "@/lib/scene";
+import { POSE_COLORS, POSE_SHORT } from "@/lib/poses";
 
 const W = 960;
 const GUTTER = 78;
@@ -160,29 +161,32 @@ export default function TimesheetCanvas({ scene, frame, onSeek }: Props) {
     label(3, spkB ? `Mulut ${spkB}` : "Mulut —", "#eab308");
     drawMouth(3, spkB);
 
-    // Track 4-5: gambar/pose (satu batang per segmen dialog pembicara)
+    // Track 4-5: gambar/pose (satu batang per segmen dialog pembicara,
+    // warna + singkatan pose ala Manzai; garis gelap di awal = in-between)
     const drawPoses = (row: number, speaker: string | null) => {
       const y = rowY(row);
       ctx.strokeStyle = "#27272a";
       ctx.strokeRect(GUTTER, y, plotW, TRACK_H);
       if (!speaker) return;
       const segs = scene.dialogue.filter((d) => d.speaker.toLowerCase() === speaker);
-      segs.forEach((d, i) => {
+      segs.forEach((d) => {
+        const pose = poseAt(scene, d.start + 0.01, speaker);
         const x0 = xOf(d.start);
         const x1 = xOf(d.end);
-        ctx.fillStyle = "#3b82f6";
+        ctx.fillStyle = POSE_COLORS[pose];
         ctx.fillRect(x0, y + 1, Math.max(2, x1 - x0), TRACK_H - 2);
-        ctx.strokeStyle = "#fff";
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo((x0 + x1) / 2, y + 3);
-        ctx.lineTo((x0 + x1) / 2, y + TRACK_H - 3);
-        ctx.stroke();
+        // Jendela in-between di awal segmen (bila pose berubah).
+        const f0 = Math.ceil(d.start * scene.fps);
+        const ts0 = scene.timesheet[f0];
+        if (ts0?.ib?.[speaker]) {
+          ctx.fillStyle = "rgba(0,0,0,0.55)";
+          ctx.fillRect(x0, y + 1, Math.min(x1 - x0, ((4 / scene.fps) / (scene.duration || 1)) * plotW), TRACK_H - 2);
+        }
         if (x1 - x0 > 22) {
           ctx.fillStyle = "#fff";
           ctx.font = "bold 11px system-ui, sans-serif";
           ctx.textAlign = "center";
-          ctx.fillText(String(i + 1), (x0 + x1) / 2, y + TRACK_H / 2 + 4);
+          ctx.fillText(POSE_SHORT[pose], (x0 + x1) / 2, y + TRACK_H / 2 + 4);
         }
       });
     };
@@ -236,7 +240,9 @@ export default function TimesheetCanvas({ scene, frame, onSeek }: Props) {
       />
       <div style={{ fontSize: 11, color: "#a1a1aa", marginTop: 4 }}>
         Timesheet — suara → bentuk mulut → nomor gambar (1 frame = 1/24 detik), klik/drag untuk pindah.
-        Blok mulut: abu-abu tutup, kuning setengah, ungu buka, garis biru = kedip.
+        Blok mulut: abu-abu tutup, kuning setengah, ungu buka, garis biru = kedip. Track gambar: warna + singkatan
+        pose per segmen (KEY dasar, SEN senang, HM berpikir, TJK menunjuk, BLK berbalik, TSK tsukkomi, DTR datar,
+        KGT kaget); garis gelap di awal batang = in-between. Tiap gambar ditahan 2 frame (on-twos).
       </div>
     </div>
   );

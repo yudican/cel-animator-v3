@@ -2,6 +2,7 @@
 // Field `category` dan `visible` di layer adalah tambahan baru (opsional,
 // scene lama tetap valid): category mengelompokkan layer di panel studio,
 // visible=false menyembunyikan layer di preview dan render.
+import { classifyPose, heldFrame, type PoseId } from "@/lib/poses";
 
 export type LayerCategory = "background" | "asset" | "actor";
 
@@ -65,6 +66,28 @@ export interface TimesheetFrame {
   eyes_closed: boolean;
   cam: { zoom: number; pan_x: number; pan_y: number };
   breath_y: number;
+  /** Pose per tokoh pada frame ini (nama pembicara huruf kecil -> pose),
+   *  ala Manzai: satu pose per segmen dialog. Dihitung deterministik di
+   *  buildTimesheetFrames / lipsync.py / scripts/apply_poses.py. Bila
+   *  tidak ada (scene lama), pose diturunkan dari dialogue saat dipakai. */
+  poses?: Record<string, PoseId>;
+  /** Jendela in-between saat pose tokoh berganti: tokoh -> {pose asal,
+   *  progress 0..1 selama IB_FRAMES}. Renderer memakai ini untuk
+   *  fallback transform (settle); bila file ib ada, ib_file dipakai. */
+  ib?: Record<string, { from: PoseId; p: number }>;
+  /** File gambar in-between dari library (bila ada), dipakai ganti
+   *  transform. Kosong = tidak ada file ib, pakai fallback transform. */
+  ib_file?: string | null;
+}
+
+export interface DialogueSegment {
+  speaker: string;
+  start: number;
+  end: number;
+  text: string;
+  /** Pose pembicara di segmen ini (dari klasifikasi isi kalimat).
+   *  Pendengar tidak punya pose di sini — mereka memakai "key". */
+  pose?: PoseId;
 }
 
 export interface Scene {
@@ -85,7 +108,13 @@ export interface Scene {
   anchors?: SceneAnchors;
   mouth_parts?: Record<string, string | null>;
   eye_parts?: { closed_L: string; closed_R: string };
-  dialogue: { speaker: string; start: number; end: number; text: string }[];
+  /** Peta pose -> cel sumber per tokoh (nama tokoh huruf kecil):
+   *  poses[budi][shock] = "shot3-budi" artinya pose kaget Budi memakai
+   *  file + anchor wajah dari layer "shot3-budi". Satu pose = satu cel;
+   *  offset tiap pose tetap karena cel digambar di rect layer yang sama.
+   *  Pose yang tidak ada di peta memakai file+face layer itu sendiri. */
+  poses?: Record<string, Partial<Record<PoseId, string>>>;
+  dialogue: DialogueSegment[];
   subtitles: { start: number; end: number; text: string }[];
   timesheet: TimesheetFrame[];
   // Path relatif scene di repo (diisi server, bukan bagian dari file).
@@ -184,6 +213,59 @@ export function actorMouth(
   if (!layer.speaker) return ts.mouth;
   const sp = speakerAt(scene, ts.t);
   return sp !== null && sp === layer.speaker.toLowerCase() ? ts.mouth : 0;
+}
+
+/** Pose satu tokoh pada detik t. Sumber: timesheet frame (hold on-twos)
+ *  bila ada field poses; bila tidak ada (scene lama), diturunkan dari
+ *  segmen dialog saat itu — pembicara dari klasifikasi kalimatnya,
+ *  pendengar/narator = "key". */
+export function poseAt(scene: Scene, t: number, speaker: string): PoseId {
+  const s = speaker.toLowerCase();
+  const frame = scene.timesheet[Math.min(scene.timesheet.length - 1, Math.max(0, heldFrame(Math.floor(t * scene.fps))))];
+  if (frame?.poses && s in frame.poses) return frame.poses[s];
+  const seg = scene.dialogue.find((d) => d.start <= t && t < d.end);
+  if (seg && seg.speaker.toLowerCase() === s) return seg.pose ?? classifyPose(seg.text);
+  return "key";
+}
+
+/** Peta pose semua tokoh pada detik t (dipakai TimesheetCanvas). */
+export function poseMapAt(scene: Scene, t: number): Record<string, PoseId> {
+  const out: Record<string, PoseId> = {};
+  for (const s of speakersOf(scene)) {
+    if (s === "narator") continue;
+    out[s] = poseAt(scene, t, s);
+  }
+  return out;
+}
+
+/** Cel (file + anchor wajah) yang dipakai satu layer aktor pada frame
+ *  ini: pose dari timesheet/dialogue, diresolusi lewat scene.poses ke
+ *  layer sumber. Null = tidak ada pemetaan, pakai file+face layer
+ *  sendiri. Anchor wajah ikut bersama file sumber — inilah yang membuat
+ *  ganti pose tidak menggeser mulut/mata. */
+export function poseCelFor(
+  scene: Scene,
+  layer: SceneLayer,
+  ts: TimesheetFrame,
+): { file: string; face: LayerFace | undefined } | null {
+  if (!layer.speaker) return null;
+  const sp = layer.speaker.toLowerCase();
+  const pose = ts.poses?.[sp] ?? poseAt(scene, ts.t, sp);
+  const sourceId = scene.poses?.[sp]?.[pose];
+  if (!sourceId || sourceId === layer.id) return null;
+  const src = scene.layers.find((l) => l.id === sourceId);
+  if (!src) return null;
+  return { file: src.file, face: src.face ?? legacyFace(scene) };
+}
+
+/** Info in-between untuk satu layer aktor pada frame ini (bila pose-nya
+ *  sedang berganti): {pose asal, progress 0..1}. Null bila tidak ada. */
+export function ibFor(
+  layer: SceneLayer,
+  ts: TimesheetFrame,
+): { from: PoseId; p: number } | null {
+  if (!layer.speaker) return null;
+  return ts.ib?.[layer.speaker.toLowerCase()] ?? null;
 }
 
 /** Micro-motion deterministik per aktor (bukan bob napas seragam):

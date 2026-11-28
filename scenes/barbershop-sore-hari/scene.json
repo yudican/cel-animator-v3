@@ -1,6 +1,6 @@
 {
   "name": "barbershop-sore-hari",
-  "version": 3,
+  "version": 4,
   "fps": 24,
   "width": 1920,
   "height": 1080,
@@ -470,13 +470,15 @@
       "speaker": "budi",
       "start": 5.3,
       "end": 8.5,
-      "text": "Mas, potongin kayak artis Korea ya. Yang ganteng itu."
+      "text": "Mas, potongin kayak artis Korea ya. Yang ganteng itu.",
+      "pose": "key"
     },
     {
       "speaker": "anto",
       "start": 8.5,
       "end": 10.7,
-      "text": "Siap. Artis Korea, ya? Saya hafal."
+      "text": "Siap. Artis Korea, ya? Saya hafal.",
+      "pose": "key"
     },
     {
       "speaker": "narator",
@@ -488,19 +490,22 @@
       "speaker": "budi",
       "start": 14.3,
       "end": 16.9,
-      "text": "Loh, Mas! Ini kok kayak sawah habis panen?"
+      "text": "Loh, Mas! Ini kok kayak sawah habis panen?",
+      "pose": "shock"
     },
     {
       "speaker": "anto",
       "start": 16.9,
       "end": 20.2,
-      "text": "Lah, itu artis Koreanya petani, Mas. Namanya Kim Jong-padi."
+      "text": "Lah, itu artis Koreanya petani, Mas. Namanya Kim Jong-padi.",
+      "pose": "tsk"
     },
     {
       "speaker": "budi",
       "start": 20.2,
       "end": 22.4,
-      "text": "Saya minta potongan, bukan panenan!"
+      "text": "Saya minta potongan, bukan panenan!",
+      "pose": "tsk"
     },
     {
       "speaker": "narator",
@@ -512,13 +517,15 @@
       "speaker": "budi",
       "start": 25.3,
       "end": 28.2,
-      "text": "Ya sudah. Besok saya datang lagi, Mas. Bawa pupuk."
+      "text": "Ya sudah. Besok saya datang lagi, Mas. Bawa pupuk.",
+      "pose": "deadpan"
     },
     {
       "speaker": "anto",
       "start": 28.2,
       "end": 30.8,
-      "text": "Nah, gitu dong. Pelanggan setia itu yang dirawat."
+      "text": "Nah, gitu dong. Pelanggan setia itu yang dirawat.",
+      "pose": "delight"
     }
   ],
   "subtitles": [
@@ -624,7 +631,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0
+      "breath_y": 0,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 1,
@@ -636,7 +647,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.4
+      "breath_y": 0.4,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 2,
@@ -648,7 +663,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.7
+      "breath_y": 0.7,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 3,
@@ -660,7 +679,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1
+      "breath_y": 1,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 4,
@@ -672,7 +695,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.4
+      "breath_y": 1.4,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 5,
@@ -684,7 +711,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.7
+      "breath_y": 1.7,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 6,
@@ -696,7 +727,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2
+      "breath_y": 2,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 7,
@@ -708,7 +743,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.2
+      "breath_y": 2.2,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 8,
@@ -720,7 +759,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.4
+      "breath_y": 2.4,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 9,
@@ -732,7 +775,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.6
+      "breath_y": 2.6,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 10,
@@ -744,7 +791,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.8
+      "breath_y": 2.8,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 11,
@@ -756,7 +807,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.9
+      "breath_y": 2.9,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 12,
@@ -768,7 +823,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 3
+      "breath_y": 3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 13,
@@ -780,7 +839,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 3
+      "breath_y": 3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 14,
@@ -792,7 +855,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 3
+      "breath_y": 3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 15,
@@ -804,7 +871,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.9
+      "breath_y": 2.9,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 16,
@@ -816,7 +887,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.8
+      "breath_y": 2.8,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 17,
@@ -828,7 +903,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.7
+      "breath_y": 2.7,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 18,
@@ -840,7 +919,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.5
+      "breath_y": 2.5,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 19,
@@ -852,7 +935,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.3
+      "breath_y": 2.3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 20,
@@ -864,7 +951,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.1
+      "breath_y": 2.1,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 21,
@@ -876,7 +967,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.8
+      "breath_y": 1.8,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 22,
@@ -888,7 +983,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.5
+      "breath_y": 1.5,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 23,
@@ -900,7 +999,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.2
+      "breath_y": 1.2,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 24,
@@ -912,7 +1015,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.8
+      "breath_y": 0.8,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 25,
@@ -924,7 +1031,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.5
+      "breath_y": 0.5,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 26,
@@ -936,7 +1047,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.1
+      "breath_y": 0.1,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 27,
@@ -948,7 +1063,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -0.2
+      "breath_y": -0.2,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 28,
@@ -960,7 +1079,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -0.6
+      "breath_y": -0.6,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 29,
@@ -972,7 +1095,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -0.9
+      "breath_y": -0.9,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 30,
@@ -984,7 +1111,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.2
+      "breath_y": -1.2,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 31,
@@ -996,7 +1127,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.6
+      "breath_y": -1.6,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 32,
@@ -1008,7 +1143,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.9
+      "breath_y": -1.9,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 33,
@@ -1020,7 +1159,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.1
+      "breath_y": -2.1,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 34,
@@ -1032,7 +1175,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.4
+      "breath_y": -2.4,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 35,
@@ -1044,7 +1191,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.6
+      "breath_y": -2.6,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 36,
@@ -1056,7 +1207,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.7
+      "breath_y": -2.7,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 37,
@@ -1068,7 +1223,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.9
+      "breath_y": -2.9,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 38,
@@ -1080,7 +1239,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.9
+      "breath_y": -2.9,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 39,
@@ -1092,7 +1255,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -3
+      "breath_y": -3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 40,
@@ -1104,7 +1271,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -3
+      "breath_y": -3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 41,
@@ -1116,7 +1287,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -3
+      "breath_y": -3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 42,
@@ -1128,19 +1303,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.9
+      "breath_y": -2.9,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 43,
       "t": 1.792,
       "mouth": 0,
-      "eyes_closed": false,
+      "eyes_closed": true,
       "cam": {
         "zoom": 1,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.8
+      "breath_y": -2.8,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 44,
@@ -1152,7 +1335,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.6
+      "breath_y": -2.6,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 45,
@@ -1164,7 +1351,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.4
+      "breath_y": -2.4,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 46,
@@ -1176,7 +1367,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.2
+      "breath_y": -2.2,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 47,
@@ -1188,7 +1383,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.9
+      "breath_y": -1.9,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 48,
@@ -1200,7 +1399,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.6
+      "breath_y": -1.6,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 49,
@@ -1212,7 +1415,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.3
+      "breath_y": -1.3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 50,
@@ -1224,7 +1431,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1
+      "breath_y": -1,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 51,
@@ -1236,7 +1447,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -0.6
+      "breath_y": -0.6,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 52,
@@ -1248,7 +1463,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -0.3
+      "breath_y": -0.3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 53,
@@ -1260,7 +1479,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.1
+      "breath_y": 0.1,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 54,
@@ -1272,7 +1495,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.4
+      "breath_y": 0.4,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 55,
@@ -1284,7 +1511,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.8
+      "breath_y": 0.8,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 56,
@@ -1296,7 +1527,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.1
+      "breath_y": 1.1,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 57,
@@ -1308,7 +1543,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.4
+      "breath_y": 1.4,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 58,
@@ -1320,7 +1559,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.7
+      "breath_y": 1.7,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 59,
@@ -1332,7 +1575,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2
+      "breath_y": 2,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 60,
@@ -1344,7 +1591,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.3
+      "breath_y": 2.3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 61,
@@ -1356,7 +1607,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.5
+      "breath_y": 2.5,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 62,
@@ -1368,7 +1623,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.7
+      "breath_y": 2.7,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 63,
@@ -1380,7 +1639,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.8
+      "breath_y": 2.8,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 64,
@@ -1392,7 +1655,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.9
+      "breath_y": 2.9,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 65,
@@ -1404,7 +1671,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 3
+      "breath_y": 3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 66,
@@ -1416,7 +1687,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 3
+      "breath_y": 3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 67,
@@ -1428,7 +1703,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 3
+      "breath_y": 3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 68,
@@ -1440,7 +1719,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.9
+      "breath_y": 2.9,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 69,
@@ -1452,7 +1735,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.8
+      "breath_y": 2.8,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 70,
@@ -1464,7 +1751,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.7
+      "breath_y": 2.7,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 71,
@@ -1476,7 +1767,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.5
+      "breath_y": 2.5,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 72,
@@ -1488,7 +1783,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.3
+      "breath_y": 2.3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 73,
@@ -1500,7 +1799,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2
+      "breath_y": 2,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 74,
@@ -1512,7 +1815,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.7
+      "breath_y": 1.7,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 75,
@@ -1524,7 +1831,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.4
+      "breath_y": 1.4,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 76,
@@ -1536,7 +1847,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.1
+      "breath_y": 1.1,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 77,
@@ -1548,7 +1863,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.8
+      "breath_y": 0.8,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 78,
@@ -1560,7 +1879,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.4
+      "breath_y": 0.4,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 79,
@@ -1572,7 +1895,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.1
+      "breath_y": 0.1,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 80,
@@ -1584,7 +1911,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -0.3
+      "breath_y": -0.3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 81,
@@ -1596,7 +1927,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -0.6
+      "breath_y": -0.6,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 82,
@@ -1608,7 +1943,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1
+      "breath_y": -1,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 83,
@@ -1620,7 +1959,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.3
+      "breath_y": -1.3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 84,
@@ -1632,7 +1975,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.6
+      "breath_y": -1.6,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 85,
@@ -1644,7 +1991,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.9
+      "breath_y": -1.9,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 86,
@@ -1656,7 +2007,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.2
+      "breath_y": -2.2,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 87,
@@ -1668,7 +2023,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.4
+      "breath_y": -2.4,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 88,
@@ -1680,7 +2039,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.6
+      "breath_y": -2.6,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 89,
@@ -1692,7 +2055,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.8
+      "breath_y": -2.8,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 90,
@@ -1704,7 +2071,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.9
+      "breath_y": -2.9,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 91,
@@ -1716,7 +2087,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -3
+      "breath_y": -3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 92,
@@ -1728,7 +2103,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -3
+      "breath_y": -3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 93,
@@ -1740,7 +2119,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -3
+      "breath_y": -3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 94,
@@ -1752,7 +2135,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.9
+      "breath_y": -2.9,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 95,
@@ -1764,7 +2151,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.9
+      "breath_y": -2.9,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 96,
@@ -1776,7 +2167,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.7
+      "breath_y": -2.7,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 97,
@@ -1788,7 +2183,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.6
+      "breath_y": -2.6,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 98,
@@ -1800,7 +2199,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.4
+      "breath_y": -2.4,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 99,
@@ -1812,7 +2215,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.1
+      "breath_y": -2.1,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 100,
@@ -1824,7 +2231,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.9
+      "breath_y": -1.9,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 101,
@@ -1836,7 +2247,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.6
+      "breath_y": -1.6,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 102,
@@ -1848,7 +2263,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.2
+      "breath_y": -1.2,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 103,
@@ -1860,7 +2279,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -0.9
+      "breath_y": -0.9,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 104,
@@ -1872,7 +2295,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -0.6
+      "breath_y": -0.6,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 105,
@@ -1884,7 +2311,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -0.2
+      "breath_y": -0.2,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 106,
@@ -1896,7 +2327,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.1
+      "breath_y": 0.1,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 107,
@@ -1908,7 +2343,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.5
+      "breath_y": 0.5,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 108,
@@ -1920,7 +2359,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.8
+      "breath_y": 0.8,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 109,
@@ -1932,7 +2375,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.2
+      "breath_y": 1.2,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 110,
@@ -1944,7 +2391,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.5
+      "breath_y": 1.5,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 111,
@@ -1956,7 +2407,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.8
+      "breath_y": 1.8,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 112,
@@ -1968,7 +2423,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.1
+      "breath_y": 2.1,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 113,
@@ -1980,7 +2439,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.3
+      "breath_y": 2.3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 114,
@@ -1992,7 +2455,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.5
+      "breath_y": 2.5,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 115,
@@ -2004,7 +2471,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.7
+      "breath_y": 2.7,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 116,
@@ -2016,7 +2487,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.8
+      "breath_y": 2.8,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 117,
@@ -2028,7 +2503,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.9
+      "breath_y": 2.9,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 118,
@@ -2040,7 +2519,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 3
+      "breath_y": 3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 119,
@@ -2052,7 +2535,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 3
+      "breath_y": 3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 120,
@@ -2064,7 +2551,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 3
+      "breath_y": 3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 121,
@@ -2076,7 +2567,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.9
+      "breath_y": 2.9,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 122,
@@ -2088,7 +2583,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.8
+      "breath_y": 2.8,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 123,
@@ -2100,7 +2599,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.6
+      "breath_y": 2.6,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 124,
@@ -2112,7 +2615,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.4
+      "breath_y": 2.4,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 125,
@@ -2124,7 +2631,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.2
+      "breath_y": 2.2,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 126,
@@ -2136,19 +2647,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2
+      "breath_y": 2,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 127,
       "t": 5.292,
       "mouth": 0,
-      "eyes_closed": false,
+      "eyes_closed": true,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.7
+      "breath_y": 1.7,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 128,
@@ -2160,19 +2679,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.4
+      "breath_y": 1.4,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 129,
       "t": 5.375,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1
+      "breath_y": 1,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 130,
@@ -2184,19 +2711,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.7
+      "breath_y": 0.7,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 131,
       "t": 5.458,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.4
+      "breath_y": 0.4,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 132,
@@ -2208,7 +2743,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0
+      "breath_y": 0,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 133,
@@ -2220,7 +2759,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -0.4
+      "breath_y": -0.4,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 134,
@@ -2232,19 +2775,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -0.7
+      "breath_y": -0.7,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 135,
       "t": 5.625,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1
+      "breath_y": -1,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 136,
@@ -2256,19 +2807,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.4
+      "breath_y": -1.4,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 137,
       "t": 5.708,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.7
+      "breath_y": -1.7,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 138,
@@ -2280,19 +2839,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2
+      "breath_y": -2,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 139,
       "t": 5.792,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.2
+      "breath_y": -2.2,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 140,
@@ -2304,19 +2871,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.4
+      "breath_y": -2.4,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 141,
       "t": 5.875,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.6
+      "breath_y": -2.6,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 142,
@@ -2328,7 +2903,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.8
+      "breath_y": -2.8,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 143,
@@ -2340,7 +2919,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.9
+      "breath_y": -2.9,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 144,
@@ -2352,19 +2935,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -3
+      "breath_y": -3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 145,
       "t": 6.042,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -3
+      "breath_y": -3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 146,
@@ -2376,19 +2967,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -3
+      "breath_y": -3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 147,
       "t": 6.125,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.9
+      "breath_y": -2.9,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 148,
@@ -2400,19 +2999,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.8
+      "breath_y": -2.8,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 149,
       "t": 6.208,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.7
+      "breath_y": -2.7,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 150,
@@ -2424,19 +3031,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.5
+      "breath_y": -2.5,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 151,
       "t": 6.292,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.3
+      "breath_y": -2.3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 152,
@@ -2448,7 +3063,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.1
+      "breath_y": -2.1,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 153,
@@ -2460,7 +3079,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.8
+      "breath_y": -1.8,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 154,
@@ -2472,19 +3095,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.5
+      "breath_y": -1.5,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 155,
       "t": 6.458,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.2
+      "breath_y": -1.2,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 156,
@@ -2496,19 +3127,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -0.8
+      "breath_y": -0.8,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 157,
       "t": 6.542,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -0.5
+      "breath_y": -0.5,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 158,
@@ -2520,19 +3159,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -0.1
+      "breath_y": -0.1,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 159,
       "t": 6.625,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.2
+      "breath_y": 0.2,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 160,
@@ -2544,19 +3191,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.6
+      "breath_y": 0.6,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 161,
       "t": 6.708,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.9
+      "breath_y": 0.9,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 162,
@@ -2568,7 +3223,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.2
+      "breath_y": 1.2,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 163,
@@ -2580,7 +3239,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.6
+      "breath_y": 1.6,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 164,
@@ -2592,19 +3255,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.9
+      "breath_y": 1.9,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 165,
       "t": 6.875,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.1
+      "breath_y": 2.1,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 166,
@@ -2616,19 +3287,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.4
+      "breath_y": 2.4,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 167,
       "t": 6.958,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.6
+      "breath_y": 2.6,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 168,
@@ -2640,19 +3319,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.7
+      "breath_y": 2.7,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 169,
       "t": 7.042,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.9
+      "breath_y": 2.9,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 170,
@@ -2664,19 +3351,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.9
+      "breath_y": 2.9,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 171,
       "t": 7.125,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 3
+      "breath_y": 3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 172,
@@ -2688,7 +3383,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 3
+      "breath_y": 3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 173,
@@ -2700,7 +3399,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 3
+      "breath_y": 3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 174,
@@ -2712,19 +3415,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.9
+      "breath_y": 2.9,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 175,
       "t": 7.292,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.8
+      "breath_y": 2.8,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 176,
@@ -2736,19 +3447,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.6
+      "breath_y": 2.6,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 177,
       "t": 7.375,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.4
+      "breath_y": 2.4,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 178,
@@ -2760,19 +3479,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.2
+      "breath_y": 2.2,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 179,
       "t": 7.458,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.9
+      "breath_y": 1.9,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 180,
@@ -2784,19 +3511,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.6
+      "breath_y": 1.6,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 181,
       "t": 7.542,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.3
+      "breath_y": 1.3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 182,
@@ -2808,7 +3543,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1
+      "breath_y": 1,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 183,
@@ -2820,7 +3559,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.6
+      "breath_y": 0.6,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 184,
@@ -2832,19 +3575,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.3
+      "breath_y": 0.3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 185,
       "t": 7.708,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -0.1
+      "breath_y": -0.1,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 186,
@@ -2856,19 +3607,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -0.4
+      "breath_y": -0.4,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 187,
       "t": 7.792,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -0.8
+      "breath_y": -0.8,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 188,
@@ -2880,19 +3639,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.1
+      "breath_y": -1.1,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 189,
       "t": 7.875,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.4
+      "breath_y": -1.4,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 190,
@@ -2904,19 +3671,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.7
+      "breath_y": -1.7,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 191,
       "t": 7.958,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2
+      "breath_y": -2,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 192,
@@ -2928,7 +3703,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.3
+      "breath_y": -2.3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 193,
@@ -2940,7 +3719,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.5
+      "breath_y": -2.5,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 194,
@@ -2952,19 +3735,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.7
+      "breath_y": -2.7,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 195,
       "t": 8.125,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.8
+      "breath_y": -2.8,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 196,
@@ -2976,19 +3767,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.9
+      "breath_y": -2.9,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 197,
       "t": 8.208,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -3
+      "breath_y": -3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 198,
@@ -3000,19 +3799,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -3
+      "breath_y": -3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 199,
       "t": 8.292,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -3
+      "breath_y": -3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 200,
@@ -3024,19 +3831,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.9
+      "breath_y": -2.9,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 201,
       "t": 8.375,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.8
+      "breath_y": -2.8,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 202,
@@ -3048,7 +3863,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.7
+      "breath_y": -2.7,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 203,
@@ -3060,7 +3879,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.5
+      "breath_y": -2.5,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 204,
@@ -3072,19 +3895,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.3
+      "breath_y": -2.3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 205,
       "t": 8.542,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2
+      "breath_y": -2,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 206,
@@ -3096,19 +3927,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.7
+      "breath_y": -1.7,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 207,
       "t": 8.625,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.4
+      "breath_y": -1.4,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 208,
@@ -3120,19 +3959,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.1
+      "breath_y": -1.1,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 209,
       "t": 8.708,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": true,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -0.8
+      "breath_y": -0.8,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 210,
@@ -3144,19 +3991,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -0.4
+      "breath_y": -0.4,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 211,
       "t": 8.792,
-      "mouth": 1,
-      "eyes_closed": false,
+      "mouth": 2,
+      "eyes_closed": true,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -0.1
+      "breath_y": -0.1,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 212,
@@ -3168,7 +4023,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.3
+      "breath_y": 0.3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 213,
@@ -3180,7 +4039,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.6
+      "breath_y": 0.6,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 214,
@@ -3192,19 +4055,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1
+      "breath_y": 1,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 215,
       "t": 8.958,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.3
+      "breath_y": 1.3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 216,
@@ -3216,19 +4087,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.6
+      "breath_y": 1.6,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 217,
       "t": 9.042,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.9
+      "breath_y": 1.9,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 218,
@@ -3240,19 +4119,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.2
+      "breath_y": 2.2,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 219,
       "t": 9.125,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.4
+      "breath_y": 2.4,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 220,
@@ -3264,19 +4151,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.6
+      "breath_y": 2.6,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 221,
       "t": 9.208,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.8
+      "breath_y": 2.8,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 222,
@@ -3288,7 +4183,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.9
+      "breath_y": 2.9,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 223,
@@ -3300,7 +4199,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 3
+      "breath_y": 3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 224,
@@ -3312,19 +4215,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 3
+      "breath_y": 3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 225,
       "t": 9.375,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 3
+      "breath_y": 3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 226,
@@ -3336,19 +4247,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.9
+      "breath_y": 2.9,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 227,
       "t": 9.458,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.9
+      "breath_y": 2.9,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 228,
@@ -3360,19 +4279,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.7
+      "breath_y": 2.7,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 229,
       "t": 9.542,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.6
+      "breath_y": 2.6,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 230,
@@ -3384,19 +4311,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.4
+      "breath_y": 2.4,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 231,
       "t": 9.625,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.1
+      "breath_y": 2.1,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 232,
@@ -3408,7 +4343,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.9
+      "breath_y": 1.9,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 233,
@@ -3420,7 +4359,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.6
+      "breath_y": 1.6,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 234,
@@ -3432,19 +4375,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.2
+      "breath_y": 1.2,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 235,
       "t": 9.792,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.9
+      "breath_y": 0.9,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 236,
@@ -3456,19 +4407,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.6
+      "breath_y": 0.6,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 237,
       "t": 9.875,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.2
+      "breath_y": 0.2,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 238,
@@ -3480,19 +4439,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -0.1
+      "breath_y": -0.1,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 239,
       "t": 9.958,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -0.5
+      "breath_y": -0.5,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 240,
@@ -3504,19 +4471,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -0.8
+      "breath_y": -0.8,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 241,
       "t": 10.042,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.2
+      "breath_y": -1.2,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 242,
@@ -3528,7 +4503,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.5
+      "breath_y": -1.5,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 243,
@@ -3540,7 +4519,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.8
+      "breath_y": -1.8,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 244,
@@ -3552,19 +4535,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.1
+      "breath_y": -2.1,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 245,
       "t": 10.208,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.3
+      "breath_y": -2.3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 246,
@@ -3576,19 +4567,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.5
+      "breath_y": -2.5,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 247,
       "t": 10.292,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.7
+      "breath_y": -2.7,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 248,
@@ -3600,19 +4599,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.8
+      "breath_y": -2.8,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 249,
       "t": 10.375,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.9
+      "breath_y": -2.9,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 250,
@@ -3624,19 +4631,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -3
+      "breath_y": -3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 251,
       "t": 10.458,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -3
+      "breath_y": -3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 252,
@@ -3648,7 +4663,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -3
+      "breath_y": -3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 253,
@@ -3660,7 +4679,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.9
+      "breath_y": -2.9,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 254,
@@ -3672,19 +4695,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.8
+      "breath_y": -2.8,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 255,
       "t": 10.625,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.6
+      "breath_y": -2.6,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 256,
@@ -3696,19 +4727,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.4
+      "breath_y": -2.4,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 257,
       "t": 10.708,
-      "mouth": 0,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.2
+      "breath_y": -2.2,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 258,
@@ -3720,7 +4759,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2
+      "breath_y": -2,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 259,
@@ -3732,7 +4775,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.7
+      "breath_y": -1.7,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 260,
@@ -3744,7 +4791,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.4
+      "breath_y": -1.4,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 261,
@@ -3756,7 +4807,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1
+      "breath_y": -1,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 262,
@@ -3768,7 +4823,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -0.7
+      "breath_y": -0.7,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 263,
@@ -3780,7 +4839,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -0.4
+      "breath_y": -0.4,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 264,
@@ -3792,7 +4855,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0
+      "breath_y": 0,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 265,
@@ -3804,7 +4871,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.4
+      "breath_y": 0.4,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 266,
@@ -3816,7 +4887,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.7
+      "breath_y": 0.7,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 267,
@@ -3828,7 +4903,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1
+      "breath_y": 1,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 268,
@@ -3840,7 +4919,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.4
+      "breath_y": 1.4,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 269,
@@ -3852,7 +4935,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.7
+      "breath_y": 1.7,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 270,
@@ -3864,7 +4951,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2
+      "breath_y": 2,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 271,
@@ -3876,7 +4967,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.2
+      "breath_y": 2.2,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 272,
@@ -3888,7 +4983,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.4
+      "breath_y": 2.4,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 273,
@@ -3900,7 +4999,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.6
+      "breath_y": 2.6,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 274,
@@ -3912,7 +5015,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.8
+      "breath_y": 2.8,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 275,
@@ -3924,7 +5031,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.9
+      "breath_y": 2.9,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 276,
@@ -3936,7 +5047,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 3
+      "breath_y": 3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 277,
@@ -3948,7 +5063,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 3
+      "breath_y": 3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 278,
@@ -3960,7 +5079,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 3
+      "breath_y": 3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 279,
@@ -3972,7 +5095,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.9
+      "breath_y": 2.9,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 280,
@@ -3984,7 +5111,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.8
+      "breath_y": 2.8,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 281,
@@ -3996,7 +5127,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.7
+      "breath_y": 2.7,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 282,
@@ -4008,7 +5143,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.5
+      "breath_y": 2.5,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 283,
@@ -4020,7 +5159,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.3
+      "breath_y": 2.3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 284,
@@ -4032,7 +5175,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.1
+      "breath_y": 2.1,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 285,
@@ -4044,7 +5191,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.8
+      "breath_y": 1.8,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 286,
@@ -4056,7 +5207,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.5
+      "breath_y": 1.5,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 287,
@@ -4068,7 +5223,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.2
+      "breath_y": 1.2,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 288,
@@ -4080,7 +5239,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.8
+      "breath_y": 0.8,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 289,
@@ -4092,7 +5255,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.5
+      "breath_y": 0.5,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 290,
@@ -4104,7 +5271,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.1
+      "breath_y": 0.1,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 291,
@@ -4116,7 +5287,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -0.2
+      "breath_y": -0.2,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 292,
@@ -4128,7 +5303,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -0.6
+      "breath_y": -0.6,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 293,
@@ -4140,7 +5319,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -0.9
+      "breath_y": -0.9,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 294,
@@ -4152,19 +5335,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.2
+      "breath_y": -1.2,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 295,
       "t": 12.292,
       "mouth": 0,
-      "eyes_closed": false,
+      "eyes_closed": true,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.6
+      "breath_y": -1.6,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 296,
@@ -4176,7 +5367,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.9
+      "breath_y": -1.9,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 297,
@@ -4188,7 +5383,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.1
+      "breath_y": -2.1,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 298,
@@ -4200,7 +5399,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.4
+      "breath_y": -2.4,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 299,
@@ -4212,7 +5415,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.6
+      "breath_y": -2.6,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 300,
@@ -4224,7 +5431,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.7
+      "breath_y": -2.7,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 301,
@@ -4236,7 +5447,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.9
+      "breath_y": -2.9,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 302,
@@ -4248,7 +5463,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.9
+      "breath_y": -2.9,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 303,
@@ -4260,7 +5479,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -3
+      "breath_y": -3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 304,
@@ -4272,7 +5495,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -3
+      "breath_y": -3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 305,
@@ -4284,7 +5511,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -3
+      "breath_y": -3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 306,
@@ -4296,7 +5527,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.9
+      "breath_y": -2.9,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 307,
@@ -4308,7 +5543,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.8
+      "breath_y": -2.8,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 308,
@@ -4320,7 +5559,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.6
+      "breath_y": -2.6,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 309,
@@ -4332,7 +5575,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.4
+      "breath_y": -2.4,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 310,
@@ -4344,7 +5591,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.2
+      "breath_y": -2.2,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 311,
@@ -4356,7 +5607,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.9
+      "breath_y": -1.9,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 312,
@@ -4368,7 +5623,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.6
+      "breath_y": -1.6,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 313,
@@ -4380,7 +5639,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.3
+      "breath_y": -1.3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 314,
@@ -4392,7 +5655,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1
+      "breath_y": -1,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 315,
@@ -4404,7 +5671,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -0.6
+      "breath_y": -0.6,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 316,
@@ -4416,7 +5687,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -0.3
+      "breath_y": -0.3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 317,
@@ -4428,7 +5703,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.1
+      "breath_y": 0.1,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 318,
@@ -4440,7 +5719,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.4
+      "breath_y": 0.4,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 319,
@@ -4452,7 +5735,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.8
+      "breath_y": 0.8,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 320,
@@ -4464,7 +5751,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.1
+      "breath_y": 1.1,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 321,
@@ -4476,7 +5767,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.4
+      "breath_y": 1.4,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 322,
@@ -4488,7 +5783,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.7
+      "breath_y": 1.7,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 323,
@@ -4500,7 +5799,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2
+      "breath_y": 2,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 324,
@@ -4512,7 +5815,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.3
+      "breath_y": 2.3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 325,
@@ -4524,7 +5831,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.5
+      "breath_y": 2.5,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 326,
@@ -4536,7 +5847,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.7
+      "breath_y": 2.7,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 327,
@@ -4548,7 +5863,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.8
+      "breath_y": 2.8,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 328,
@@ -4560,7 +5879,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.9
+      "breath_y": 2.9,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 329,
@@ -4572,7 +5895,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 3
+      "breath_y": 3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 330,
@@ -4584,7 +5911,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 3
+      "breath_y": 3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 331,
@@ -4596,7 +5927,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 3
+      "breath_y": 3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 332,
@@ -4608,7 +5943,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.9
+      "breath_y": 2.9,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 333,
@@ -4620,7 +5959,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.8
+      "breath_y": 2.8,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 334,
@@ -4632,7 +5975,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.7
+      "breath_y": 2.7,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 335,
@@ -4644,7 +5991,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.5
+      "breath_y": 2.5,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 336,
@@ -4656,7 +6007,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.3
+      "breath_y": 2.3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 337,
@@ -4668,7 +6023,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2
+      "breath_y": 2,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 338,
@@ -4680,7 +6039,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.7
+      "breath_y": 1.7,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 339,
@@ -4692,7 +6055,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.4
+      "breath_y": 1.4,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 340,
@@ -4704,7 +6071,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.1
+      "breath_y": 1.1,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 341,
@@ -4716,7 +6087,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.8
+      "breath_y": 0.8,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 342,
@@ -4728,7 +6103,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.4
+      "breath_y": 0.4,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 343,
@@ -4740,7 +6119,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.1
+      "breath_y": 0.1,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 344,
@@ -4752,19 +6135,39 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -0.3
+      "breath_y": -0.3,
+      "poses": {
+        "budi": "shock",
+        "anto": "key"
+      },
+      "ib": {
+        "budi": {
+          "from": "key",
+          "p": 0.0
+        }
+      }
     },
     {
       "frame": 345,
       "t": 14.375,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -0.6
+      "breath_y": -0.6,
+      "poses": {
+        "budi": "shock",
+        "anto": "key"
+      },
+      "ib": {
+        "budi": {
+          "from": "key",
+          "p": 0.25
+        }
+      }
     },
     {
       "frame": 346,
@@ -4776,19 +6179,39 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1
+      "breath_y": -1,
+      "poses": {
+        "budi": "shock",
+        "anto": "key"
+      },
+      "ib": {
+        "budi": {
+          "from": "key",
+          "p": 0.5
+        }
+      }
     },
     {
       "frame": 347,
       "t": 14.458,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.3
+      "breath_y": -1.3,
+      "poses": {
+        "budi": "shock",
+        "anto": "key"
+      },
+      "ib": {
+        "budi": {
+          "from": "key",
+          "p": 0.75
+        }
+      }
     },
     {
       "frame": 348,
@@ -4800,19 +6223,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.6
+      "breath_y": -1.6,
+      "poses": {
+        "budi": "shock",
+        "anto": "key"
+      }
     },
     {
       "frame": 349,
       "t": 14.542,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.9
+      "breath_y": -1.9,
+      "poses": {
+        "budi": "shock",
+        "anto": "key"
+      }
     },
     {
       "frame": 350,
@@ -4824,19 +6255,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.2
+      "breath_y": -2.2,
+      "poses": {
+        "budi": "shock",
+        "anto": "key"
+      }
     },
     {
       "frame": 351,
       "t": 14.625,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.4
+      "breath_y": -2.4,
+      "poses": {
+        "budi": "shock",
+        "anto": "key"
+      }
     },
     {
       "frame": 352,
@@ -4848,7 +6287,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.6
+      "breath_y": -2.6,
+      "poses": {
+        "budi": "shock",
+        "anto": "key"
+      }
     },
     {
       "frame": 353,
@@ -4860,7 +6303,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.8
+      "breath_y": -2.8,
+      "poses": {
+        "budi": "shock",
+        "anto": "key"
+      }
     },
     {
       "frame": 354,
@@ -4872,19 +6319,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.9
+      "breath_y": -2.9,
+      "poses": {
+        "budi": "shock",
+        "anto": "key"
+      }
     },
     {
       "frame": 355,
       "t": 14.792,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -3
+      "breath_y": -3,
+      "poses": {
+        "budi": "shock",
+        "anto": "key"
+      }
     },
     {
       "frame": 356,
@@ -4896,19 +6351,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -3
+      "breath_y": -3,
+      "poses": {
+        "budi": "shock",
+        "anto": "key"
+      }
     },
     {
       "frame": 357,
       "t": 14.875,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -3
+      "breath_y": -3,
+      "poses": {
+        "budi": "shock",
+        "anto": "key"
+      }
     },
     {
       "frame": 358,
@@ -4920,19 +6383,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.9
+      "breath_y": -2.9,
+      "poses": {
+        "budi": "shock",
+        "anto": "key"
+      }
     },
     {
       "frame": 359,
       "t": 14.958,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.9
+      "breath_y": -2.9,
+      "poses": {
+        "budi": "shock",
+        "anto": "key"
+      }
     },
     {
       "frame": 360,
@@ -4944,19 +6415,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.7
+      "breath_y": -2.7,
+      "poses": {
+        "budi": "shock",
+        "anto": "key"
+      }
     },
     {
       "frame": 361,
       "t": 15.042,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.6
+      "breath_y": -2.6,
+      "poses": {
+        "budi": "shock",
+        "anto": "key"
+      }
     },
     {
       "frame": 362,
@@ -4968,7 +6447,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.4
+      "breath_y": -2.4,
+      "poses": {
+        "budi": "shock",
+        "anto": "key"
+      }
     },
     {
       "frame": 363,
@@ -4980,7 +6463,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.1
+      "breath_y": -2.1,
+      "poses": {
+        "budi": "shock",
+        "anto": "key"
+      }
     },
     {
       "frame": 364,
@@ -4992,19 +6479,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.9
+      "breath_y": -1.9,
+      "poses": {
+        "budi": "shock",
+        "anto": "key"
+      }
     },
     {
       "frame": 365,
       "t": 15.208,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.6
+      "breath_y": -1.6,
+      "poses": {
+        "budi": "shock",
+        "anto": "key"
+      }
     },
     {
       "frame": 366,
@@ -5016,19 +6511,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.2
+      "breath_y": -1.2,
+      "poses": {
+        "budi": "shock",
+        "anto": "key"
+      }
     },
     {
       "frame": 367,
       "t": 15.292,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -0.9
+      "breath_y": -0.9,
+      "poses": {
+        "budi": "shock",
+        "anto": "key"
+      }
     },
     {
       "frame": 368,
@@ -5040,19 +6543,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -0.6
+      "breath_y": -0.6,
+      "poses": {
+        "budi": "shock",
+        "anto": "key"
+      }
     },
     {
       "frame": 369,
       "t": 15.375,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -0.2
+      "breath_y": -0.2,
+      "poses": {
+        "budi": "shock",
+        "anto": "key"
+      }
     },
     {
       "frame": 370,
@@ -5064,19 +6575,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.1
+      "breath_y": 0.1,
+      "poses": {
+        "budi": "shock",
+        "anto": "key"
+      }
     },
     {
       "frame": 371,
       "t": 15.458,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.5
+      "breath_y": 0.5,
+      "poses": {
+        "budi": "shock",
+        "anto": "key"
+      }
     },
     {
       "frame": 372,
@@ -5088,7 +6607,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.8
+      "breath_y": 0.8,
+      "poses": {
+        "budi": "shock",
+        "anto": "key"
+      }
     },
     {
       "frame": 373,
@@ -5100,7 +6623,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.2
+      "breath_y": 1.2,
+      "poses": {
+        "budi": "shock",
+        "anto": "key"
+      }
     },
     {
       "frame": 374,
@@ -5112,19 +6639,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.5
+      "breath_y": 1.5,
+      "poses": {
+        "budi": "shock",
+        "anto": "key"
+      }
     },
     {
       "frame": 375,
       "t": 15.625,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.8
+      "breath_y": 1.8,
+      "poses": {
+        "budi": "shock",
+        "anto": "key"
+      }
     },
     {
       "frame": 376,
@@ -5136,19 +6671,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.1
+      "breath_y": 2.1,
+      "poses": {
+        "budi": "shock",
+        "anto": "key"
+      }
     },
     {
       "frame": 377,
       "t": 15.708,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": true,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.3
+      "breath_y": 2.3,
+      "poses": {
+        "budi": "shock",
+        "anto": "key"
+      }
     },
     {
       "frame": 378,
@@ -5160,19 +6703,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.5
+      "breath_y": 2.5,
+      "poses": {
+        "budi": "shock",
+        "anto": "key"
+      }
     },
     {
       "frame": 379,
       "t": 15.792,
-      "mouth": 1,
-      "eyes_closed": false,
+      "mouth": 2,
+      "eyes_closed": true,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.7
+      "breath_y": 2.7,
+      "poses": {
+        "budi": "shock",
+        "anto": "key"
+      }
     },
     {
       "frame": 380,
@@ -5184,19 +6735,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.8
+      "breath_y": 2.8,
+      "poses": {
+        "budi": "shock",
+        "anto": "key"
+      }
     },
     {
       "frame": 381,
       "t": 15.875,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.9
+      "breath_y": 2.9,
+      "poses": {
+        "budi": "shock",
+        "anto": "key"
+      }
     },
     {
       "frame": 382,
@@ -5208,7 +6767,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 3
+      "breath_y": 3,
+      "poses": {
+        "budi": "shock",
+        "anto": "key"
+      }
     },
     {
       "frame": 383,
@@ -5220,7 +6783,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 3
+      "breath_y": 3,
+      "poses": {
+        "budi": "shock",
+        "anto": "key"
+      }
     },
     {
       "frame": 384,
@@ -5232,19 +6799,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 3
+      "breath_y": 3,
+      "poses": {
+        "budi": "shock",
+        "anto": "key"
+      }
     },
     {
       "frame": 385,
       "t": 16.042,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.9
+      "breath_y": 2.9,
+      "poses": {
+        "budi": "shock",
+        "anto": "key"
+      }
     },
     {
       "frame": 386,
@@ -5256,19 +6831,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.8
+      "breath_y": 2.8,
+      "poses": {
+        "budi": "shock",
+        "anto": "key"
+      }
     },
     {
       "frame": 387,
       "t": 16.125,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.6
+      "breath_y": 2.6,
+      "poses": {
+        "budi": "shock",
+        "anto": "key"
+      }
     },
     {
       "frame": 388,
@@ -5280,19 +6863,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.4
+      "breath_y": 2.4,
+      "poses": {
+        "budi": "shock",
+        "anto": "key"
+      }
     },
     {
       "frame": 389,
       "t": 16.208,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.2
+      "breath_y": 2.2,
+      "poses": {
+        "budi": "shock",
+        "anto": "key"
+      }
     },
     {
       "frame": 390,
@@ -5304,19 +6895,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2
+      "breath_y": 2,
+      "poses": {
+        "budi": "shock",
+        "anto": "key"
+      }
     },
     {
       "frame": 391,
       "t": 16.292,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.7
+      "breath_y": 1.7,
+      "poses": {
+        "budi": "shock",
+        "anto": "key"
+      }
     },
     {
       "frame": 392,
@@ -5328,7 +6927,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.4
+      "breath_y": 1.4,
+      "poses": {
+        "budi": "shock",
+        "anto": "key"
+      }
     },
     {
       "frame": 393,
@@ -5340,7 +6943,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1
+      "breath_y": 1,
+      "poses": {
+        "budi": "shock",
+        "anto": "key"
+      }
     },
     {
       "frame": 394,
@@ -5352,19 +6959,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.7
+      "breath_y": 0.7,
+      "poses": {
+        "budi": "shock",
+        "anto": "key"
+      }
     },
     {
       "frame": 395,
       "t": 16.458,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.4
+      "breath_y": 0.4,
+      "poses": {
+        "budi": "shock",
+        "anto": "key"
+      }
     },
     {
       "frame": 396,
@@ -5376,19 +6991,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0
+      "breath_y": 0,
+      "poses": {
+        "budi": "shock",
+        "anto": "key"
+      }
     },
     {
       "frame": 397,
       "t": 16.542,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -0.4
+      "breath_y": -0.4,
+      "poses": {
+        "budi": "shock",
+        "anto": "key"
+      }
     },
     {
       "frame": 398,
@@ -5400,19 +7023,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -0.7
+      "breath_y": -0.7,
+      "poses": {
+        "budi": "shock",
+        "anto": "key"
+      }
     },
     {
       "frame": 399,
       "t": 16.625,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1
+      "breath_y": -1,
+      "poses": {
+        "budi": "shock",
+        "anto": "key"
+      }
     },
     {
       "frame": 400,
@@ -5424,19 +7055,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.4
+      "breath_y": -1.4,
+      "poses": {
+        "budi": "shock",
+        "anto": "key"
+      }
     },
     {
       "frame": 401,
       "t": 16.708,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.7
+      "breath_y": -1.7,
+      "poses": {
+        "budi": "shock",
+        "anto": "key"
+      }
     },
     {
       "frame": 402,
@@ -5448,7 +7087,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2
+      "breath_y": -2,
+      "poses": {
+        "budi": "shock",
+        "anto": "key"
+      }
     },
     {
       "frame": 403,
@@ -5460,7 +7103,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.2
+      "breath_y": -2.2,
+      "poses": {
+        "budi": "shock",
+        "anto": "key"
+      }
     },
     {
       "frame": 404,
@@ -5472,19 +7119,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.4
+      "breath_y": -2.4,
+      "poses": {
+        "budi": "shock",
+        "anto": "key"
+      }
     },
     {
       "frame": 405,
       "t": 16.875,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.6
+      "breath_y": -2.6,
+      "poses": {
+        "budi": "shock",
+        "anto": "key"
+      }
     },
     {
       "frame": 406,
@@ -5496,19 +7151,47 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.8
+      "breath_y": -2.8,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      },
+      "ib": {
+        "budi": {
+          "from": "shock",
+          "p": 0.0
+        },
+        "anto": {
+          "from": "key",
+          "p": 0.0
+        }
+      }
     },
     {
       "frame": 407,
       "t": 16.958,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.9
+      "breath_y": -2.9,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      },
+      "ib": {
+        "budi": {
+          "from": "shock",
+          "p": 0.25
+        },
+        "anto": {
+          "from": "key",
+          "p": 0.25
+        }
+      }
     },
     {
       "frame": 408,
@@ -5520,19 +7203,47 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -3
+      "breath_y": -3,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      },
+      "ib": {
+        "budi": {
+          "from": "shock",
+          "p": 0.5
+        },
+        "anto": {
+          "from": "key",
+          "p": 0.5
+        }
+      }
     },
     {
       "frame": 409,
       "t": 17.042,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -3
+      "breath_y": -3,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      },
+      "ib": {
+        "budi": {
+          "from": "shock",
+          "p": 0.75
+        },
+        "anto": {
+          "from": "key",
+          "p": 0.75
+        }
+      }
     },
     {
       "frame": 410,
@@ -5544,19 +7255,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -3
+      "breath_y": -3,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 411,
       "t": 17.125,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.9
+      "breath_y": -2.9,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 412,
@@ -5568,7 +7287,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.8
+      "breath_y": -2.8,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 413,
@@ -5580,7 +7303,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.7
+      "breath_y": -2.7,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 414,
@@ -5592,19 +7319,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.5
+      "breath_y": -2.5,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 415,
       "t": 17.292,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.3
+      "breath_y": -2.3,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 416,
@@ -5616,19 +7351,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.1
+      "breath_y": -2.1,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 417,
       "t": 17.375,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.8
+      "breath_y": -1.8,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 418,
@@ -5640,19 +7383,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.5
+      "breath_y": -1.5,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 419,
       "t": 17.458,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.2
+      "breath_y": -1.2,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 420,
@@ -5664,19 +7415,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -0.8
+      "breath_y": -0.8,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 421,
       "t": 17.542,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -0.5
+      "breath_y": -0.5,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 422,
@@ -5688,7 +7447,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -0.1
+      "breath_y": -0.1,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 423,
@@ -5700,7 +7463,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.2
+      "breath_y": 0.2,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 424,
@@ -5712,19 +7479,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.6
+      "breath_y": 0.6,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 425,
       "t": 17.708,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.9
+      "breath_y": 0.9,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 426,
@@ -5736,19 +7511,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.2
+      "breath_y": 1.2,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 427,
       "t": 17.792,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.6
+      "breath_y": 1.6,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 428,
@@ -5760,19 +7543,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.9
+      "breath_y": 1.9,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 429,
       "t": 17.875,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.1
+      "breath_y": 2.1,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 430,
@@ -5784,19 +7575,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.4
+      "breath_y": 2.4,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 431,
       "t": 17.958,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.6
+      "breath_y": 2.6,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 432,
@@ -5808,7 +7607,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.7
+      "breath_y": 2.7,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 433,
@@ -5820,7 +7623,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.9
+      "breath_y": 2.9,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 434,
@@ -5832,19 +7639,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.9
+      "breath_y": 2.9,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 435,
       "t": 18.125,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 3
+      "breath_y": 3,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 436,
@@ -5856,19 +7671,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 3
+      "breath_y": 3,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 437,
       "t": 18.208,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 3
+      "breath_y": 3,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 438,
@@ -5880,19 +7703,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.9
+      "breath_y": 2.9,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 439,
       "t": 18.292,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.8
+      "breath_y": 2.8,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 440,
@@ -5904,19 +7735,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.6
+      "breath_y": 2.6,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 441,
       "t": 18.375,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.4
+      "breath_y": 2.4,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 442,
@@ -5928,7 +7767,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.2
+      "breath_y": 2.2,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 443,
@@ -5940,7 +7783,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.9
+      "breath_y": 1.9,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 444,
@@ -5952,19 +7799,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.6
+      "breath_y": 1.6,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 445,
       "t": 18.542,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.3
+      "breath_y": 1.3,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 446,
@@ -5976,19 +7831,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1
+      "breath_y": 1,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 447,
       "t": 18.625,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.6
+      "breath_y": 0.6,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 448,
@@ -6000,19 +7863,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.3
+      "breath_y": 0.3,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 449,
       "t": 18.708,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -0.1
+      "breath_y": -0.1,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 450,
@@ -6024,19 +7895,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -0.4
+      "breath_y": -0.4,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 451,
       "t": 18.792,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -0.8
+      "breath_y": -0.8,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 452,
@@ -6048,7 +7927,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.1
+      "breath_y": -1.1,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 453,
@@ -6060,7 +7943,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.4
+      "breath_y": -1.4,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 454,
@@ -6072,19 +7959,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.7
+      "breath_y": -1.7,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 455,
       "t": 18.958,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2
+      "breath_y": -2,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 456,
@@ -6096,19 +7991,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.3
+      "breath_y": -2.3,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 457,
       "t": 19.042,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.5
+      "breath_y": -2.5,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 458,
@@ -6120,19 +8023,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.7
+      "breath_y": -2.7,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 459,
       "t": 19.125,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.8
+      "breath_y": -2.8,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 460,
@@ -6144,19 +8055,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.9
+      "breath_y": -2.9,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 461,
       "t": 19.208,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": true,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -3
+      "breath_y": -3,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 462,
@@ -6168,19 +8087,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -3
+      "breath_y": -3,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 463,
       "t": 19.292,
       "mouth": 2,
-      "eyes_closed": false,
+      "eyes_closed": true,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -3
+      "breath_y": -3,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 464,
@@ -6192,19 +8119,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.9
+      "breath_y": -2.9,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 465,
       "t": 19.375,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.8
+      "breath_y": -2.8,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 466,
@@ -6216,19 +8151,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.7
+      "breath_y": -2.7,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 467,
       "t": 19.458,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.5
+      "breath_y": -2.5,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 468,
@@ -6240,19 +8183,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.3
+      "breath_y": -2.3,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 469,
       "t": 19.542,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2
+      "breath_y": -2,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 470,
@@ -6264,19 +8215,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.7
+      "breath_y": -1.7,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 471,
       "t": 19.625,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.4
+      "breath_y": -1.4,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 472,
@@ -6288,7 +8247,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.1
+      "breath_y": -1.1,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 473,
@@ -6300,7 +8263,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -0.8
+      "breath_y": -0.8,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 474,
@@ -6312,19 +8279,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -0.4
+      "breath_y": -0.4,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 475,
       "t": 19.792,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -0.1
+      "breath_y": -0.1,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 476,
@@ -6336,19 +8311,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.3
+      "breath_y": 0.3,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 477,
       "t": 19.875,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.6
+      "breath_y": 0.6,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 478,
@@ -6360,19 +8343,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1
+      "breath_y": 1,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 479,
       "t": 19.958,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.3
+      "breath_y": 1.3,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 480,
@@ -6384,19 +8375,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.6
+      "breath_y": 1.6,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 481,
       "t": 20.042,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.9
+      "breath_y": 1.9,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 482,
@@ -6408,7 +8407,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.2
+      "breath_y": 2.2,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 483,
@@ -6420,7 +8423,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.4
+      "breath_y": 2.4,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 484,
@@ -6432,19 +8439,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.6
+      "breath_y": 2.6,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 485,
       "t": 20.208,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.8
+      "breath_y": 2.8,
+      "poses": {
+        "budi": "key",
+        "anto": "tsk"
+      }
     },
     {
       "frame": 486,
@@ -6456,19 +8471,47 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.9
+      "breath_y": 2.9,
+      "poses": {
+        "budi": "tsk",
+        "anto": "key"
+      },
+      "ib": {
+        "budi": {
+          "from": "key",
+          "p": 0.25
+        },
+        "anto": {
+          "from": "tsk",
+          "p": 0.25
+        }
+      }
     },
     {
       "frame": 487,
       "t": 20.292,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 3
+      "breath_y": 3,
+      "poses": {
+        "budi": "tsk",
+        "anto": "key"
+      },
+      "ib": {
+        "budi": {
+          "from": "key",
+          "p": 0.5
+        },
+        "anto": {
+          "from": "tsk",
+          "p": 0.5
+        }
+      }
     },
     {
       "frame": 488,
@@ -6480,19 +8523,37 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 3
+      "breath_y": 3,
+      "poses": {
+        "budi": "tsk",
+        "anto": "key"
+      },
+      "ib": {
+        "budi": {
+          "from": "key",
+          "p": 0.75
+        },
+        "anto": {
+          "from": "tsk",
+          "p": 0.75
+        }
+      }
     },
     {
       "frame": 489,
       "t": 20.375,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 3
+      "breath_y": 3,
+      "poses": {
+        "budi": "tsk",
+        "anto": "key"
+      }
     },
     {
       "frame": 490,
@@ -6504,19 +8565,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.9
+      "breath_y": 2.9,
+      "poses": {
+        "budi": "tsk",
+        "anto": "key"
+      }
     },
     {
       "frame": 491,
       "t": 20.458,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.9
+      "breath_y": 2.9,
+      "poses": {
+        "budi": "tsk",
+        "anto": "key"
+      }
     },
     {
       "frame": 492,
@@ -6528,7 +8597,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.7
+      "breath_y": 2.7,
+      "poses": {
+        "budi": "tsk",
+        "anto": "key"
+      }
     },
     {
       "frame": 493,
@@ -6540,7 +8613,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.6
+      "breath_y": 2.6,
+      "poses": {
+        "budi": "tsk",
+        "anto": "key"
+      }
     },
     {
       "frame": 494,
@@ -6552,19 +8629,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.4
+      "breath_y": 2.4,
+      "poses": {
+        "budi": "tsk",
+        "anto": "key"
+      }
     },
     {
       "frame": 495,
       "t": 20.625,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.1
+      "breath_y": 2.1,
+      "poses": {
+        "budi": "tsk",
+        "anto": "key"
+      }
     },
     {
       "frame": 496,
@@ -6576,19 +8661,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.9
+      "breath_y": 1.9,
+      "poses": {
+        "budi": "tsk",
+        "anto": "key"
+      }
     },
     {
       "frame": 497,
       "t": 20.708,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.6
+      "breath_y": 1.6,
+      "poses": {
+        "budi": "tsk",
+        "anto": "key"
+      }
     },
     {
       "frame": 498,
@@ -6600,19 +8693,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.2
+      "breath_y": 1.2,
+      "poses": {
+        "budi": "tsk",
+        "anto": "key"
+      }
     },
     {
       "frame": 499,
       "t": 20.792,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.9
+      "breath_y": 0.9,
+      "poses": {
+        "budi": "tsk",
+        "anto": "key"
+      }
     },
     {
       "frame": 500,
@@ -6624,19 +8725,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.6
+      "breath_y": 0.6,
+      "poses": {
+        "budi": "tsk",
+        "anto": "key"
+      }
     },
     {
       "frame": 501,
       "t": 20.875,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.2
+      "breath_y": 0.2,
+      "poses": {
+        "budi": "tsk",
+        "anto": "key"
+      }
     },
     {
       "frame": 502,
@@ -6648,7 +8757,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -0.1
+      "breath_y": -0.1,
+      "poses": {
+        "budi": "tsk",
+        "anto": "key"
+      }
     },
     {
       "frame": 503,
@@ -6660,7 +8773,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -0.5
+      "breath_y": -0.5,
+      "poses": {
+        "budi": "tsk",
+        "anto": "key"
+      }
     },
     {
       "frame": 504,
@@ -6672,19 +8789,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -0.8
+      "breath_y": -0.8,
+      "poses": {
+        "budi": "tsk",
+        "anto": "key"
+      }
     },
     {
       "frame": 505,
       "t": 21.042,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.2
+      "breath_y": -1.2,
+      "poses": {
+        "budi": "tsk",
+        "anto": "key"
+      }
     },
     {
       "frame": 506,
@@ -6696,19 +8821,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.5
+      "breath_y": -1.5,
+      "poses": {
+        "budi": "tsk",
+        "anto": "key"
+      }
     },
     {
       "frame": 507,
       "t": 21.125,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.8
+      "breath_y": -1.8,
+      "poses": {
+        "budi": "tsk",
+        "anto": "key"
+      }
     },
     {
       "frame": 508,
@@ -6720,19 +8853,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.1
+      "breath_y": -2.1,
+      "poses": {
+        "budi": "tsk",
+        "anto": "key"
+      }
     },
     {
       "frame": 509,
       "t": 21.208,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.3
+      "breath_y": -2.3,
+      "poses": {
+        "budi": "tsk",
+        "anto": "key"
+      }
     },
     {
       "frame": 510,
@@ -6744,19 +8885,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.5
+      "breath_y": -2.5,
+      "poses": {
+        "budi": "tsk",
+        "anto": "key"
+      }
     },
     {
       "frame": 511,
       "t": 21.292,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.7
+      "breath_y": -2.7,
+      "poses": {
+        "budi": "tsk",
+        "anto": "key"
+      }
     },
     {
       "frame": 512,
@@ -6768,7 +8917,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.8
+      "breath_y": -2.8,
+      "poses": {
+        "budi": "tsk",
+        "anto": "key"
+      }
     },
     {
       "frame": 513,
@@ -6780,7 +8933,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.9
+      "breath_y": -2.9,
+      "poses": {
+        "budi": "tsk",
+        "anto": "key"
+      }
     },
     {
       "frame": 514,
@@ -6792,19 +8949,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -3
+      "breath_y": -3,
+      "poses": {
+        "budi": "tsk",
+        "anto": "key"
+      }
     },
     {
       "frame": 515,
       "t": 21.458,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -3
+      "breath_y": -3,
+      "poses": {
+        "budi": "tsk",
+        "anto": "key"
+      }
     },
     {
       "frame": 516,
@@ -6816,19 +8981,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -3
+      "breath_y": -3,
+      "poses": {
+        "budi": "tsk",
+        "anto": "key"
+      }
     },
     {
       "frame": 517,
       "t": 21.542,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.9
+      "breath_y": -2.9,
+      "poses": {
+        "budi": "tsk",
+        "anto": "key"
+      }
     },
     {
       "frame": 518,
@@ -6840,19 +9013,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.8
+      "breath_y": -2.8,
+      "poses": {
+        "budi": "tsk",
+        "anto": "key"
+      }
     },
     {
       "frame": 519,
       "t": 21.625,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.6
+      "breath_y": -2.6,
+      "poses": {
+        "budi": "tsk",
+        "anto": "key"
+      }
     },
     {
       "frame": 520,
@@ -6864,19 +9045,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.4
+      "breath_y": -2.4,
+      "poses": {
+        "budi": "tsk",
+        "anto": "key"
+      }
     },
     {
       "frame": 521,
       "t": 21.708,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.2
+      "breath_y": -2.2,
+      "poses": {
+        "budi": "tsk",
+        "anto": "key"
+      }
     },
     {
       "frame": 522,
@@ -6888,7 +9077,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2
+      "breath_y": -2,
+      "poses": {
+        "budi": "tsk",
+        "anto": "key"
+      }
     },
     {
       "frame": 523,
@@ -6900,7 +9093,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.7
+      "breath_y": -1.7,
+      "poses": {
+        "budi": "tsk",
+        "anto": "key"
+      }
     },
     {
       "frame": 524,
@@ -6912,19 +9109,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.4
+      "breath_y": -1.4,
+      "poses": {
+        "budi": "tsk",
+        "anto": "key"
+      }
     },
     {
       "frame": 525,
       "t": 21.875,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1
+      "breath_y": -1,
+      "poses": {
+        "budi": "tsk",
+        "anto": "key"
+      }
     },
     {
       "frame": 526,
@@ -6936,19 +9141,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -0.7
+      "breath_y": -0.7,
+      "poses": {
+        "budi": "tsk",
+        "anto": "key"
+      }
     },
     {
       "frame": 527,
       "t": 21.958,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.18,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -0.4
+      "breath_y": -0.4,
+      "poses": {
+        "budi": "tsk",
+        "anto": "key"
+      }
     },
     {
       "frame": 528,
@@ -6960,19 +9173,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0
+      "breath_y": 0,
+      "poses": {
+        "budi": "tsk",
+        "anto": "key"
+      }
     },
     {
       "frame": 529,
       "t": 22.042,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.4,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.4
+      "breath_y": 0.4,
+      "poses": {
+        "budi": "tsk",
+        "anto": "key"
+      }
     },
     {
       "frame": 530,
@@ -6984,19 +9205,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.7
+      "breath_y": 0.7,
+      "poses": {
+        "budi": "tsk",
+        "anto": "key"
+      }
     },
     {
       "frame": 531,
       "t": 22.125,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.4,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1
+      "breath_y": 1,
+      "poses": {
+        "budi": "tsk",
+        "anto": "key"
+      }
     },
     {
       "frame": 532,
@@ -7008,7 +9237,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.4
+      "breath_y": 1.4,
+      "poses": {
+        "budi": "tsk",
+        "anto": "key"
+      }
     },
     {
       "frame": 533,
@@ -7020,7 +9253,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.7
+      "breath_y": 1.7,
+      "poses": {
+        "budi": "tsk",
+        "anto": "key"
+      }
     },
     {
       "frame": 534,
@@ -7032,19 +9269,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2
+      "breath_y": 2,
+      "poses": {
+        "budi": "tsk",
+        "anto": "key"
+      }
     },
     {
       "frame": 535,
       "t": 22.292,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.4,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.2
+      "breath_y": 2.2,
+      "poses": {
+        "budi": "tsk",
+        "anto": "key"
+      }
     },
     {
       "frame": 536,
@@ -7056,19 +9301,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.4
+      "breath_y": 2.4,
+      "poses": {
+        "budi": "tsk",
+        "anto": "key"
+      }
     },
     {
       "frame": 537,
       "t": 22.375,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.4,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.6
+      "breath_y": 2.6,
+      "poses": {
+        "budi": "tsk",
+        "anto": "key"
+      }
     },
     {
       "frame": 538,
@@ -7080,7 +9333,17 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.8
+      "breath_y": 2.8,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      },
+      "ib": {
+        "budi": {
+          "from": "tsk",
+          "p": 0.0
+        }
+      }
     },
     {
       "frame": 539,
@@ -7092,7 +9355,17 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.9
+      "breath_y": 2.9,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      },
+      "ib": {
+        "budi": {
+          "from": "tsk",
+          "p": 0.25
+        }
+      }
     },
     {
       "frame": 540,
@@ -7104,7 +9377,17 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 3
+      "breath_y": 3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      },
+      "ib": {
+        "budi": {
+          "from": "tsk",
+          "p": 0.5
+        }
+      }
     },
     {
       "frame": 541,
@@ -7116,7 +9399,17 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 3
+      "breath_y": 3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      },
+      "ib": {
+        "budi": {
+          "from": "tsk",
+          "p": 0.75
+        }
+      }
     },
     {
       "frame": 542,
@@ -7128,7 +9421,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 3
+      "breath_y": 3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 543,
@@ -7140,7 +9437,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.9
+      "breath_y": 2.9,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 544,
@@ -7152,7 +9453,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.8
+      "breath_y": 2.8,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 545,
@@ -7164,7 +9469,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.7
+      "breath_y": 2.7,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 546,
@@ -7176,19 +9485,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.5
+      "breath_y": 2.5,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 547,
       "t": 22.792,
       "mouth": 0,
-      "eyes_closed": false,
+      "eyes_closed": true,
       "cam": {
         "zoom": 1.4,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.3
+      "breath_y": 2.3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 548,
@@ -7200,7 +9517,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.1
+      "breath_y": 2.1,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 549,
@@ -7212,7 +9533,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.8
+      "breath_y": 1.8,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 550,
@@ -7224,7 +9549,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.5
+      "breath_y": 1.5,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 551,
@@ -7236,7 +9565,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.2
+      "breath_y": 1.2,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 552,
@@ -7248,7 +9581,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.8
+      "breath_y": 0.8,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 553,
@@ -7260,7 +9597,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.5
+      "breath_y": 0.5,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 554,
@@ -7272,7 +9613,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.1
+      "breath_y": 0.1,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 555,
@@ -7284,7 +9629,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -0.2
+      "breath_y": -0.2,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 556,
@@ -7296,7 +9645,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -0.6
+      "breath_y": -0.6,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 557,
@@ -7308,7 +9661,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -0.9
+      "breath_y": -0.9,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 558,
@@ -7320,7 +9677,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.2
+      "breath_y": -1.2,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 559,
@@ -7332,7 +9693,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.6
+      "breath_y": -1.6,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 560,
@@ -7344,7 +9709,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.9
+      "breath_y": -1.9,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 561,
@@ -7356,7 +9725,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.1
+      "breath_y": -2.1,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 562,
@@ -7368,7 +9741,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.4
+      "breath_y": -2.4,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 563,
@@ -7380,7 +9757,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.6
+      "breath_y": -2.6,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 564,
@@ -7392,7 +9773,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.7
+      "breath_y": -2.7,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 565,
@@ -7404,7 +9789,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.9
+      "breath_y": -2.9,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 566,
@@ -7416,7 +9805,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.9
+      "breath_y": -2.9,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 567,
@@ -7428,7 +9821,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -3
+      "breath_y": -3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 568,
@@ -7440,7 +9837,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -3
+      "breath_y": -3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 569,
@@ -7452,7 +9853,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -3
+      "breath_y": -3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 570,
@@ -7464,7 +9869,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.9
+      "breath_y": -2.9,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 571,
@@ -7476,7 +9885,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.8
+      "breath_y": -2.8,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 572,
@@ -7488,7 +9901,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.6
+      "breath_y": -2.6,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 573,
@@ -7500,7 +9917,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.4
+      "breath_y": -2.4,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 574,
@@ -7512,7 +9933,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.2
+      "breath_y": -2.2,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 575,
@@ -7524,7 +9949,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.9
+      "breath_y": -1.9,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 576,
@@ -7536,7 +9965,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.6
+      "breath_y": -1.6,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 577,
@@ -7548,7 +9981,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.3
+      "breath_y": -1.3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 578,
@@ -7560,7 +9997,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1
+      "breath_y": -1,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 579,
@@ -7572,7 +10013,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -0.6
+      "breath_y": -0.6,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 580,
@@ -7584,7 +10029,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -0.3
+      "breath_y": -0.3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 581,
@@ -7596,7 +10045,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.1
+      "breath_y": 0.1,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 582,
@@ -7608,7 +10061,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.4
+      "breath_y": 0.4,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 583,
@@ -7620,7 +10077,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.8
+      "breath_y": 0.8,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 584,
@@ -7632,7 +10093,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.1
+      "breath_y": 1.1,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 585,
@@ -7644,7 +10109,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.4
+      "breath_y": 1.4,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 586,
@@ -7656,7 +10125,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.7
+      "breath_y": 1.7,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 587,
@@ -7668,7 +10141,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2
+      "breath_y": 2,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 588,
@@ -7680,7 +10157,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.3
+      "breath_y": 2.3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 589,
@@ -7692,7 +10173,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.5
+      "breath_y": 2.5,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 590,
@@ -7704,7 +10189,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.7
+      "breath_y": 2.7,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 591,
@@ -7716,7 +10205,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.8
+      "breath_y": 2.8,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 592,
@@ -7728,7 +10221,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.9
+      "breath_y": 2.9,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 593,
@@ -7740,7 +10237,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 3
+      "breath_y": 3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 594,
@@ -7752,7 +10253,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 3
+      "breath_y": 3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 595,
@@ -7764,7 +10269,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 3
+      "breath_y": 3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 596,
@@ -7776,7 +10285,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.9
+      "breath_y": 2.9,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 597,
@@ -7788,7 +10301,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.8
+      "breath_y": 2.8,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 598,
@@ -7800,7 +10317,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.7
+      "breath_y": 2.7,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 599,
@@ -7812,7 +10333,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.5
+      "breath_y": 2.5,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 600,
@@ -7824,7 +10349,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.3
+      "breath_y": 2.3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 601,
@@ -7836,7 +10365,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2
+      "breath_y": 2,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 602,
@@ -7848,7 +10381,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.7
+      "breath_y": 1.7,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 603,
@@ -7860,7 +10397,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.4
+      "breath_y": 1.4,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 604,
@@ -7872,7 +10413,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.1
+      "breath_y": 1.1,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 605,
@@ -7884,7 +10429,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.8
+      "breath_y": 0.8,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 606,
@@ -7896,7 +10445,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.4
+      "breath_y": 0.4,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 607,
@@ -7908,7 +10461,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.1
+      "breath_y": 0.1,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 608,
@@ -7920,19 +10477,39 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -0.3
+      "breath_y": -0.3,
+      "poses": {
+        "budi": "deadpan",
+        "anto": "key"
+      },
+      "ib": {
+        "budi": {
+          "from": "key",
+          "p": 0.0
+        }
+      }
     },
     {
       "frame": 609,
       "t": 25.375,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.4,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -0.6
+      "breath_y": -0.6,
+      "poses": {
+        "budi": "deadpan",
+        "anto": "key"
+      },
+      "ib": {
+        "budi": {
+          "from": "key",
+          "p": 0.25
+        }
+      }
     },
     {
       "frame": 610,
@@ -7944,19 +10521,39 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1
+      "breath_y": -1,
+      "poses": {
+        "budi": "deadpan",
+        "anto": "key"
+      },
+      "ib": {
+        "budi": {
+          "from": "key",
+          "p": 0.5
+        }
+      }
     },
     {
       "frame": 611,
       "t": 25.458,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.4,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.3
+      "breath_y": -1.3,
+      "poses": {
+        "budi": "deadpan",
+        "anto": "key"
+      },
+      "ib": {
+        "budi": {
+          "from": "key",
+          "p": 0.75
+        }
+      }
     },
     {
       "frame": 612,
@@ -7968,7 +10565,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.6
+      "breath_y": -1.6,
+      "poses": {
+        "budi": "deadpan",
+        "anto": "key"
+      }
     },
     {
       "frame": 613,
@@ -7980,7 +10581,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.9
+      "breath_y": -1.9,
+      "poses": {
+        "budi": "deadpan",
+        "anto": "key"
+      }
     },
     {
       "frame": 614,
@@ -7992,19 +10597,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.2
+      "breath_y": -2.2,
+      "poses": {
+        "budi": "deadpan",
+        "anto": "key"
+      }
     },
     {
       "frame": 615,
       "t": 25.625,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.4,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.4
+      "breath_y": -2.4,
+      "poses": {
+        "budi": "deadpan",
+        "anto": "key"
+      }
     },
     {
       "frame": 616,
@@ -8016,19 +10629,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.6
+      "breath_y": -2.6,
+      "poses": {
+        "budi": "deadpan",
+        "anto": "key"
+      }
     },
     {
       "frame": 617,
       "t": 25.708,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.4,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.8
+      "breath_y": -2.8,
+      "poses": {
+        "budi": "deadpan",
+        "anto": "key"
+      }
     },
     {
       "frame": 618,
@@ -8040,19 +10661,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.9
+      "breath_y": -2.9,
+      "poses": {
+        "budi": "deadpan",
+        "anto": "key"
+      }
     },
     {
       "frame": 619,
       "t": 25.792,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.4,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -3
+      "breath_y": -3,
+      "poses": {
+        "budi": "deadpan",
+        "anto": "key"
+      }
     },
     {
       "frame": 620,
@@ -8064,19 +10693,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -3
+      "breath_y": -3,
+      "poses": {
+        "budi": "deadpan",
+        "anto": "key"
+      }
     },
     {
       "frame": 621,
       "t": 25.875,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.4,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -3
+      "breath_y": -3,
+      "poses": {
+        "budi": "deadpan",
+        "anto": "key"
+      }
     },
     {
       "frame": 622,
@@ -8088,7 +10725,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.9
+      "breath_y": -2.9,
+      "poses": {
+        "budi": "deadpan",
+        "anto": "key"
+      }
     },
     {
       "frame": 623,
@@ -8100,7 +10741,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.9
+      "breath_y": -2.9,
+      "poses": {
+        "budi": "deadpan",
+        "anto": "key"
+      }
     },
     {
       "frame": 624,
@@ -8112,19 +10757,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.7
+      "breath_y": -2.7,
+      "poses": {
+        "budi": "deadpan",
+        "anto": "key"
+      }
     },
     {
       "frame": 625,
       "t": 26.042,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.4,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.6
+      "breath_y": -2.6,
+      "poses": {
+        "budi": "deadpan",
+        "anto": "key"
+      }
     },
     {
       "frame": 626,
@@ -8136,19 +10789,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.4
+      "breath_y": -2.4,
+      "poses": {
+        "budi": "deadpan",
+        "anto": "key"
+      }
     },
     {
       "frame": 627,
       "t": 26.125,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.4,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.1
+      "breath_y": -2.1,
+      "poses": {
+        "budi": "deadpan",
+        "anto": "key"
+      }
     },
     {
       "frame": 628,
@@ -8160,19 +10821,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.9
+      "breath_y": -1.9,
+      "poses": {
+        "budi": "deadpan",
+        "anto": "key"
+      }
     },
     {
       "frame": 629,
       "t": 26.208,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": true,
       "cam": {
         "zoom": 1.4,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.6
+      "breath_y": -1.6,
+      "poses": {
+        "budi": "deadpan",
+        "anto": "key"
+      }
     },
     {
       "frame": 630,
@@ -8184,19 +10853,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.2
+      "breath_y": -1.2,
+      "poses": {
+        "budi": "deadpan",
+        "anto": "key"
+      }
     },
     {
       "frame": 631,
       "t": 26.292,
-      "mouth": 1,
-      "eyes_closed": false,
+      "mouth": 2,
+      "eyes_closed": true,
       "cam": {
         "zoom": 1.4,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -0.9
+      "breath_y": -0.9,
+      "poses": {
+        "budi": "deadpan",
+        "anto": "key"
+      }
     },
     {
       "frame": 632,
@@ -8208,7 +10885,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -0.6
+      "breath_y": -0.6,
+      "poses": {
+        "budi": "deadpan",
+        "anto": "key"
+      }
     },
     {
       "frame": 633,
@@ -8220,7 +10901,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -0.2
+      "breath_y": -0.2,
+      "poses": {
+        "budi": "deadpan",
+        "anto": "key"
+      }
     },
     {
       "frame": 634,
@@ -8232,19 +10917,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.1
+      "breath_y": 0.1,
+      "poses": {
+        "budi": "deadpan",
+        "anto": "key"
+      }
     },
     {
       "frame": 635,
       "t": 26.458,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.4,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.5
+      "breath_y": 0.5,
+      "poses": {
+        "budi": "deadpan",
+        "anto": "key"
+      }
     },
     {
       "frame": 636,
@@ -8256,19 +10949,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.8
+      "breath_y": 0.8,
+      "poses": {
+        "budi": "deadpan",
+        "anto": "key"
+      }
     },
     {
       "frame": 637,
       "t": 26.542,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.4,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.2
+      "breath_y": 1.2,
+      "poses": {
+        "budi": "deadpan",
+        "anto": "key"
+      }
     },
     {
       "frame": 638,
@@ -8280,19 +10981,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.5
+      "breath_y": 1.5,
+      "poses": {
+        "budi": "deadpan",
+        "anto": "key"
+      }
     },
     {
       "frame": 639,
       "t": 26.625,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.4,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.8
+      "breath_y": 1.8,
+      "poses": {
+        "budi": "deadpan",
+        "anto": "key"
+      }
     },
     {
       "frame": 640,
@@ -8304,19 +11013,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.1
+      "breath_y": 2.1,
+      "poses": {
+        "budi": "deadpan",
+        "anto": "key"
+      }
     },
     {
       "frame": 641,
       "t": 26.708,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.4,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.3
+      "breath_y": 2.3,
+      "poses": {
+        "budi": "deadpan",
+        "anto": "key"
+      }
     },
     {
       "frame": 642,
@@ -8328,7 +11045,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.5
+      "breath_y": 2.5,
+      "poses": {
+        "budi": "deadpan",
+        "anto": "key"
+      }
     },
     {
       "frame": 643,
@@ -8340,7 +11061,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.7
+      "breath_y": 2.7,
+      "poses": {
+        "budi": "deadpan",
+        "anto": "key"
+      }
     },
     {
       "frame": 644,
@@ -8352,19 +11077,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.8
+      "breath_y": 2.8,
+      "poses": {
+        "budi": "deadpan",
+        "anto": "key"
+      }
     },
     {
       "frame": 645,
       "t": 26.875,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.4,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.9
+      "breath_y": 2.9,
+      "poses": {
+        "budi": "deadpan",
+        "anto": "key"
+      }
     },
     {
       "frame": 646,
@@ -8376,19 +11109,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 3
+      "breath_y": 3,
+      "poses": {
+        "budi": "deadpan",
+        "anto": "key"
+      }
     },
     {
       "frame": 647,
       "t": 26.958,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.4,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 3
+      "breath_y": 3,
+      "poses": {
+        "budi": "deadpan",
+        "anto": "key"
+      }
     },
     {
       "frame": 648,
@@ -8400,19 +11141,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 3
+      "breath_y": 3,
+      "poses": {
+        "budi": "deadpan",
+        "anto": "key"
+      }
     },
     {
       "frame": 649,
       "t": 27.042,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.4,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.9
+      "breath_y": 2.9,
+      "poses": {
+        "budi": "deadpan",
+        "anto": "key"
+      }
     },
     {
       "frame": 650,
@@ -8424,19 +11173,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.8
+      "breath_y": 2.8,
+      "poses": {
+        "budi": "deadpan",
+        "anto": "key"
+      }
     },
     {
       "frame": 651,
       "t": 27.125,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.4,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.6
+      "breath_y": 2.6,
+      "poses": {
+        "budi": "deadpan",
+        "anto": "key"
+      }
     },
     {
       "frame": 652,
@@ -8448,7 +11205,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.4
+      "breath_y": 2.4,
+      "poses": {
+        "budi": "deadpan",
+        "anto": "key"
+      }
     },
     {
       "frame": 653,
@@ -8460,7 +11221,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.2
+      "breath_y": 2.2,
+      "poses": {
+        "budi": "deadpan",
+        "anto": "key"
+      }
     },
     {
       "frame": 654,
@@ -8472,19 +11237,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2
+      "breath_y": 2,
+      "poses": {
+        "budi": "deadpan",
+        "anto": "key"
+      }
     },
     {
       "frame": 655,
       "t": 27.292,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.4,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.7
+      "breath_y": 1.7,
+      "poses": {
+        "budi": "deadpan",
+        "anto": "key"
+      }
     },
     {
       "frame": 656,
@@ -8496,19 +11269,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.4
+      "breath_y": 1.4,
+      "poses": {
+        "budi": "deadpan",
+        "anto": "key"
+      }
     },
     {
       "frame": 657,
       "t": 27.375,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.4,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1
+      "breath_y": 1,
+      "poses": {
+        "budi": "deadpan",
+        "anto": "key"
+      }
     },
     {
       "frame": 658,
@@ -8520,19 +11301,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.7
+      "breath_y": 0.7,
+      "poses": {
+        "budi": "deadpan",
+        "anto": "key"
+      }
     },
     {
       "frame": 659,
       "t": 27.458,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.4,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.4
+      "breath_y": 0.4,
+      "poses": {
+        "budi": "deadpan",
+        "anto": "key"
+      }
     },
     {
       "frame": 660,
@@ -8544,19 +11333,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0
+      "breath_y": 0,
+      "poses": {
+        "budi": "deadpan",
+        "anto": "key"
+      }
     },
     {
       "frame": 661,
       "t": 27.542,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.4,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -0.4
+      "breath_y": -0.4,
+      "poses": {
+        "budi": "deadpan",
+        "anto": "key"
+      }
     },
     {
       "frame": 662,
@@ -8568,7 +11365,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -0.7
+      "breath_y": -0.7,
+      "poses": {
+        "budi": "deadpan",
+        "anto": "key"
+      }
     },
     {
       "frame": 663,
@@ -8580,7 +11381,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1
+      "breath_y": -1,
+      "poses": {
+        "budi": "deadpan",
+        "anto": "key"
+      }
     },
     {
       "frame": 664,
@@ -8592,19 +11397,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.4
+      "breath_y": -1.4,
+      "poses": {
+        "budi": "deadpan",
+        "anto": "key"
+      }
     },
     {
       "frame": 665,
       "t": 27.708,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.4,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.7
+      "breath_y": -1.7,
+      "poses": {
+        "budi": "deadpan",
+        "anto": "key"
+      }
     },
     {
       "frame": 666,
@@ -8616,19 +11429,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2
+      "breath_y": -2,
+      "poses": {
+        "budi": "deadpan",
+        "anto": "key"
+      }
     },
     {
       "frame": 667,
       "t": 27.792,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.4,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.2
+      "breath_y": -2.2,
+      "poses": {
+        "budi": "deadpan",
+        "anto": "key"
+      }
     },
     {
       "frame": 668,
@@ -8640,19 +11461,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.4
+      "breath_y": -2.4,
+      "poses": {
+        "budi": "deadpan",
+        "anto": "key"
+      }
     },
     {
       "frame": 669,
       "t": 27.875,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.4,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.6
+      "breath_y": -2.6,
+      "poses": {
+        "budi": "deadpan",
+        "anto": "key"
+      }
     },
     {
       "frame": 670,
@@ -8664,19 +11493,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.8
+      "breath_y": -2.8,
+      "poses": {
+        "budi": "deadpan",
+        "anto": "key"
+      }
     },
     {
       "frame": 671,
       "t": 27.958,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.4,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.9
+      "breath_y": -2.9,
+      "poses": {
+        "budi": "deadpan",
+        "anto": "key"
+      }
     },
     {
       "frame": 672,
@@ -8688,7 +11525,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -3
+      "breath_y": -3,
+      "poses": {
+        "budi": "deadpan",
+        "anto": "key"
+      }
     },
     {
       "frame": 673,
@@ -8700,7 +11541,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -3
+      "breath_y": -3,
+      "poses": {
+        "budi": "deadpan",
+        "anto": "key"
+      }
     },
     {
       "frame": 674,
@@ -8712,19 +11557,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -3
+      "breath_y": -3,
+      "poses": {
+        "budi": "deadpan",
+        "anto": "key"
+      }
     },
     {
       "frame": 675,
       "t": 28.125,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.4,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.9
+      "breath_y": -2.9,
+      "poses": {
+        "budi": "deadpan",
+        "anto": "key"
+      }
     },
     {
       "frame": 676,
@@ -8736,19 +11589,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.8
+      "breath_y": -2.8,
+      "poses": {
+        "budi": "deadpan",
+        "anto": "key"
+      }
     },
     {
       "frame": 677,
       "t": 28.208,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.4,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.7
+      "breath_y": -2.7,
+      "poses": {
+        "budi": "deadpan",
+        "anto": "key"
+      }
     },
     {
       "frame": 678,
@@ -8760,19 +11621,47 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.5
+      "breath_y": -2.5,
+      "poses": {
+        "budi": "key",
+        "anto": "delight"
+      },
+      "ib": {
+        "budi": {
+          "from": "deadpan",
+          "p": 0.25
+        },
+        "anto": {
+          "from": "key",
+          "p": 0.25
+        }
+      }
     },
     {
       "frame": 679,
       "t": 28.292,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.4,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.3
+      "breath_y": -2.3,
+      "poses": {
+        "budi": "key",
+        "anto": "delight"
+      },
+      "ib": {
+        "budi": {
+          "from": "deadpan",
+          "p": 0.5
+        },
+        "anto": {
+          "from": "key",
+          "p": 0.5
+        }
+      }
     },
     {
       "frame": 680,
@@ -8784,19 +11673,37 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2.1
+      "breath_y": -2.1,
+      "poses": {
+        "budi": "key",
+        "anto": "delight"
+      },
+      "ib": {
+        "budi": {
+          "from": "deadpan",
+          "p": 0.75
+        },
+        "anto": {
+          "from": "key",
+          "p": 0.75
+        }
+      }
     },
     {
       "frame": 681,
       "t": 28.375,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.4,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.8
+      "breath_y": -1.8,
+      "poses": {
+        "budi": "key",
+        "anto": "delight"
+      }
     },
     {
       "frame": 682,
@@ -8808,7 +11715,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.5
+      "breath_y": -1.5,
+      "poses": {
+        "budi": "key",
+        "anto": "delight"
+      }
     },
     {
       "frame": 683,
@@ -8820,7 +11731,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.2
+      "breath_y": -1.2,
+      "poses": {
+        "budi": "key",
+        "anto": "delight"
+      }
     },
     {
       "frame": 684,
@@ -8832,19 +11747,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -0.8
+      "breath_y": -0.8,
+      "poses": {
+        "budi": "key",
+        "anto": "delight"
+      }
     },
     {
       "frame": 685,
       "t": 28.542,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.4,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -0.5
+      "breath_y": -0.5,
+      "poses": {
+        "budi": "key",
+        "anto": "delight"
+      }
     },
     {
       "frame": 686,
@@ -8856,19 +11779,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -0.1
+      "breath_y": -0.1,
+      "poses": {
+        "budi": "key",
+        "anto": "delight"
+      }
     },
     {
       "frame": 687,
       "t": 28.625,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.4,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.2
+      "breath_y": 0.2,
+      "poses": {
+        "budi": "key",
+        "anto": "delight"
+      }
     },
     {
       "frame": 688,
@@ -8880,19 +11811,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.6
+      "breath_y": 0.6,
+      "poses": {
+        "budi": "key",
+        "anto": "delight"
+      }
     },
     {
       "frame": 689,
       "t": 28.708,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.4,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.9
+      "breath_y": 0.9,
+      "poses": {
+        "budi": "key",
+        "anto": "delight"
+      }
     },
     {
       "frame": 690,
@@ -8904,19 +11843,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.2
+      "breath_y": 1.2,
+      "poses": {
+        "budi": "key",
+        "anto": "delight"
+      }
     },
     {
       "frame": 691,
       "t": 28.792,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.4,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.6
+      "breath_y": 1.6,
+      "poses": {
+        "budi": "key",
+        "anto": "delight"
+      }
     },
     {
       "frame": 692,
@@ -8928,7 +11875,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.9
+      "breath_y": 1.9,
+      "poses": {
+        "budi": "key",
+        "anto": "delight"
+      }
     },
     {
       "frame": 693,
@@ -8940,7 +11891,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.1
+      "breath_y": 2.1,
+      "poses": {
+        "budi": "key",
+        "anto": "delight"
+      }
     },
     {
       "frame": 694,
@@ -8952,19 +11907,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.4
+      "breath_y": 2.4,
+      "poses": {
+        "budi": "key",
+        "anto": "delight"
+      }
     },
     {
       "frame": 695,
       "t": 28.958,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.4,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.6
+      "breath_y": 2.6,
+      "poses": {
+        "budi": "key",
+        "anto": "delight"
+      }
     },
     {
       "frame": 696,
@@ -8976,19 +11939,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.7
+      "breath_y": 2.7,
+      "poses": {
+        "budi": "key",
+        "anto": "delight"
+      }
     },
     {
       "frame": 697,
       "t": 29.042,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.4,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.9
+      "breath_y": 2.9,
+      "poses": {
+        "budi": "key",
+        "anto": "delight"
+      }
     },
     {
       "frame": 698,
@@ -9000,19 +11971,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.9
+      "breath_y": 2.9,
+      "poses": {
+        "budi": "key",
+        "anto": "delight"
+      }
     },
     {
       "frame": 699,
       "t": 29.125,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.4,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 3
+      "breath_y": 3,
+      "poses": {
+        "budi": "key",
+        "anto": "delight"
+      }
     },
     {
       "frame": 700,
@@ -9024,19 +12003,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 3
+      "breath_y": 3,
+      "poses": {
+        "budi": "key",
+        "anto": "delight"
+      }
     },
     {
       "frame": 701,
       "t": 29.208,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.4,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 3
+      "breath_y": 3,
+      "poses": {
+        "budi": "key",
+        "anto": "delight"
+      }
     },
     {
       "frame": 702,
@@ -9048,7 +12035,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.9
+      "breath_y": 2.9,
+      "poses": {
+        "budi": "key",
+        "anto": "delight"
+      }
     },
     {
       "frame": 703,
@@ -9060,7 +12051,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.8
+      "breath_y": 2.8,
+      "poses": {
+        "budi": "key",
+        "anto": "delight"
+      }
     },
     {
       "frame": 704,
@@ -9072,19 +12067,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.6
+      "breath_y": 2.6,
+      "poses": {
+        "budi": "key",
+        "anto": "delight"
+      }
     },
     {
       "frame": 705,
       "t": 29.375,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.4,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.4
+      "breath_y": 2.4,
+      "poses": {
+        "budi": "key",
+        "anto": "delight"
+      }
     },
     {
       "frame": 706,
@@ -9096,19 +12099,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 2.2
+      "breath_y": 2.2,
+      "poses": {
+        "budi": "key",
+        "anto": "delight"
+      }
     },
     {
       "frame": 707,
       "t": 29.458,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.4,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.9
+      "breath_y": 1.9,
+      "poses": {
+        "budi": "key",
+        "anto": "delight"
+      }
     },
     {
       "frame": 708,
@@ -9120,19 +12131,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.6
+      "breath_y": 1.6,
+      "poses": {
+        "budi": "key",
+        "anto": "delight"
+      }
     },
     {
       "frame": 709,
       "t": 29.542,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.4,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1.3
+      "breath_y": 1.3,
+      "poses": {
+        "budi": "key",
+        "anto": "delight"
+      }
     },
     {
       "frame": 710,
@@ -9144,19 +12163,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 1
+      "breath_y": 1,
+      "poses": {
+        "budi": "key",
+        "anto": "delight"
+      }
     },
     {
       "frame": 711,
       "t": 29.625,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.4,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.6
+      "breath_y": 0.6,
+      "poses": {
+        "budi": "key",
+        "anto": "delight"
+      }
     },
     {
       "frame": 712,
@@ -9168,7 +12195,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": 0.3
+      "breath_y": 0.3,
+      "poses": {
+        "budi": "key",
+        "anto": "delight"
+      }
     },
     {
       "frame": 713,
@@ -9180,7 +12211,11 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -0.1
+      "breath_y": -0.1,
+      "poses": {
+        "budi": "key",
+        "anto": "delight"
+      }
     },
     {
       "frame": 714,
@@ -9192,19 +12227,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -0.4
+      "breath_y": -0.4,
+      "poses": {
+        "budi": "key",
+        "anto": "delight"
+      }
     },
     {
       "frame": 715,
       "t": 29.792,
-      "mouth": 2,
-      "eyes_closed": false,
+      "mouth": 1,
+      "eyes_closed": true,
       "cam": {
         "zoom": 1.4,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -0.8
+      "breath_y": -0.8,
+      "poses": {
+        "budi": "key",
+        "anto": "delight"
+      }
     },
     {
       "frame": 716,
@@ -9216,19 +12259,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.1
+      "breath_y": -1.1,
+      "poses": {
+        "budi": "key",
+        "anto": "delight"
+      }
     },
     {
       "frame": 717,
       "t": 29.875,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.4,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.4
+      "breath_y": -1.4,
+      "poses": {
+        "budi": "key",
+        "anto": "delight"
+      }
     },
     {
       "frame": 718,
@@ -9240,19 +12291,27 @@
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -1.7
+      "breath_y": -1.7,
+      "poses": {
+        "budi": "key",
+        "anto": "delight"
+      }
     },
     {
       "frame": 719,
       "t": 29.958,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.4,
         "pan_x": 0,
         "pan_y": 0
       },
-      "breath_y": -2
+      "breath_y": -2,
+      "poses": {
+        "budi": "key",
+        "anto": "delight"
+      }
     },
     {
       "frame": 720,
@@ -9264,19 +12323,27 @@
         "pan_x": -19,
         "pan_y": 0
       },
-      "breath_y": -2.3
+      "breath_y": -2.3,
+      "poses": {
+        "budi": "key",
+        "anto": "delight"
+      }
     },
     {
       "frame": 721,
       "t": 30.042,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.058,
         "pan_x": -19,
         "pan_y": 0
       },
-      "breath_y": -2.5
+      "breath_y": -2.5,
+      "poses": {
+        "budi": "key",
+        "anto": "delight"
+      }
     },
     {
       "frame": 722,
@@ -9288,7 +12355,11 @@
         "pan_x": -19,
         "pan_y": 0
       },
-      "breath_y": -2.7
+      "breath_y": -2.7,
+      "poses": {
+        "budi": "key",
+        "anto": "delight"
+      }
     },
     {
       "frame": 723,
@@ -9300,7 +12371,11 @@
         "pan_x": -19,
         "pan_y": 0
       },
-      "breath_y": -2.8
+      "breath_y": -2.8,
+      "poses": {
+        "budi": "key",
+        "anto": "delight"
+      }
     },
     {
       "frame": 724,
@@ -9312,19 +12387,27 @@
         "pan_x": -19,
         "pan_y": 0
       },
-      "breath_y": -2.9
+      "breath_y": -2.9,
+      "poses": {
+        "budi": "key",
+        "anto": "delight"
+      }
     },
     {
       "frame": 725,
       "t": 30.208,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.058,
         "pan_x": -19,
         "pan_y": 0
       },
-      "breath_y": -3
+      "breath_y": -3,
+      "poses": {
+        "budi": "key",
+        "anto": "delight"
+      }
     },
     {
       "frame": 726,
@@ -9336,19 +12419,27 @@
         "pan_x": -19,
         "pan_y": 0
       },
-      "breath_y": -3
+      "breath_y": -3,
+      "poses": {
+        "budi": "key",
+        "anto": "delight"
+      }
     },
     {
       "frame": 727,
       "t": 30.292,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.058,
         "pan_x": -19,
         "pan_y": 0
       },
-      "breath_y": -3
+      "breath_y": -3,
+      "poses": {
+        "budi": "key",
+        "anto": "delight"
+      }
     },
     {
       "frame": 728,
@@ -9360,19 +12451,27 @@
         "pan_x": -20,
         "pan_y": 0
       },
-      "breath_y": -2.9
+      "breath_y": -2.9,
+      "poses": {
+        "budi": "key",
+        "anto": "delight"
+      }
     },
     {
       "frame": 729,
       "t": 30.375,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.059,
         "pan_x": -20,
         "pan_y": 0
       },
-      "breath_y": -2.8
+      "breath_y": -2.8,
+      "poses": {
+        "budi": "key",
+        "anto": "delight"
+      }
     },
     {
       "frame": 730,
@@ -9384,19 +12483,27 @@
         "pan_x": -20,
         "pan_y": 0
       },
-      "breath_y": -2.7
+      "breath_y": -2.7,
+      "poses": {
+        "budi": "key",
+        "anto": "delight"
+      }
     },
     {
       "frame": 731,
       "t": 30.458,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.059,
         "pan_x": -20,
         "pan_y": 0
       },
-      "breath_y": -2.5
+      "breath_y": -2.5,
+      "poses": {
+        "budi": "key",
+        "anto": "delight"
+      }
     },
     {
       "frame": 732,
@@ -9408,7 +12515,11 @@
         "pan_x": -20,
         "pan_y": 0
       },
-      "breath_y": -2.3
+      "breath_y": -2.3,
+      "poses": {
+        "budi": "key",
+        "anto": "delight"
+      }
     },
     {
       "frame": 733,
@@ -9420,7 +12531,11 @@
         "pan_x": -20,
         "pan_y": 0
       },
-      "breath_y": -2
+      "breath_y": -2,
+      "poses": {
+        "budi": "key",
+        "anto": "delight"
+      }
     },
     {
       "frame": 734,
@@ -9432,19 +12547,27 @@
         "pan_x": -20,
         "pan_y": 0
       },
-      "breath_y": -1.7
+      "breath_y": -1.7,
+      "poses": {
+        "budi": "key",
+        "anto": "delight"
+      }
     },
     {
       "frame": 735,
       "t": 30.625,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.059,
         "pan_x": -20,
         "pan_y": 0
       },
-      "breath_y": -1.4
+      "breath_y": -1.4,
+      "poses": {
+        "budi": "key",
+        "anto": "delight"
+      }
     },
     {
       "frame": 736,
@@ -9456,19 +12579,27 @@
         "pan_x": -20,
         "pan_y": 0
       },
-      "breath_y": -1.1
+      "breath_y": -1.1,
+      "poses": {
+        "budi": "key",
+        "anto": "delight"
+      }
     },
     {
       "frame": 737,
       "t": 30.708,
-      "mouth": 2,
+      "mouth": 1,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.059,
         "pan_x": -20,
         "pan_y": 0
       },
-      "breath_y": -0.8
+      "breath_y": -0.8,
+      "poses": {
+        "budi": "key",
+        "anto": "delight"
+      }
     },
     {
       "frame": 738,
@@ -9480,19 +12611,27 @@
         "pan_x": -20,
         "pan_y": 0
       },
-      "breath_y": -0.4
+      "breath_y": -0.4,
+      "poses": {
+        "budi": "key",
+        "anto": "delight"
+      }
     },
     {
       "frame": 739,
       "t": 30.792,
-      "mouth": 1,
+      "mouth": 2,
       "eyes_closed": false,
       "cam": {
         "zoom": 1.059,
         "pan_x": -20,
         "pan_y": 0
       },
-      "breath_y": -0.1
+      "breath_y": -0.1,
+      "poses": {
+        "budi": "key",
+        "anto": "delight"
+      }
     },
     {
       "frame": 740,
@@ -9504,7 +12643,11 @@
         "pan_x": -20,
         "pan_y": 0
       },
-      "breath_y": 0.3
+      "breath_y": 0.3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 741,
@@ -9516,7 +12659,11 @@
         "pan_x": -20,
         "pan_y": 0
       },
-      "breath_y": 0.6
+      "breath_y": 0.6,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 742,
@@ -9528,7 +12675,11 @@
         "pan_x": -20,
         "pan_y": 0
       },
-      "breath_y": 1
+      "breath_y": 1,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 743,
@@ -9540,7 +12691,11 @@
         "pan_x": -20,
         "pan_y": 0
       },
-      "breath_y": 1.3
+      "breath_y": 1.3,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 744,
@@ -9552,7 +12707,11 @@
         "pan_x": -20,
         "pan_y": 0
       },
-      "breath_y": 1.6
+      "breath_y": 1.6,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 745,
@@ -9564,7 +12723,11 @@
         "pan_x": -20,
         "pan_y": 0
       },
-      "breath_y": 1.9
+      "breath_y": 1.9,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     },
     {
       "frame": 746,
@@ -9576,7 +12739,33 @@
         "pan_x": -20,
         "pan_y": 0
       },
-      "breath_y": 2.2
+      "breath_y": 2.2,
+      "poses": {
+        "budi": "key",
+        "anto": "key"
+      }
     }
-  ]
+  ],
+  "poses": {
+    "budi": {
+      "key": "shot2-budi",
+      "delight": "shot5-budi",
+      "hmm": "shot2-budi",
+      "point": "shot4-budi",
+      "turn": "shot3-budi",
+      "tsk": "shot4-budi",
+      "deadpan": "shot5-budi",
+      "shock": "shot3-budi"
+    },
+    "anto": {
+      "key": "shot4-anto",
+      "delight": "shot2-anto",
+      "hmm": "shot4-anto",
+      "point": "shot3-anto",
+      "turn": "shot5-anto",
+      "tsk": "shot4-anto",
+      "deadpan": "shot5-anto",
+      "shock": "shot4-anto"
+    }
+  }
 }

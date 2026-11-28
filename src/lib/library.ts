@@ -29,6 +29,18 @@ export interface LibraryEntry {
   height: number;
   source: "seed" | "generated" | "upload";
   created_at: string;
+  /** Layer scene asal cel ini (mis. "shot3-budi") — file + anchor wajah
+   *  pose diambil dari layer itu. */
+  source_layer?: string;
+  /** true bila gambar ini memang digambar sebagai pose tersebut; false
+   *  bila hanya cel terdekat yang dipakai sementara (lihat missing). */
+  dedicated?: boolean;
+  /** true = belum ada gambar khusus pose ini; `file` adalah cel fallback
+   *  terdekat yang dipakai sementara. Daftar ini yang harus di-generate
+   *  lewat Generator studio (prompt di bawah). */
+  missing?: boolean;
+  /** Prompt generate gambar khusus pose ini (dipakai bila missing). */
+  prompt?: string;
 }
 
 export interface LibraryManifest {

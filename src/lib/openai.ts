@@ -2,6 +2,8 @@
 // tidak pernah di-hardcode, tidak pernah ditulis ke file/log, dan tidak
 // pernah dikirim ke browser. Bila env kosong, pemanggil mendapat error
 // yang jelas (UI menampilkan instruksi pengaturan key).
+import { classifyPose, heldFrame, IB_FRAMES, type PoseId } from "@/lib/poses";
+import type { DialogueSegment, TimesheetFrame } from "@/lib/scene";
 
 const API_BASE = "https://api.openai.com/v1";
 
@@ -102,19 +104,29 @@ FORMAT OUTPUT (satu objek JSON saja, tanpa markdown, tanpa penjelasan):
 export interface TimesheetResult {
   duration: number;
   frames: number;
-  dialogue: { speaker: string; start: number; end: number; text: string }[];
+  dialogue: DialogueSegment[];
   subtitles: { start: number; end: number; text: string }[];
-  timesheet: {
-    frame: number;
-    t: number;
-    mouth: 0 | 1 | 2;
-    eyes_closed: boolean;
-    cam: { zoom: number; pan_x: number; pan_y: number };
-    breath_y: number;
-  }[];
+  timesheet: TimesheetFrame[];
 }
 
 const MOUTH_PATTERN: (0 | 1 | 2)[] = [2, 1, 2, 2, 1]; // variasi mulut selama bicara
+
+/** Pose tiap tokoh pada detik t, dari segmen dialog: pembicara memakai
+ *  pose hasil klasifikasi kalimatnya (atau seg.pose bila sudah ada),
+ *  pendengar memakai "key". */
+function posesAtTime(dialogue: DialogueSegment[], t: number): Record<string, PoseId> {
+  const out: Record<string, PoseId> = {};
+  for (const d of dialogue) {
+    const s = d.speaker.toLowerCase();
+    if (s !== "narator" && !(s in out)) out[s] = "key";
+  }
+  const seg = dialogue.find((d) => t >= d.start && t < d.end);
+  if (seg) {
+    const s = seg.speaker.toLowerCase();
+    if (s !== "narator") out[s] = seg.pose ?? classifyPose(seg.text);
+  }
+  return out;
+}
 
 /** Bangun array timesheet per frame SECARA DETERMINISTIK dari timing
  *  dialogue (tanpa memanggil LLM lagi). Aturan yang dulu ditulis LLM
@@ -126,23 +138,36 @@ const MOUTH_PATTERN: (0 | 1 | 2)[] = [2, 1, 2, 2, 1]; // variasi mulut selama bi
  *  - eyes_closed true 3 frame berturut-turut tiap 84 frame (~3,5 dtk).
  *  - breath_y sinus +-3 px, periode 2,2 detik.
  *  - cam default zoom pelan 1.0 -> 1.06 + pan_x 0 -> -20 sepanjang scene;
- *    bila cameraShots diisi, cam ditimpa dari rencana kamera (applyCameraPlan). */
+ *    bila cameraShots diisi, cam ditimpa dari rencana kamera (applyCameraPlan).
+ *  - POSE (ala Manzai): tiap segmen dialog memberi satu pose ke
+ *    pembicaranya (klasifikasi isi kalimat), pendengar = "key";
+ *    disimpan per frame di `poses` supaya preview dan render membaca
+ *    sumber yang sama.
+ *  - IN-BETWEEN: 4 frame pertama segmen baru yang pose tokohnya berubah
+ *    ditandai `ib` (pose asal + progress) — renderer memakai fallback
+ *    transform (settle) kecuali file ib ada di library.
+ *  - ON-TWOS: mulut, kedip, dan pose dihitung dari frame genap ke bawah
+ *    (heldFrame) — tiap gambar unik ditahan 2 frame, 12 gambar/detik;
+ *    cam + napas tetap per frame (transform, bukan gambar). */
 export function buildTimesheetFrames(
-  dialogue: TimesheetResult["dialogue"],
+  dialogue: DialogueSegment[],
   duration: number,
   fps = 24,
   cameraShots?: CameraShot[],
-): TimesheetResult["timesheet"] {
+): TimesheetFrame[] {
   const frames = Math.max(1, Math.ceil(duration * fps));
-  const out: TimesheetResult["timesheet"] = [];
+  const out: TimesheetFrame[] = [];
   for (let frame = 0; frame < frames; frame++) {
     const t = Math.round((frame / fps) * 1000) / 1000;
-    const seg = dialogue.find((d) => t >= d.start && t < d.end);
+    // Gambar (mulut/kedip/pose) dihitung dari frame genap — on-twos.
+    const held = heldFrame(frame);
+    const ht = Math.round((held / fps) * 1000) / 1000;
+    const seg = dialogue.find((d) => ht >= d.start && ht < d.end);
     let mouth: 0 | 1 | 2 = 0;
     if (seg && seg.speaker.toLowerCase() !== "narator") {
-      mouth = MOUTH_PATTERN[frame % MOUTH_PATTERN.length];
+      mouth = MOUTH_PATTERN[held % MOUTH_PATTERN.length];
     }
-    const eyes_closed = frame % 84 >= 40 && frame % 84 <= 42;
+    const eyes_closed = held % 84 >= 40 && held % 84 <= 42;
     const breath_y = Math.round(3 * Math.sin((2 * Math.PI * t) / 2.2) * 10) / 10;
     const p = frames > 1 ? frame / (frames - 1) : 0;
     const cam = {
@@ -150,7 +175,32 @@ export function buildTimesheetFrames(
       pan_x: Math.round(-20 * p),
       pan_y: 0,
     };
-    out.push({ frame, t, mouth, eyes_closed, cam, breath_y });
+    const poses = posesAtTime(dialogue, ht);
+    // In-between: pose tokoh berubah di awal segmen ini?
+    const ib: Record<string, { from: PoseId; p: number }> = {};
+    if (seg) {
+      const idx = dialogue.indexOf(seg);
+      const segStartFrame = Math.ceil(seg.start * fps);
+      if (idx > 0 && frame >= segStartFrame && frame < segStartFrame + IB_FRAMES) {
+        const prevPoses = posesAtTime(dialogue, Math.max(0, seg.start - 0.01));
+        for (const s of Object.keys(poses)) {
+          const prev = prevPoses[s] ?? "key";
+          if (prev !== poses[s]) {
+            ib[s] = { from: prev, p: Math.min(1, (frame - segStartFrame) / IB_FRAMES) };
+          }
+        }
+      }
+    }
+    out.push({
+      frame,
+      t,
+      mouth,
+      eyes_closed,
+      cam,
+      breath_y,
+      poses,
+      ...(Object.keys(ib).length > 0 ? { ib } : {}),
+    });
   }
   return cameraShots ? applyCameraPlan(out, cameraShots) : out;
 }
@@ -206,11 +256,18 @@ export async function generateTimesheet(script: string, fps = 24, cameraShots?: 
     typeof r.duration === "number" && Number.isFinite(r.duration) && r.duration > 0
       ? Math.max(r.duration, lastEnd + 0.3)
       : lastEnd + 0.3;
-  const timesheet = buildTimesheetFrames(r.dialogue, duration, fps, cameraShots);
+  // Pose per segmen dialog (pembicara dari klasifikasi kalimatnya) —
+  // disimpan di dialogue supaya preview/render yang membaca scene lama
+  // pun bisa menurunkan pose tanpa menghitung ulang.
+  const dialogue: DialogueSegment[] = (r.dialogue as DialogueSegment[]).map((d) => ({
+    ...d,
+    pose: d.speaker.toLowerCase() === "narator" ? undefined : d.pose ?? classifyPose(d.text),
+  }));
+  const timesheet = buildTimesheetFrames(dialogue, duration, fps, cameraShots);
   return {
     duration: Math.round(duration * 1000) / 1000,
     frames: timesheet.length,
-    dialogue: r.dialogue,
+    dialogue,
     subtitles: r.subtitles,
     timesheet,
   };
@@ -267,9 +324,9 @@ const ZOOM_BY_ANGLE: Record<CameraAngle, number> = {
 /** Timpa nilai cam tiap frame dari rencana kamera shot (deterministik,
  *  tanpa memanggil model lagi). Frame di luar semua shot dibiarkan apa adanya. */
 export function applyCameraPlan(
-  timesheet: TimesheetResult["timesheet"],
+  timesheet: TimesheetFrame[],
   shots: CameraShot[],
-): TimesheetResult["timesheet"] {
+): TimesheetFrame[] {
   return timesheet.map((f) => {
     const shot = shots.find((s) => f.t >= s.start && f.t < s.end);
     if (!shot) return f;
