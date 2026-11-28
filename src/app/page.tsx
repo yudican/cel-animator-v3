@@ -14,6 +14,8 @@ import { Button, Card, Col, Layout, Modal, Row, Select, Space, Tabs, Typography,
 import { PlusOutlined, SaveOutlined } from "@ant-design/icons";
 import StageCanvas from "@/components/StageCanvas";
 import TransportBar from "@/components/TransportBar";
+import SheetBar from "@/components/SheetBar";
+import DialoguePanel from "@/components/DialoguePanel";
 import TimesheetCanvas from "@/components/TimesheetCanvas";
 import LayerPanel, { type AssetItem } from "@/components/LayerPanel";
 import PropertiesPanel from "@/components/PropertiesPanel";
@@ -156,9 +158,13 @@ export default function StudioPage() {
     let n = 2;
     while (scene.layers.some((l) => l.id === id)) id = `${base}-${n++}`;
     const maxZ = scene.layers.reduce((m, l) => Math.max(m, l.z), -1);
+    // File panggung (assets/stage/...) sudah 1280x720 dengan posisi
+    // aktor/aset dibake di kanvas — layer-nya full-frame (0,0,1920,1080)
+    // supaya posisi di kanvas tampil 1:1 di layar.
+    const isStage = file.startsWith("assets/stage/");
     const rect =
-      category === "background"
-        ? { x: 0, y: 0, w: 1920, h: 1080, z: 0 }
+      category === "background" || isStage
+        ? { x: 0, y: 0, w: 1920, h: 1080, z: category === "background" ? 0 : maxZ + 1 }
         : category === "actor"
           ? { x: 1120, y: 180, w: 660, h: 900, z: maxZ + 1 }
           : { x: 760, y: 340, w: 400, h: 400, z: maxZ + 1 };
@@ -424,7 +430,10 @@ export default function StudioPage() {
                           onFrameChange={(f) => setFrame(f)}
                           showSubtitle={showSubtitle}
                           onToggleSubtitle={setShowSubtitle}
+                          explode={explode}
+                          onExplodeChange={setExplode}
                         />
+                        <SheetBar scene={scene} frame={frame} onSeek={(f) => setFrame(f)} />
                         <div style={{ marginTop: 12 }}>
                           <TimesheetCanvas scene={scene} frame={frame} onSeek={(f) => setFrame(f)} />
                         </div>
@@ -445,6 +454,7 @@ export default function StudioPage() {
                                   imageModel={imageModel}
                                   onUseAsLayer={addLayer}
                                   onPrepAndUseAsLayer={prepAndAddActor}
+                                  onAssetsChanged={loadAssets}
                                 />
                               ),
                             },
@@ -489,6 +499,10 @@ export default function StudioPage() {
                             explode={explode}
                             onExplodeChange={setExplode}
                           />
+                        </Card>
+
+                        <Card size="small" title="Naskah">
+                          <DialoguePanel scene={scene} frame={frame} onSeek={(f) => setFrame(f)} />
                         </Card>
 
                         <Card size="small" title="Background">

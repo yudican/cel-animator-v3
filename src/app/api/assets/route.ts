@@ -22,10 +22,11 @@ function listDir(rel: string): AssetItem[] {
     .sort((a, b) => b.mtime - a.mtime);
 }
 
-/** Daftar aset gambar: prepared (siap dipakai) + raw (mentah di assets/). */
+/** Daftar aset gambar: prepared (siap dipakai) + stage (panggung 16:9
+ *  1280x720, siap dipakai sebagai layer full-frame) + raw (mentah). */
 export async function GET() {
   return Response.json({
-    prepared: listDir("assets/prepared/"),
+    prepared: [...listDir("assets/prepared/"), ...listDir("assets/stage/")],
     raw: listDir("assets/"),
   });
 }

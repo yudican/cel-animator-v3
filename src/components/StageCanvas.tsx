@@ -9,7 +9,7 @@
 // klik pilih, drag geser, handle pojok kanan-bawah resize (Shift =
 // proporsional). Preview saja — render final tetap di compose.py.
 import { useCallback, useEffect, useRef, useState } from "react";
-import { actorLayer, backgroundLayer, categoryOf, layerVisibleAt, type Scene, type SceneLayer } from "@/lib/scene";
+import { actorLayer, actorMotion, actorMouth, backgroundLayer, categoryOf, layerVisibleAt, legacyFace, speakerAt, type Scene, type SceneLayer } from "@/lib/scene";
 
 const SCALE = 0.5;
 const CW = 960;
@@ -54,7 +54,14 @@ export default function StageCanvas({ scene, frame, selectedId, onSelect, onChan
   // Muat semua gambar yang dipakai scene (layer + variant + part).
   useEffect(() => {
     const paths = new Set<string>();
-    for (const l of scene.layers) paths.add(l.file);
+    for (const l of scene.layers) {
+      paths.add(l.file);
+      if (l.face) {
+        for (const p of [l.face.mouth_closed, l.face.mouth_half, l.face.mouth_open, l.face.eye_L_closed, l.face.eye_R_closed]) {
+          if (p) paths.add(p);
+        }
+      }
+    }
     const bg = backgroundLayer(scene);
     if (bg?.variant) paths.add(bg.variant);
     if (scene.mouth_parts) for (const p of Object.values(scene.mouth_parts)) if (p) paths.add(p);
@@ -127,30 +134,46 @@ export default function StageCanvas({ scene, frame, selectedId, onSelect, onChan
       if (l.hue) filters.push(`hue-rotate(${l.hue}deg)`);
       ctx.filter = filters.length > 0 ? filters.join(" ") : "none";
       if (l.id === actor?.id || cat === "actor") {
-        dy += (ts.breath_y || 0) * SCALE;
-        const sc = (l.h * s) / im.height;
+        // Gerakan per aktor: mulut hanya saat aktor ini bicara + micro-motion
+        // (sway/tilt/pulse, fase unik per layer) — bukan bob seragam.
+        const speaking = l.speaker
+          ? speakerAt(scene, t) === l.speaker.toLowerCase()
+          : ts.mouth > 0;
+        const motion = actorMotion(l.id, t, speaking);
+        const mouthVal = actorMouth(scene, l, ts);
+        const sc = (l.h * s * motion.pulse) / im.height;
         const w = im.width * sc;
-        dx = r.x + (r.w - w) / 2;
-        ctx.drawImage(im, dx, dy, w, l.h * SCALE * s);
-        // part mulut/mata (bila scene punya anchors + parts)
-        if (scene.anchors) {
-          const a = scene.anchors;
-          const ox2 = a.crop_box[0];
-          const oy2 = a.crop_box[1];
-          const place = (path: string, box: [number, number, number, number]) => {
+        const hh = l.h * SCALE * s * motion.pulse;
+        const dx = r.x + (r.w - w) / 2 + motion.sway_x * SCALE;
+        // Kaki tetap menapak: top dihitung dari bawah.
+        const top = r.y + (l.h * SCALE * s - hh) + (ts.breath_y || 0) * SCALE;
+        const cxA = dx + w / 2;
+        const cyA = top + hh / 2;
+        ctx.save();
+        ctx.translate(cxA, cyA);
+        if (!exploded) ctx.rotate((motion.tilt * Math.PI) / 180);
+        ctx.drawImage(im, -w / 2, -hh / 2, w, hh);
+        // part mulut/mata per aktor (layer.face, atau legacy scene-level)
+        const face = l.face ?? legacyFace(scene);
+        if (face) {
+          const place = (path: string | null | undefined, box: [number, number, number, number]) => {
+            if (!path) return;
             const pim = imagesRef.current.get(path);
             if (!pim) return;
-            const px = dx + (box[0] - ox2) * sc * SCALE;
-            const py = dy + (box[1] - oy2) * sc * SCALE;
-            ctx.drawImage(pim, px, py, pim.width * sc * SCALE, pim.height * sc * SCALE);
+            const pw = (box[2] - box[0]) * sc * SCALE;
+            const ph = (box[3] - box[1]) * sc * SCALE;
+            const px = -w / 2 + box[0] * sc * SCALE;
+            const py = -hh / 2 + box[1] * sc * SCALE;
+            ctx.drawImage(pim, px, py, pw, ph);
           };
-          const mf = scene.mouth_parts?.[String(ts.mouth)];
-          if (mf) place(mf, a.mouth.box);
-          if (ts.eyes_closed && scene.eye_parts) {
-            place(scene.eye_parts.closed_L, a.eye_L.box);
-            place(scene.eye_parts.closed_R, a.eye_R.box);
+          const mf = mouthVal === 0 ? face.mouth_closed : mouthVal === 1 ? face.mouth_half : face.mouth_open;
+          if (mf) place(mf, face.mouth.box);
+          if (ts.eyes_closed) {
+            place(face.eye_L_closed, face.eye_L.box);
+            place(face.eye_R_closed, face.eye_R.box);
           }
         }
+        ctx.restore();
       } else {
         ctx.drawImage(im, dx, dy, r.w, r.h);
       }

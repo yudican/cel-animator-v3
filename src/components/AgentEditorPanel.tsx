@@ -116,10 +116,23 @@ export default function AgentEditorPanel({ keyConfigured, imageModel, onApplyPla
     return data.file as string;
   };
 
-  const actorX = (count: number, idx: number): number => {
-    if (count === 1) return 1120;
-    if (count === 2) return idx === 0 ? 180 : 1080;
-    return 80 + idx * 560;
+  /** Normalisasi gambar ke panggung 16:9 1280x720 (aturan base
+   *  "Studio Cel Dialog"). Mengembalikan path file panggung. */
+  const stageFile = async (src: string, role: "background" | "actor" | "asset", extra?: { slot?: string; rect?: string }): Promise<string> => {
+    const res = await fetch("/api/stage", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ src, role, ...extra }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error ?? "Stage gagal");
+    return data.file as string;
+  };
+
+  /** Slot panggung dari posisi aktor: kiri/kanan/tengah. */
+  const actorSlot = (count: number, idx: number): string => {
+    if (count === 1) return "center";
+    return idx === 0 ? "left" : "right";
   };
 
   const runGeneration = async () => {
@@ -142,7 +155,9 @@ export default function AgentEditorPanel({ keyConfigured, imageModel, onApplyPla
       const range = { show_from: s.start, show_to: s.end };
       setItem(`s${si}-bg`, { status: "busy" });
       try {
-        const f = await genOneImage("background", s.background_prompt);
+        const raw = await genOneImage("background", s.background_prompt);
+        // Normalisasi ke panggung 1280x720 (base "Studio Cel Dialog").
+        const f = await stageFile(raw, "background");
         layers.push({ id: `shot${si + 1}-bg`, file: f, category: "background", visible: true, x: 0, y: 0, w: 1920, h: 1080, z: 0, ...range });
         setItem(`s${si}-bg`, { status: "done" });
       } catch (e) {
@@ -153,22 +168,37 @@ export default function AgentEditorPanel({ keyConfigured, imageModel, onApplyPla
         setItem(`s${si}-a${ai}`, { status: "busy" });
         try {
           const raw = await genOneImage("actor", a.image_prompt);
-          let file = raw;
-          try {
-            file = await prepActor(raw);
-          } catch {
-            // Potong gagal: pakai gambar mentah (tetap tampil, tanpa transparansi).
+          // Potong transparan WAJIB berhasil: gambar mentah membawa
+          // background solid sendiri yang menutupi latar (bug shot 2
+          // barbershop). Coba 2x; bila tetap gagal, layer dilewati saja
+          // (jangan pakai mentah) supaya shot tidak rusak.
+          let file: string | null = null;
+          let prepErr = "";
+          for (let attempt = 0; attempt < 2 && !file; attempt++) {
+            try {
+              file = await prepActor(raw);
+            } catch (e) {
+              prepErr = e instanceof Error ? e.message : "gagal";
+            }
           }
+          if (!file) {
+            setItem(`s${si}-a${ai}`, { status: "error", error: `Potong transparan gagal (${prepErr}) — aktor dilewati, ulangi generate shot ini` });
+            continue;
+          }
+          // Normalisasi ke panggung 1280x720 (slot kiri/kanan dari
+          // posisi aktor) — layer full-frame, posisi dibake di kanvas.
+          const staged = await stageFile(file, "actor", { slot: actorSlot(s.actors.length, ai) });
           layers.push({
             id: `shot${si + 1}-${a.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
-            file,
+            file: staged,
             category: "actor",
             visible: true,
-            x: actorX(s.actors.length, ai),
-            y: 180,
-            w: 660,
-            h: 900,
+            x: 0,
+            y: 0,
+            w: 1920,
+            h: 1080,
             z: 2,
+            speaker: a.name.toLowerCase(),
             ...range,
           });
           setItem(`s${si}-a${ai}`, { status: "done" });
@@ -180,16 +210,32 @@ export default function AgentEditorPanel({ keyConfigured, imageModel, onApplyPla
         const a = s.assets[ai];
         setItem(`s${si}-p${ai}`, { status: "busy" });
         try {
-          const f = await genOneImage("asset", a.image_prompt);
+          const raw = await genOneImage("asset", a.image_prompt);
+          // Aset juga WAJIB transparan + dinormalisasi ke panggung
+          // (aset mentah membawa latar solid sendiri — bug cermin
+          // kuning di shot 3 barbershop). Gagal potong -> lewati.
+          let cut: string | null = null;
+          for (let attempt = 0; attempt < 2 && !cut; attempt++) {
+            try {
+              cut = await prepActor(raw);
+            } catch {
+              cut = null;
+            }
+          }
+          if (!cut) {
+            setItem(`s${si}-p${ai}`, { status: "error", error: "Potong transparan gagal — aset dilewati" });
+            continue;
+          }
+          const staged = await stageFile(cut, "asset", { rect: `${507 + ai * 80},227,267,267` });
           layers.push({
             id: `shot${si + 1}-${a.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
-            file: f,
+            file: staged,
             category: "asset",
             visible: true,
-            x: 760 + ai * 120,
-            y: 340,
-            w: 400,
-            h: 400,
+            x: 0,
+            y: 0,
+            w: 1920,
+            h: 1080,
             z: 1,
             ...range,
           });

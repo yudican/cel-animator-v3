@@ -12,19 +12,23 @@ interface Props {
   onFrameChange: (f: number) => void;
   showSubtitle: boolean;
   onToggleSubtitle: (v: boolean) => void;
+  explode: number;
+  onExplodeChange: (v: number) => void;
 }
 
+/** Timecode HH:MM:SS sesuai base "Studio Cel Dialog" (00:00:00). */
 export function formatTimecode(frame: number, fps: number): string {
   const totalSec = Math.floor(frame / fps);
-  const ff = frame % fps;
-  const mm = Math.floor(totalSec / 60);
+  const hh = Math.floor(totalSec / 3600);
+  const mm = Math.floor((totalSec % 3600) / 60);
   const ss = totalSec % 60;
   const pad = (n: number) => String(n).padStart(2, "0");
-  return `${pad(mm)}:${pad(ss)}:${pad(ff)}`;
+  return `${pad(hh)}:${pad(mm)}:${pad(ss)}`;
 }
 
-export default function TransportBar({ scene, frame, onFrameChange, showSubtitle, onToggleSubtitle }: Props) {
+export default function TransportBar({ scene, frame, onFrameChange, showSubtitle, onToggleSubtitle, explode, onExplodeChange }: Props) {
   const [mode, setMode] = useState<"idle" | "silent" | "audio">("idle");
+  const [readerVoice, setReaderVoice] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const rafRef = useRef<number | null>(null);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -54,6 +58,11 @@ export default function TransportBar({ scene, frame, onFrameChange, showSubtitle
     }
     if (scene.frames === 0) {
       message.warning("Scene belum punya frame — buat timesheet dulu");
+      return;
+    }
+    // "Suara pembaca" dicentang + scene punya audio -> Putar memakai audio.
+    if (readerVoice && scene.audio) {
+      toggleAudio();
       return;
     }
     setMode("silent");
@@ -127,11 +136,17 @@ export default function TransportBar({ scene, frame, onFrameChange, showSubtitle
         🔊 Putar dengan suara
       </Button>
       <Typography.Text strong style={{ fontSize: 13, fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" }}>
-        {formatTimecode(frame, scene.fps)} @ {scene.fps} fps
+        {formatTimecode(frame, scene.fps)}
       </Typography.Text>
       <span style={{ flex: 1 }} />
+      <Checkbox checked={readerVoice} onChange={(e) => setReaderVoice(e.target.checked)} disabled={!scene.audio}>
+        Suara pembaca
+      </Checkbox>
       <Checkbox checked={showSubtitle} onChange={(e) => onToggleSubtitle(e.target.checked)}>
-        Subtitle
+        Teks
+      </Checkbox>
+      <Checkbox checked={explode > 0} onChange={(e) => onExplodeChange(e.target.checked ? 1 : 0)}>
+        Pisahkan lapisan
       </Checkbox>
       {audioSrc && (
         <audio

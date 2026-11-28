@@ -5,6 +5,20 @@
 
 export type LayerCategory = "background" | "asset" | "actor";
 
+export interface LayerFace {
+  /** Kotak mulut/mata dalam piksel gambar layer (cutout). */
+  mouth: { box: [number, number, number, number] };
+  eye_L: { box: [number, number, number, number] };
+  eye_R: { box: [number, number, number, number] };
+  /** Path part (relatif repo). mouth_closed null = tidak ada part untuk
+   *  mulut tertutup (gambar dasar sudah bermulut tertutup, seperti demo). */
+  mouth_closed?: string | null;
+  mouth_half: string;
+  mouth_open: string;
+  eye_L_closed: string;
+  eye_R_closed: string;
+}
+
 export interface SceneLayer {
   id: string;
   file: string;
@@ -25,6 +39,14 @@ export interface SceneLayer {
    *  tampil. */
   show_from?: number;
   show_to?: number;
+  /** Nama pembicara layer aktor ini (huruf kecil, mis. "budi") — dipakai
+   *  untuk menentukan mulut per aktor: hanya pembicara yang mulutnya
+   *  bergerak mengikuti timesheet, aktor lain mulutnya tertutup. */
+  speaker?: string;
+  /** Anchor wajah + part mulut/mata aktor ini (per layer, karena tiap
+   *  shot memakai gambar aktor yang berbeda). Tanpa field ini, aktor
+   *  tidak bisa bicara/kedip (fallback: part level-scene untuk demo). */
+  face?: LayerFace;
 }
 
 export interface SceneAnchors {
@@ -113,6 +135,80 @@ export function backgroundLayer(scene: Scene): SceneLayer | undefined {
     scene.layers.find((l) => categoryOf(l) === "background" && isVisible(l)) ??
     scene.layers.find((l) => l.id === "bg")
   );
+}
+
+/** Face per-layer dari anchor level-scene (demo char-sari): kotak anchor
+ *  kanvas asli -> koordinat lokal cutout (kurangi crop_box). Dipakai
+ *  hanya bila scene punya satu aktor (demo). */
+export function legacyFace(scene: Scene): LayerFace | undefined {
+  const a = scene.anchors;
+  if (!a?.crop_box) return undefined;
+  const nActors = scene.layers.filter((l) => categoryOf(l) === "actor").length;
+  if (nActors > 1) return undefined;
+  const ox = a.crop_box[0];
+  const oy = a.crop_box[1];
+  const shift = (b: [number, number, number, number]): [number, number, number, number] => [
+    b[0] - ox, b[1] - oy, b[2] - ox, b[3] - oy,
+  ];
+  return {
+    mouth: { box: shift(a.mouth.box) },
+    eye_L: { box: shift(a.eye_L.box) },
+    eye_R: { box: shift(a.eye_R.box) },
+    mouth_closed: scene.mouth_parts?.["0"] ?? null,
+    mouth_half: scene.mouth_parts?.["1"] ?? "",
+    mouth_open: scene.mouth_parts?.["2"] ?? "",
+    eye_L_closed: scene.eye_parts?.closed_L ?? "",
+    eye_R_closed: scene.eye_parts?.closed_R ?? "",
+  };
+}
+
+/** Pembicara pada detik t (huruf kecil), dari dialogue. null bila tidak
+ *  ada yang bicara (narator atau jeda) — narator tidak punya aktor, jadi
+ *  semua mulut tertutup saat narator bicara. */
+export function speakerAt(scene: Scene, t: number): string | null {
+  const d = scene.dialogue.find((seg) => seg.start <= t && t < seg.end);
+  if (!d) return null;
+  const s = d.speaker.toLowerCase();
+  return s === "narator" ? null : s;
+}
+
+/** Nilai mulut (0/1/2) untuk SATU layer aktor pada frame ini: hanya
+ *  aktor yang sedang bicara yang mulutnya mengikuti timesheet; aktor
+ *  lain mulutnya tertutup. Layer tanpa speaker (scene lama/demo) memakai
+ *  nilai timesheet apa adanya. */
+export function actorMouth(
+  scene: Scene,
+  layer: SceneLayer,
+  ts: TimesheetFrame,
+): 0 | 1 | 2 {
+  if (!layer.speaker) return ts.mouth;
+  const sp = speakerAt(scene, ts.t);
+  return sp !== null && sp === layer.speaker.toLowerCase() ? ts.mouth : 0;
+}
+
+/** Micro-motion deterministik per aktor (bukan bob napas seragam):
+ *  - breath: napas dari timesheet (dipakai apa adanya sebagai basis)
+ *  - sway_x: geser horizontal halus, fase unik per layer
+ *  - tilt: miring kecil kepala-badan, fase unik per layer
+ *  - speaking: aktor yang bicara bergerak sedikit lebih hidup
+ *  Semua sinus dengan periode berbeda + fase dari hash id layer, supaya
+ *  tiap aktor bergerak tidak sinkron dan tidak mekanis. */
+export function actorMotion(
+  layerId: string,
+  t: number,
+  speaking: boolean,
+): { sway_x: number; tilt: number; pulse: number } {
+  let h = 0;
+  for (let i = 0; i < layerId.length; i++) h = (h * 31 + layerId.charCodeAt(i)) % 1000;
+  const p1 = (h % 100) / 100 * Math.PI * 2;
+  const p2 = ((h >> 3) % 100) / 100 * Math.PI * 2;
+  const p3 = ((h >> 6) % 100) / 100 * Math.PI * 2;
+  const amp = speaking ? 1.6 : 1.0;
+  return {
+    sway_x: 2.0 * amp * Math.sin((2 * Math.PI * t) / 3.7 + p1),
+    tilt: 0.6 * amp * Math.sin((2 * Math.PI * t) / 5.3 + p2),
+    pulse: speaking ? 1 + 0.006 * Math.sin((2 * Math.PI * t) / 0.45 + p3) : 1,
+  };
 }
 
 export const CATEGORY_LABEL: Record<LayerCategory, string> = {

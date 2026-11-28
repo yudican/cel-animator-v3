@@ -67,6 +67,75 @@ def ff(cmd):
     return r
 
 
+def speaker_at(dialogue, t):
+    """Pembicara pada detik t (huruf kecil); None bila narator/jeda."""
+    for d in dialogue or []:
+        if d["start"] <= t < d["end"]:
+            s = str(d["speaker"]).lower()
+            return None if s == "narator" else s
+    return None
+
+
+def actor_mouth(layer, dialogue, ts):
+    """Nilai mulut (0/1/2) untuk SATU layer aktor: hanya pembicara yang
+    mulutnya mengikuti timesheet; aktor lain tertutup. Layer tanpa
+    speaker (scene lama/demo) memakai nilai timesheet apa adanya."""
+    sp = layer.get("speaker")
+    if not sp:
+        return ts["mouth"]
+    cur = speaker_at(dialogue, ts["t"])
+    return ts["mouth"] if cur is not None and cur == str(sp).lower() else 0
+
+
+def _layer_phase(layer_id):
+    h = 0
+    for ch in str(layer_id):
+        h = (h * 31 + ord(ch)) % 1000
+    return h
+
+
+def actor_motion(layer_id, t, speaking):
+    """Micro-motion deterministik per aktor (cerminan scene.ts):
+    sway horizontal + tilt kecil + pulse halus saat bicara. Fase unik
+    per layer (hash id) supaya tiap aktor bergerak tidak sinkron."""
+    h = _layer_phase(layer_id)
+    p1 = (h % 100) / 100 * 2 * math.pi
+    p2 = ((h >> 3) % 100) / 100 * 2 * math.pi
+    p3 = ((h >> 6) % 100) / 100 * 2 * math.pi
+    amp = 1.6 if speaking else 1.0
+    return {
+        "sway_x": 2.0 * amp * math.sin(2 * math.pi * t / 3.7 + p1),
+        "tilt": 0.6 * amp * math.sin(2 * math.pi * t / 5.3 + p2),
+        "pulse": 1 + 0.006 * math.sin(2 * math.pi * t / 0.45 + p3) if speaking else 1,
+    }
+
+
+def legacy_face(scene):
+    """Part level-scene (demo char-sari) diubah ke format per-layer:
+    kotak anchor kanvas asli -> koordinat lokal cutout (kurangi crop_box).
+    Dipakai hanya bila scene punya satu aktor (demo)."""
+    anchors = scene.get("anchors") or {}
+    if not anchors.get("crop_box"):
+        return None
+    ox, oy = anchors["crop_box"][0], anchors["crop_box"][1]
+
+    def shift(box):
+        return [box[0] - ox, box[1] - oy, box[2] - ox, box[3] - oy]
+
+    mp = scene.get("mouth_parts") or {}
+    ep = scene.get("eye_parts") or {}
+    return {
+        "mouth": {"box": shift(anchors["mouth"]["box"])},
+        "eye_L": {"box": shift(anchors["eye_L"]["box"])},
+        "eye_R": {"box": shift(anchors["eye_R"]["box"])},
+        "mouth_closed": mp.get("0"),
+        "mouth_half": mp.get("1"),
+        "mouth_open": mp.get("2"),
+        "eye_L_closed": ep.get("closed_L"),
+        "eye_R_closed": ep.get("closed_R"),
+    }
+
+
 class Composer:
     def __init__(self, scene_path, variant=None):
         self.root = os.path.dirname(os.path.abspath(__file__))
@@ -83,6 +152,65 @@ class Composer:
         if rel not in self.cache:
             self.cache[rel] = Image.open(self.path(rel)).convert("RGBA")
         return self.cache[rel]
+
+    def render_actor(self, l, ts, t, grade):
+        """Satu layer aktor -> gambar RGBA siap tempel (sudah termasuk part
+        mulut/mata + micro-motion). Mengembalikan (gambar, x, y)."""
+        char_img = self.img(l["file"])  # sudah crop ke bbox orang
+        char_img = apply_grade(char_img, grade)
+        actor_hue = l.get("hue") or 0
+        if actor_hue:
+            char_img = shift_hue(char_img, actor_hue)
+        speaking = False
+        if l.get("speaker"):
+            speaking = speaker_at(self.scene.get("dialogue"), t) == str(l["speaker"]).lower()
+        else:
+            speaking = ts["mouth"] > 0
+        motion = actor_motion(l["id"], t, speaking)
+        scale = (l["h"] / char_img.height) * motion["pulse"]
+        cw, chh = int(char_img.width * scale), int(char_img.height * scale)
+        canvas = Image.new("RGBA", (cw, chh), (0, 0, 0, 0))
+        canvas.alpha_composite(char_img.resize((cw, chh), Image.LANCZOS), (0, 0))
+
+        # --- part mulut/mata per aktor (layer.face, atau legacy scene) ---
+        face = l.get("face")
+        if face is None:
+            n_actors = sum(1 for x in self.scene["layers"]
+                           if x.get("category") == "actor" or x.get("id") == "sari")
+            if n_actors <= 1:
+                face = legacy_face(self.scene)
+        if face:
+            def place_part(part_rel, box):
+                if not part_rel:
+                    return
+                part = self.img(part_rel)
+                part = apply_grade(part, grade)
+                if actor_hue:
+                    part = shift_hue(part, actor_hue)
+                pw = int((box[2] - box[0]) * scale)
+                ph = int((box[3] - box[1]) * scale)
+                if pw <= 0 or ph <= 0:
+                    return
+                px = int(box[0] * scale)
+                py = int(box[1] * scale)
+                canvas.alpha_composite(
+                    part.resize((pw, ph), Image.LANCZOS), (px, py))
+
+            mouth_val = actor_mouth(l, self.scene.get("dialogue"), ts)
+            part_key = {0: "mouth_closed", 1: "mouth_half", 2: "mouth_open"}[mouth_val]
+            place_part(face.get(part_key), face["mouth"]["box"])
+            if ts["eyes_closed"]:
+                place_part(face.get("eye_L_closed"), face["eye_L"]["box"])
+                place_part(face.get("eye_R_closed"), face["eye_R"]["box"])
+
+        # --- micro-motion: tilt (putar di sekitar pusat) + sway + napas ---
+        # Kaki tetap menapak: posisi y dihitung dari bawah (l["h"] - chh).
+        if abs(motion["tilt"]) > 0.02:
+            canvas = canvas.rotate(motion["tilt"], resample=Image.BICUBIC,
+                                   center=(cw / 2, chh / 2))
+        cx = l["x"] + (l["w"] - cw) // 2 + int(motion["sway_x"])
+        cy = int(l["y"] + (l["h"] - chh) + ts["breath_y"])
+        return canvas, cx, cy
 
     def render_frame(self, i):
         sc = self.scene
@@ -115,36 +243,19 @@ class Composer:
         def is_actor(l):
             return l.get("category") == "actor" or l["id"] == "sari"
 
-        bg_layer = next((l for l in layers if is_bg(l)), layers[0] if layers else None)
-        actor = next((l for l in layers if is_actor(l)),
-                     next((l for l in layers if l is not bg_layer), None))
-        anchors = sc.get("anchors") or {}
-        mouth_parts = sc.get("mouth_parts") or {}
-        eye_parts = sc.get("eye_parts") or {}
-        scale = 1.0
-        cx = cy = 0
-
         for l in layers:
-            if l is bg_layer:
+            if is_bg(l):
                 # background full-bleed (abaikan x/y/w/h layer)
                 bg_file = l["file"]
                 if self.variant and l.get("variant"):
                     bg_file = l["variant"]
                 bg = self.img(bg_file).resize((W, H), Image.LANCZOS)
                 frame.alpha_composite(bg)
-            elif l is actor:
-                # karakter: fit by-height, posisi dari scene.json.
-                # Grade shooting + hue pakaian diterapkan di sini.
-                char_img = self.img(l["file"])  # sudah crop ke bbox orang
-                char_img = apply_grade(char_img, grade)
-                if l.get("hue"):
-                    char_img = shift_hue(char_img, l["hue"])
-                scale = l["h"] / char_img.height
-                cw, chh = int(char_img.width * scale), int(char_img.height * scale)
-                cx = l["x"] + (l["w"] - cw) // 2
-                cy = int(l["y"] + ts["breath_y"])
-                char_r = char_img.resize((cw, chh), Image.LANCZOS)
-                frame.alpha_composite(char_r, (cx, cy))
+            elif is_actor(l):
+                # karakter: fit by-height, part mulut/mata + micro-motion
+                # (lihat render_actor); posisi dari scene.json.
+                actor_img, cx, cy = self.render_actor(l, ts, t, grade)
+                frame.alpha_composite(actor_img, (cx, cy))
             else:
                 # aset/prop: gambar di rect-nya apa adanya (hue bila ada).
                 im = self.img(l["file"])
@@ -153,30 +264,6 @@ class Composer:
                 frame.alpha_composite(
                     im.resize((int(l["w"]), int(l["h"])), Image.LANCZOS),
                     (int(l["x"]), int(l["y"])))
-
-        # --- part mulut/mata: hanya bila scene punya anchors + parts ---
-        # Part ikut grade + hue aktor supaya warnanya menyatu.
-        if actor is not None and anchors.get("crop_box"):
-            ox, oy = anchors["crop_box"][0], anchors["crop_box"][1]
-            actor_hue = actor.get("hue") or 0
-
-            def place_part(part_rel, box):
-                part = self.img(part_rel)
-                part = apply_grade(part, grade)
-                if actor_hue:
-                    part = shift_hue(part, actor_hue)
-                pw, ph = int(part.width * scale), int(part.height * scale)
-                px = cx + int((box[0] - ox) * scale)
-                py = cy + int((box[1] - oy) * scale)
-                frame.alpha_composite(part.resize((pw, ph), Image.LANCZOS),
-                                      (px, py))
-
-            mouth_file = mouth_parts.get(str(ts["mouth"]))
-            if mouth_file:
-                place_part(mouth_file, anchors["mouth"]["box"])
-            if ts["eyes_closed"] and eye_parts.get("closed_L") and eye_parts.get("closed_R"):
-                place_part(eye_parts["closed_L"], anchors["eye_L"]["box"])
-                place_part(eye_parts["closed_R"], anchors["eye_R"]["box"])
 
         # --- kamera: zoom + pan (crop lalu resize kembali) ---
         cam = ts["cam"]

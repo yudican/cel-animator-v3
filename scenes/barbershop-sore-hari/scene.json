@@ -1,0 +1,9582 @@
+{
+  "name": "barbershop-sore-hari",
+  "version": 3,
+  "fps": 24,
+  "width": 1920,
+  "height": 1080,
+  "duration": 31.124666666666666,
+  "frames": 747,
+  "layers": [
+    {
+      "id": "shot1-bg",
+      "file": "assets/stage/bg-mwzvshrx.png",
+      "category": "background",
+      "visible": true,
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "z": 0,
+      "show_from": 0,
+      "show_to": 3
+    },
+    {
+      "id": "shot2-bg",
+      "file": "assets/stage/bg-mwzvtcb9.png",
+      "category": "background",
+      "visible": true,
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "z": 0,
+      "show_from": 3,
+      "show_to": 10
+    },
+    {
+      "id": "shot2-budi",
+      "file": "assets/stage/actor-mwzvu3c3.png",
+      "category": "actor",
+      "visible": true,
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "z": 2,
+      "show_from": 3,
+      "show_to": 10,
+      "speaker": "budi",
+      "face": {
+        "mouth": {
+          "box": [
+            303,
+            226,
+            324,
+            243
+          ]
+        },
+        "eye_L": {
+          "box": [
+            284,
+            174,
+            310,
+            208
+          ]
+        },
+        "eye_R": {
+          "box": [
+            323,
+            174,
+            352,
+            212
+          ]
+        },
+        "mouth_closed": null,
+        "mouth_half": "assets/prepared/parts/actor-mwzvu3c3-mouth-half.png",
+        "mouth_open": "assets/prepared/parts/actor-mwzvu3c3-mouth-open.png",
+        "eye_L_closed": "assets/prepared/parts/actor-mwzvu3c3-eye-L-closed.png",
+        "eye_R_closed": "assets/prepared/parts/actor-mwzvu3c3-eye-R-closed.png"
+      }
+    },
+    {
+      "id": "shot2-anto",
+      "file": "assets/stage/actor-mwzvxgqc.png",
+      "category": "actor",
+      "visible": true,
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "z": 2,
+      "show_from": 3,
+      "show_to": 10,
+      "speaker": "anto",
+      "face": {
+        "mouth": {
+          "box": [
+            880,
+            198,
+            902,
+            216
+          ]
+        },
+        "eye_L": {
+          "box": [
+            864,
+            162,
+            886,
+            187
+          ]
+        },
+        "eye_R": {
+          "box": [
+            891,
+            162,
+            913,
+            187
+          ]
+        },
+        "mouth_closed": null,
+        "mouth_half": "assets/prepared/parts/actor-mwzvxgqc-mouth-half.png",
+        "mouth_open": "assets/prepared/parts/actor-mwzvxgqc-mouth-open.png",
+        "eye_L_closed": "assets/prepared/parts/actor-mwzvxgqc-eye-L-closed.png",
+        "eye_R_closed": "assets/prepared/parts/actor-mwzvxgqc-eye-R-closed.png"
+      }
+    },
+    {
+      "id": "shot3-bg",
+      "file": "assets/stage/bg-mwzw19qi.png",
+      "category": "background",
+      "visible": true,
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "z": 0,
+      "show_from": 10,
+      "show_to": 13
+    },
+    {
+      "id": "shot3-budi",
+      "file": "assets/stage/actor-mwzw1xly.png",
+      "category": "actor",
+      "visible": true,
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "z": 2,
+      "show_from": 10,
+      "show_to": 13,
+      "speaker": "budi",
+      "face": {
+        "mouth": {
+          "box": [
+            326,
+            219,
+            347,
+            236
+          ]
+        },
+        "eye_L": {
+          "box": [
+            306,
+            186,
+            330,
+            228
+          ]
+        },
+        "eye_R": {
+          "box": [
+            339,
+            179,
+            369,
+            227
+          ]
+        },
+        "mouth_closed": null,
+        "mouth_half": "assets/prepared/parts/actor-mwzw1xly-mouth-half.png",
+        "mouth_open": "assets/prepared/parts/actor-mwzw1xly-mouth-open.png",
+        "eye_L_closed": "assets/prepared/parts/actor-mwzw1xly-eye-L-closed.png",
+        "eye_R_closed": "assets/prepared/parts/actor-mwzw1xly-eye-R-closed.png"
+      }
+    },
+    {
+      "id": "shot3-anto",
+      "file": "assets/stage/actor-mwzw3syw.png",
+      "category": "actor",
+      "visible": true,
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "z": 2,
+      "show_from": 10,
+      "show_to": 13,
+      "speaker": "anto",
+      "face": {
+        "mouth": {
+          "box": [
+            930,
+            196,
+            958,
+            218
+          ]
+        },
+        "eye_L": {
+          "box": [
+            917,
+            168,
+            936,
+            196
+          ]
+        },
+        "eye_R": {
+          "box": [
+            944,
+            165,
+            963,
+            193
+          ]
+        },
+        "mouth_closed": null,
+        "mouth_half": "assets/prepared/parts/actor-mwzw3syw-mouth-half.png",
+        "mouth_open": "assets/prepared/parts/actor-mwzw3syw-mouth-open.png",
+        "eye_L_closed": "assets/prepared/parts/actor-mwzw3syw-eye-L-closed.png",
+        "eye_R_closed": "assets/prepared/parts/actor-mwzw3syw-eye-R-closed.png"
+      }
+    },
+    {
+      "id": "shot3-cermin",
+      "file": "assets/stage/asset-mwzw4ko8.png",
+      "category": "asset",
+      "visible": true,
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "z": 1,
+      "show_from": 10,
+      "show_to": 13
+    },
+    {
+      "id": "shot4-bg",
+      "file": "assets/stage/bg-mwzw5hwb.png",
+      "category": "background",
+      "visible": true,
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "z": 0,
+      "show_from": 13,
+      "show_to": 22
+    },
+    {
+      "id": "shot4-budi",
+      "file": "assets/stage/actor-mwzw673w.png",
+      "category": "actor",
+      "visible": true,
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "z": 2,
+      "show_from": 13,
+      "show_to": 22,
+      "speaker": "budi",
+      "face": {
+        "mouth": {
+          "box": [
+            303,
+            202,
+            324,
+            219
+          ]
+        },
+        "eye_L": {
+          "box": [
+            280,
+            163,
+            307,
+            198
+          ]
+        },
+        "eye_R": {
+          "box": [
+            316,
+            163,
+            343,
+            198
+          ]
+        },
+        "mouth_closed": null,
+        "mouth_half": "assets/prepared/parts/actor-mwzw673w-mouth-half.png",
+        "mouth_open": "assets/prepared/parts/actor-mwzw673w-mouth-open.png",
+        "eye_L_closed": "assets/prepared/parts/actor-mwzw673w-eye-L-closed.png",
+        "eye_R_closed": "assets/prepared/parts/actor-mwzw673w-eye-R-closed.png"
+      }
+    },
+    {
+      "id": "shot4-anto",
+      "file": "assets/stage/actor-mwzw762y.png",
+      "category": "actor",
+      "visible": true,
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "z": 2,
+      "show_from": 13,
+      "show_to": 22,
+      "speaker": "anto",
+      "face": {
+        "mouth": {
+          "box": [
+            921,
+            188,
+            944,
+            206
+          ]
+        },
+        "eye_L": {
+          "box": [
+            910,
+            171,
+            927,
+            187
+          ]
+        },
+        "eye_R": {
+          "box": [
+            936,
+            171,
+            952,
+            187
+          ]
+        },
+        "mouth_closed": null,
+        "mouth_half": "assets/prepared/parts/actor-mwzw762y-mouth-half.png",
+        "mouth_open": "assets/prepared/parts/actor-mwzw762y-mouth-open.png",
+        "eye_L_closed": "assets/prepared/parts/actor-mwzw762y-eye-L-closed.png",
+        "eye_R_closed": "assets/prepared/parts/actor-mwzw762y-eye-R-closed.png"
+      }
+    },
+    {
+      "id": "shot5-bg",
+      "file": "assets/stage/bg-mwzw8f0y.png",
+      "category": "background",
+      "visible": true,
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "z": 0,
+      "show_from": 22,
+      "show_to": 30
+    },
+    {
+      "id": "shot5-budi",
+      "file": "assets/stage/actor-mwzw91p7.png",
+      "category": "actor",
+      "visible": true,
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "z": 2,
+      "show_from": 22,
+      "show_to": 30,
+      "speaker": "budi",
+      "face": {
+        "mouth": {
+          "box": [
+            321,
+            203,
+            352,
+            228
+          ]
+        },
+        "eye_L": {
+          "box": [
+            307,
+            178,
+            327,
+            203
+          ]
+        },
+        "eye_R": {
+          "box": [
+            337,
+            175,
+            358,
+            200
+          ]
+        },
+        "mouth_closed": null,
+        "mouth_half": "assets/prepared/parts/actor-mwzw91p7-mouth-half.png",
+        "mouth_open": "assets/prepared/parts/actor-mwzw91p7-mouth-open.png",
+        "eye_L_closed": "assets/prepared/parts/actor-mwzw91p7-eye-L-closed.png",
+        "eye_R_closed": "assets/prepared/parts/actor-mwzw91p7-eye-R-closed.png"
+      }
+    },
+    {
+      "id": "shot5-anto",
+      "file": "assets/stage/actor-mwzw9ywo.png",
+      "category": "actor",
+      "visible": true,
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "z": 2,
+      "show_from": 22,
+      "show_to": 30,
+      "speaker": "anto",
+      "face": {
+        "mouth": {
+          "box": [
+            911,
+            190,
+            937,
+            211
+          ]
+        },
+        "eye_L": {
+          "box": [
+            901,
+            169,
+            917,
+            188
+          ]
+        },
+        "eye_R": {
+          "box": [
+            924,
+            168,
+            941,
+            188
+          ]
+        },
+        "mouth_closed": null,
+        "mouth_half": "assets/prepared/parts/actor-mwzw9ywo-mouth-half.png",
+        "mouth_open": "assets/prepared/parts/actor-mwzw9ywo-mouth-open.png",
+        "eye_L_closed": "assets/prepared/parts/actor-mwzw9ywo-eye-L-closed.png",
+        "eye_R_closed": "assets/prepared/parts/actor-mwzw9ywo-eye-R-closed.png"
+      }
+    },
+    {
+      "id": "shot5-cermin",
+      "file": "assets/stage/asset-mwzwaoe0.png",
+      "category": "asset",
+      "visible": true,
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "z": 1,
+      "show_from": 22,
+      "show_to": 30
+    }
+  ],
+  "dialogue": [
+    {
+      "speaker": "narator",
+      "start": 0.3,
+      "end": 5.3,
+      "text": "Sore itu, di barbershop Cukur Mas Anto, Budi duduk di kursi dengan penuh harapan."
+    },
+    {
+      "speaker": "budi",
+      "start": 5.3,
+      "end": 8.5,
+      "text": "Mas, potongin kayak artis Korea ya. Yang ganteng itu."
+    },
+    {
+      "speaker": "anto",
+      "start": 8.5,
+      "end": 10.7,
+      "text": "Siap. Artis Korea, ya? Saya hafal."
+    },
+    {
+      "speaker": "narator",
+      "start": 10.7,
+      "end": 14.3,
+      "text": "Sepuluh menit kemudian, Anto menyerahkan cermin ke tangan Budi."
+    },
+    {
+      "speaker": "budi",
+      "start": 14.3,
+      "end": 16.9,
+      "text": "Loh, Mas! Ini kok kayak sawah habis panen?"
+    },
+    {
+      "speaker": "anto",
+      "start": 16.9,
+      "end": 20.2,
+      "text": "Lah, itu artis Koreanya petani, Mas. Namanya Kim Jong-padi."
+    },
+    {
+      "speaker": "budi",
+      "start": 20.2,
+      "end": 22.4,
+      "text": "Saya minta potongan, bukan panenan!"
+    },
+    {
+      "speaker": "narator",
+      "start": 22.4,
+      "end": 25.3,
+      "text": "Budi menatap cermin sekali lagi, lalu tersenyum pasrah."
+    },
+    {
+      "speaker": "budi",
+      "start": 25.3,
+      "end": 28.2,
+      "text": "Ya sudah. Besok saya datang lagi, Mas. Bawa pupuk."
+    },
+    {
+      "speaker": "anto",
+      "start": 28.2,
+      "end": 30.8,
+      "text": "Nah, gitu dong. Pelanggan setia itu yang dirawat."
+    }
+  ],
+  "subtitles": [
+    {
+      "start": 0.3,
+      "end": 3.5,
+      "text": "Sore itu, di barbershop Cukur Mas Anto,"
+    },
+    {
+      "start": 3.5,
+      "end": 5.3,
+      "text": "Budi duduk di kursi dengan penuh harapan."
+    },
+    {
+      "start": 5.3,
+      "end": 6.8,
+      "text": "Mas, potongin kayak artis Korea ya."
+    },
+    {
+      "start": 6.8,
+      "end": 8.5,
+      "text": "Yang ganteng itu."
+    },
+    {
+      "start": 8.5,
+      "end": 9.7,
+      "text": "Siap. Artis Korea, ya?"
+    },
+    {
+      "start": 9.7,
+      "end": 10.7,
+      "text": "Saya hafal."
+    },
+    {
+      "start": 10.7,
+      "end": 13,
+      "text": "Sepuluh menit kemudian, Anto menyerahkan cermin"
+    },
+    {
+      "start": 13,
+      "end": 14.3,
+      "text": "ke tangan Budi."
+    },
+    {
+      "start": 14.3,
+      "end": 15.8,
+      "text": "Loh, Mas! Ini kok kayak sawah habis panen?"
+    },
+    {
+      "start": 16.9,
+      "end": 18.7,
+      "text": "Lah, itu artis Koreanya petani, Mas."
+    },
+    {
+      "start": 18.7,
+      "end": 20.2,
+      "text": "Namanya Kim Jong-padi."
+    },
+    {
+      "start": 20.2,
+      "end": 22.4,
+      "text": "Saya minta potongan, bukan panenan!"
+    },
+    {
+      "start": 22.4,
+      "end": 24.3,
+      "text": "Budi menatap cermin sekali lagi,"
+    },
+    {
+      "start": 24.3,
+      "end": 25.3,
+      "text": "lalu tersenyum pasrah."
+    },
+    {
+      "start": 25.3,
+      "end": 26.9,
+      "text": "Ya sudah. Besok saya datang lagi, Mas."
+    },
+    {
+      "start": 26.9,
+      "end": 28.2,
+      "text": "Bawa pupuk."
+    },
+    {
+      "start": 28.2,
+      "end": 29.3,
+      "text": "Nah, gitu dong."
+    },
+    {
+      "start": 29.3,
+      "end": 30.8,
+      "text": "Pelanggan setia itu yang dirawat."
+    }
+  ],
+  "timesheet": [
+    {
+      "frame": 0,
+      "t": 0,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0
+    },
+    {
+      "frame": 1,
+      "t": 0.042,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.4
+    },
+    {
+      "frame": 2,
+      "t": 0.083,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.7
+    },
+    {
+      "frame": 3,
+      "t": 0.125,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1
+    },
+    {
+      "frame": 4,
+      "t": 0.167,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.4
+    },
+    {
+      "frame": 5,
+      "t": 0.208,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.7
+    },
+    {
+      "frame": 6,
+      "t": 0.25,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2
+    },
+    {
+      "frame": 7,
+      "t": 0.292,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.2
+    },
+    {
+      "frame": 8,
+      "t": 0.333,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.4
+    },
+    {
+      "frame": 9,
+      "t": 0.375,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.6
+    },
+    {
+      "frame": 10,
+      "t": 0.417,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.8
+    },
+    {
+      "frame": 11,
+      "t": 0.458,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.9
+    },
+    {
+      "frame": 12,
+      "t": 0.5,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 3
+    },
+    {
+      "frame": 13,
+      "t": 0.542,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 3
+    },
+    {
+      "frame": 14,
+      "t": 0.583,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 3
+    },
+    {
+      "frame": 15,
+      "t": 0.625,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.9
+    },
+    {
+      "frame": 16,
+      "t": 0.667,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.8
+    },
+    {
+      "frame": 17,
+      "t": 0.708,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.7
+    },
+    {
+      "frame": 18,
+      "t": 0.75,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.5
+    },
+    {
+      "frame": 19,
+      "t": 0.792,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.3
+    },
+    {
+      "frame": 20,
+      "t": 0.833,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.1
+    },
+    {
+      "frame": 21,
+      "t": 0.875,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.8
+    },
+    {
+      "frame": 22,
+      "t": 0.917,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.5
+    },
+    {
+      "frame": 23,
+      "t": 0.958,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.2
+    },
+    {
+      "frame": 24,
+      "t": 1,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.8
+    },
+    {
+      "frame": 25,
+      "t": 1.042,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.5
+    },
+    {
+      "frame": 26,
+      "t": 1.083,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.1
+    },
+    {
+      "frame": 27,
+      "t": 1.125,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -0.2
+    },
+    {
+      "frame": 28,
+      "t": 1.167,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -0.6
+    },
+    {
+      "frame": 29,
+      "t": 1.208,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -0.9
+    },
+    {
+      "frame": 30,
+      "t": 1.25,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.2
+    },
+    {
+      "frame": 31,
+      "t": 1.292,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.6
+    },
+    {
+      "frame": 32,
+      "t": 1.333,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.9
+    },
+    {
+      "frame": 33,
+      "t": 1.375,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.1
+    },
+    {
+      "frame": 34,
+      "t": 1.417,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.4
+    },
+    {
+      "frame": 35,
+      "t": 1.458,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.6
+    },
+    {
+      "frame": 36,
+      "t": 1.5,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.7
+    },
+    {
+      "frame": 37,
+      "t": 1.542,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.9
+    },
+    {
+      "frame": 38,
+      "t": 1.583,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.9
+    },
+    {
+      "frame": 39,
+      "t": 1.625,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -3
+    },
+    {
+      "frame": 40,
+      "t": 1.667,
+      "mouth": 0,
+      "eyes_closed": true,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -3
+    },
+    {
+      "frame": 41,
+      "t": 1.708,
+      "mouth": 0,
+      "eyes_closed": true,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -3
+    },
+    {
+      "frame": 42,
+      "t": 1.75,
+      "mouth": 0,
+      "eyes_closed": true,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.9
+    },
+    {
+      "frame": 43,
+      "t": 1.792,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.8
+    },
+    {
+      "frame": 44,
+      "t": 1.833,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.6
+    },
+    {
+      "frame": 45,
+      "t": 1.875,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.4
+    },
+    {
+      "frame": 46,
+      "t": 1.917,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.2
+    },
+    {
+      "frame": 47,
+      "t": 1.958,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.9
+    },
+    {
+      "frame": 48,
+      "t": 2,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.6
+    },
+    {
+      "frame": 49,
+      "t": 2.042,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.3
+    },
+    {
+      "frame": 50,
+      "t": 2.083,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1
+    },
+    {
+      "frame": 51,
+      "t": 2.125,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -0.6
+    },
+    {
+      "frame": 52,
+      "t": 2.167,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -0.3
+    },
+    {
+      "frame": 53,
+      "t": 2.208,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.1
+    },
+    {
+      "frame": 54,
+      "t": 2.25,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.4
+    },
+    {
+      "frame": 55,
+      "t": 2.292,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.8
+    },
+    {
+      "frame": 56,
+      "t": 2.333,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.1
+    },
+    {
+      "frame": 57,
+      "t": 2.375,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.4
+    },
+    {
+      "frame": 58,
+      "t": 2.417,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.7
+    },
+    {
+      "frame": 59,
+      "t": 2.458,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2
+    },
+    {
+      "frame": 60,
+      "t": 2.5,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.3
+    },
+    {
+      "frame": 61,
+      "t": 2.542,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.5
+    },
+    {
+      "frame": 62,
+      "t": 2.583,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.7
+    },
+    {
+      "frame": 63,
+      "t": 2.625,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.8
+    },
+    {
+      "frame": 64,
+      "t": 2.667,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.9
+    },
+    {
+      "frame": 65,
+      "t": 2.708,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 3
+    },
+    {
+      "frame": 66,
+      "t": 2.75,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 3
+    },
+    {
+      "frame": 67,
+      "t": 2.792,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 3
+    },
+    {
+      "frame": 68,
+      "t": 2.833,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.9
+    },
+    {
+      "frame": 69,
+      "t": 2.875,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.8
+    },
+    {
+      "frame": 70,
+      "t": 2.917,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.7
+    },
+    {
+      "frame": 71,
+      "t": 2.958,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.5
+    },
+    {
+      "frame": 72,
+      "t": 3,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.3
+    },
+    {
+      "frame": 73,
+      "t": 3.042,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2
+    },
+    {
+      "frame": 74,
+      "t": 3.083,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.7
+    },
+    {
+      "frame": 75,
+      "t": 3.125,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.4
+    },
+    {
+      "frame": 76,
+      "t": 3.167,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.1
+    },
+    {
+      "frame": 77,
+      "t": 3.208,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.8
+    },
+    {
+      "frame": 78,
+      "t": 3.25,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.4
+    },
+    {
+      "frame": 79,
+      "t": 3.292,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.1
+    },
+    {
+      "frame": 80,
+      "t": 3.333,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -0.3
+    },
+    {
+      "frame": 81,
+      "t": 3.375,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -0.6
+    },
+    {
+      "frame": 82,
+      "t": 3.417,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1
+    },
+    {
+      "frame": 83,
+      "t": 3.458,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.3
+    },
+    {
+      "frame": 84,
+      "t": 3.5,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.6
+    },
+    {
+      "frame": 85,
+      "t": 3.542,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.9
+    },
+    {
+      "frame": 86,
+      "t": 3.583,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.2
+    },
+    {
+      "frame": 87,
+      "t": 3.625,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.4
+    },
+    {
+      "frame": 88,
+      "t": 3.667,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.6
+    },
+    {
+      "frame": 89,
+      "t": 3.708,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.8
+    },
+    {
+      "frame": 90,
+      "t": 3.75,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.9
+    },
+    {
+      "frame": 91,
+      "t": 3.792,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -3
+    },
+    {
+      "frame": 92,
+      "t": 3.833,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -3
+    },
+    {
+      "frame": 93,
+      "t": 3.875,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -3
+    },
+    {
+      "frame": 94,
+      "t": 3.917,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.9
+    },
+    {
+      "frame": 95,
+      "t": 3.958,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.9
+    },
+    {
+      "frame": 96,
+      "t": 4,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.7
+    },
+    {
+      "frame": 97,
+      "t": 4.042,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.6
+    },
+    {
+      "frame": 98,
+      "t": 4.083,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.4
+    },
+    {
+      "frame": 99,
+      "t": 4.125,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.1
+    },
+    {
+      "frame": 100,
+      "t": 4.167,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.9
+    },
+    {
+      "frame": 101,
+      "t": 4.208,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.6
+    },
+    {
+      "frame": 102,
+      "t": 4.25,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.2
+    },
+    {
+      "frame": 103,
+      "t": 4.292,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -0.9
+    },
+    {
+      "frame": 104,
+      "t": 4.333,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -0.6
+    },
+    {
+      "frame": 105,
+      "t": 4.375,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -0.2
+    },
+    {
+      "frame": 106,
+      "t": 4.417,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.1
+    },
+    {
+      "frame": 107,
+      "t": 4.458,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.5
+    },
+    {
+      "frame": 108,
+      "t": 4.5,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.8
+    },
+    {
+      "frame": 109,
+      "t": 4.542,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.2
+    },
+    {
+      "frame": 110,
+      "t": 4.583,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.5
+    },
+    {
+      "frame": 111,
+      "t": 4.625,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.8
+    },
+    {
+      "frame": 112,
+      "t": 4.667,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.1
+    },
+    {
+      "frame": 113,
+      "t": 4.708,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.3
+    },
+    {
+      "frame": 114,
+      "t": 4.75,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.5
+    },
+    {
+      "frame": 115,
+      "t": 4.792,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.7
+    },
+    {
+      "frame": 116,
+      "t": 4.833,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.8
+    },
+    {
+      "frame": 117,
+      "t": 4.875,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.9
+    },
+    {
+      "frame": 118,
+      "t": 4.917,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 3
+    },
+    {
+      "frame": 119,
+      "t": 4.958,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 3
+    },
+    {
+      "frame": 120,
+      "t": 5,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 3
+    },
+    {
+      "frame": 121,
+      "t": 5.042,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.9
+    },
+    {
+      "frame": 122,
+      "t": 5.083,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.8
+    },
+    {
+      "frame": 123,
+      "t": 5.125,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.6
+    },
+    {
+      "frame": 124,
+      "t": 5.167,
+      "mouth": 0,
+      "eyes_closed": true,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.4
+    },
+    {
+      "frame": 125,
+      "t": 5.208,
+      "mouth": 0,
+      "eyes_closed": true,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.2
+    },
+    {
+      "frame": 126,
+      "t": 5.25,
+      "mouth": 0,
+      "eyes_closed": true,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2
+    },
+    {
+      "frame": 127,
+      "t": 5.292,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.7
+    },
+    {
+      "frame": 128,
+      "t": 5.333,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.4
+    },
+    {
+      "frame": 129,
+      "t": 5.375,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1
+    },
+    {
+      "frame": 130,
+      "t": 5.417,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.7
+    },
+    {
+      "frame": 131,
+      "t": 5.458,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.4
+    },
+    {
+      "frame": 132,
+      "t": 5.5,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0
+    },
+    {
+      "frame": 133,
+      "t": 5.542,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -0.4
+    },
+    {
+      "frame": 134,
+      "t": 5.583,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -0.7
+    },
+    {
+      "frame": 135,
+      "t": 5.625,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1
+    },
+    {
+      "frame": 136,
+      "t": 5.667,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.4
+    },
+    {
+      "frame": 137,
+      "t": 5.708,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.7
+    },
+    {
+      "frame": 138,
+      "t": 5.75,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2
+    },
+    {
+      "frame": 139,
+      "t": 5.792,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.2
+    },
+    {
+      "frame": 140,
+      "t": 5.833,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.4
+    },
+    {
+      "frame": 141,
+      "t": 5.875,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.6
+    },
+    {
+      "frame": 142,
+      "t": 5.917,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.8
+    },
+    {
+      "frame": 143,
+      "t": 5.958,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.9
+    },
+    {
+      "frame": 144,
+      "t": 6,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -3
+    },
+    {
+      "frame": 145,
+      "t": 6.042,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -3
+    },
+    {
+      "frame": 146,
+      "t": 6.083,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -3
+    },
+    {
+      "frame": 147,
+      "t": 6.125,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.9
+    },
+    {
+      "frame": 148,
+      "t": 6.167,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.8
+    },
+    {
+      "frame": 149,
+      "t": 6.208,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.7
+    },
+    {
+      "frame": 150,
+      "t": 6.25,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.5
+    },
+    {
+      "frame": 151,
+      "t": 6.292,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.3
+    },
+    {
+      "frame": 152,
+      "t": 6.333,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.1
+    },
+    {
+      "frame": 153,
+      "t": 6.375,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.8
+    },
+    {
+      "frame": 154,
+      "t": 6.417,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.5
+    },
+    {
+      "frame": 155,
+      "t": 6.458,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.2
+    },
+    {
+      "frame": 156,
+      "t": 6.5,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -0.8
+    },
+    {
+      "frame": 157,
+      "t": 6.542,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -0.5
+    },
+    {
+      "frame": 158,
+      "t": 6.583,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -0.1
+    },
+    {
+      "frame": 159,
+      "t": 6.625,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.2
+    },
+    {
+      "frame": 160,
+      "t": 6.667,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.6
+    },
+    {
+      "frame": 161,
+      "t": 6.708,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.9
+    },
+    {
+      "frame": 162,
+      "t": 6.75,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.2
+    },
+    {
+      "frame": 163,
+      "t": 6.792,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.6
+    },
+    {
+      "frame": 164,
+      "t": 6.833,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.9
+    },
+    {
+      "frame": 165,
+      "t": 6.875,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.1
+    },
+    {
+      "frame": 166,
+      "t": 6.917,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.4
+    },
+    {
+      "frame": 167,
+      "t": 6.958,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.6
+    },
+    {
+      "frame": 168,
+      "t": 7,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.7
+    },
+    {
+      "frame": 169,
+      "t": 7.042,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.9
+    },
+    {
+      "frame": 170,
+      "t": 7.083,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.9
+    },
+    {
+      "frame": 171,
+      "t": 7.125,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 3
+    },
+    {
+      "frame": 172,
+      "t": 7.167,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 3
+    },
+    {
+      "frame": 173,
+      "t": 7.208,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 3
+    },
+    {
+      "frame": 174,
+      "t": 7.25,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.9
+    },
+    {
+      "frame": 175,
+      "t": 7.292,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.8
+    },
+    {
+      "frame": 176,
+      "t": 7.333,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.6
+    },
+    {
+      "frame": 177,
+      "t": 7.375,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.4
+    },
+    {
+      "frame": 178,
+      "t": 7.417,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.2
+    },
+    {
+      "frame": 179,
+      "t": 7.458,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.9
+    },
+    {
+      "frame": 180,
+      "t": 7.5,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.6
+    },
+    {
+      "frame": 181,
+      "t": 7.542,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.3
+    },
+    {
+      "frame": 182,
+      "t": 7.583,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1
+    },
+    {
+      "frame": 183,
+      "t": 7.625,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.6
+    },
+    {
+      "frame": 184,
+      "t": 7.667,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.3
+    },
+    {
+      "frame": 185,
+      "t": 7.708,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -0.1
+    },
+    {
+      "frame": 186,
+      "t": 7.75,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -0.4
+    },
+    {
+      "frame": 187,
+      "t": 7.792,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -0.8
+    },
+    {
+      "frame": 188,
+      "t": 7.833,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.1
+    },
+    {
+      "frame": 189,
+      "t": 7.875,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.4
+    },
+    {
+      "frame": 190,
+      "t": 7.917,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.7
+    },
+    {
+      "frame": 191,
+      "t": 7.958,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2
+    },
+    {
+      "frame": 192,
+      "t": 8,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.3
+    },
+    {
+      "frame": 193,
+      "t": 8.042,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.5
+    },
+    {
+      "frame": 194,
+      "t": 8.083,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.7
+    },
+    {
+      "frame": 195,
+      "t": 8.125,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.8
+    },
+    {
+      "frame": 196,
+      "t": 8.167,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.9
+    },
+    {
+      "frame": 197,
+      "t": 8.208,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -3
+    },
+    {
+      "frame": 198,
+      "t": 8.25,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -3
+    },
+    {
+      "frame": 199,
+      "t": 8.292,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -3
+    },
+    {
+      "frame": 200,
+      "t": 8.333,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.9
+    },
+    {
+      "frame": 201,
+      "t": 8.375,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.8
+    },
+    {
+      "frame": 202,
+      "t": 8.417,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.7
+    },
+    {
+      "frame": 203,
+      "t": 8.458,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.5
+    },
+    {
+      "frame": 204,
+      "t": 8.5,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.3
+    },
+    {
+      "frame": 205,
+      "t": 8.542,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2
+    },
+    {
+      "frame": 206,
+      "t": 8.583,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.7
+    },
+    {
+      "frame": 207,
+      "t": 8.625,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.4
+    },
+    {
+      "frame": 208,
+      "t": 8.667,
+      "mouth": 2,
+      "eyes_closed": true,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.1
+    },
+    {
+      "frame": 209,
+      "t": 8.708,
+      "mouth": 1,
+      "eyes_closed": true,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -0.8
+    },
+    {
+      "frame": 210,
+      "t": 8.75,
+      "mouth": 2,
+      "eyes_closed": true,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -0.4
+    },
+    {
+      "frame": 211,
+      "t": 8.792,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -0.1
+    },
+    {
+      "frame": 212,
+      "t": 8.833,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.3
+    },
+    {
+      "frame": 213,
+      "t": 8.875,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.6
+    },
+    {
+      "frame": 214,
+      "t": 8.917,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1
+    },
+    {
+      "frame": 215,
+      "t": 8.958,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.3
+    },
+    {
+      "frame": 216,
+      "t": 9,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.6
+    },
+    {
+      "frame": 217,
+      "t": 9.042,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.9
+    },
+    {
+      "frame": 218,
+      "t": 9.083,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.2
+    },
+    {
+      "frame": 219,
+      "t": 9.125,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.4
+    },
+    {
+      "frame": 220,
+      "t": 9.167,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.6
+    },
+    {
+      "frame": 221,
+      "t": 9.208,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.8
+    },
+    {
+      "frame": 222,
+      "t": 9.25,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.9
+    },
+    {
+      "frame": 223,
+      "t": 9.292,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 3
+    },
+    {
+      "frame": 224,
+      "t": 9.333,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 3
+    },
+    {
+      "frame": 225,
+      "t": 9.375,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 3
+    },
+    {
+      "frame": 226,
+      "t": 9.417,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.9
+    },
+    {
+      "frame": 227,
+      "t": 9.458,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.9
+    },
+    {
+      "frame": 228,
+      "t": 9.5,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.7
+    },
+    {
+      "frame": 229,
+      "t": 9.542,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.6
+    },
+    {
+      "frame": 230,
+      "t": 9.583,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.4
+    },
+    {
+      "frame": 231,
+      "t": 9.625,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.1
+    },
+    {
+      "frame": 232,
+      "t": 9.667,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.9
+    },
+    {
+      "frame": 233,
+      "t": 9.708,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.6
+    },
+    {
+      "frame": 234,
+      "t": 9.75,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.2
+    },
+    {
+      "frame": 235,
+      "t": 9.792,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.9
+    },
+    {
+      "frame": 236,
+      "t": 9.833,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.6
+    },
+    {
+      "frame": 237,
+      "t": 9.875,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.2
+    },
+    {
+      "frame": 238,
+      "t": 9.917,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -0.1
+    },
+    {
+      "frame": 239,
+      "t": 9.958,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -0.5
+    },
+    {
+      "frame": 240,
+      "t": 10,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -0.8
+    },
+    {
+      "frame": 241,
+      "t": 10.042,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.2
+    },
+    {
+      "frame": 242,
+      "t": 10.083,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.5
+    },
+    {
+      "frame": 243,
+      "t": 10.125,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.8
+    },
+    {
+      "frame": 244,
+      "t": 10.167,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.1
+    },
+    {
+      "frame": 245,
+      "t": 10.208,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.3
+    },
+    {
+      "frame": 246,
+      "t": 10.25,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.5
+    },
+    {
+      "frame": 247,
+      "t": 10.292,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.7
+    },
+    {
+      "frame": 248,
+      "t": 10.333,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.8
+    },
+    {
+      "frame": 249,
+      "t": 10.375,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.9
+    },
+    {
+      "frame": 250,
+      "t": 10.417,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -3
+    },
+    {
+      "frame": 251,
+      "t": 10.458,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -3
+    },
+    {
+      "frame": 252,
+      "t": 10.5,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -3
+    },
+    {
+      "frame": 253,
+      "t": 10.542,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.9
+    },
+    {
+      "frame": 254,
+      "t": 10.583,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.8
+    },
+    {
+      "frame": 255,
+      "t": 10.625,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.6
+    },
+    {
+      "frame": 256,
+      "t": 10.667,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.4
+    },
+    {
+      "frame": 257,
+      "t": 10.708,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.2
+    },
+    {
+      "frame": 258,
+      "t": 10.75,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2
+    },
+    {
+      "frame": 259,
+      "t": 10.792,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.7
+    },
+    {
+      "frame": 260,
+      "t": 10.833,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.4
+    },
+    {
+      "frame": 261,
+      "t": 10.875,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1
+    },
+    {
+      "frame": 262,
+      "t": 10.917,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -0.7
+    },
+    {
+      "frame": 263,
+      "t": 10.958,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -0.4
+    },
+    {
+      "frame": 264,
+      "t": 11,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0
+    },
+    {
+      "frame": 265,
+      "t": 11.042,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.4
+    },
+    {
+      "frame": 266,
+      "t": 11.083,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.7
+    },
+    {
+      "frame": 267,
+      "t": 11.125,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1
+    },
+    {
+      "frame": 268,
+      "t": 11.167,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.4
+    },
+    {
+      "frame": 269,
+      "t": 11.208,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.7
+    },
+    {
+      "frame": 270,
+      "t": 11.25,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2
+    },
+    {
+      "frame": 271,
+      "t": 11.292,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.2
+    },
+    {
+      "frame": 272,
+      "t": 11.333,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.4
+    },
+    {
+      "frame": 273,
+      "t": 11.375,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.6
+    },
+    {
+      "frame": 274,
+      "t": 11.417,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.8
+    },
+    {
+      "frame": 275,
+      "t": 11.458,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.9
+    },
+    {
+      "frame": 276,
+      "t": 11.5,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 3
+    },
+    {
+      "frame": 277,
+      "t": 11.542,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 3
+    },
+    {
+      "frame": 278,
+      "t": 11.583,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 3
+    },
+    {
+      "frame": 279,
+      "t": 11.625,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.9
+    },
+    {
+      "frame": 280,
+      "t": 11.667,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.8
+    },
+    {
+      "frame": 281,
+      "t": 11.708,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.7
+    },
+    {
+      "frame": 282,
+      "t": 11.75,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.5
+    },
+    {
+      "frame": 283,
+      "t": 11.792,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.3
+    },
+    {
+      "frame": 284,
+      "t": 11.833,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.1
+    },
+    {
+      "frame": 285,
+      "t": 11.875,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.8
+    },
+    {
+      "frame": 286,
+      "t": 11.917,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.5
+    },
+    {
+      "frame": 287,
+      "t": 11.958,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.2
+    },
+    {
+      "frame": 288,
+      "t": 12,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.8
+    },
+    {
+      "frame": 289,
+      "t": 12.042,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.5
+    },
+    {
+      "frame": 290,
+      "t": 12.083,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.1
+    },
+    {
+      "frame": 291,
+      "t": 12.125,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -0.2
+    },
+    {
+      "frame": 292,
+      "t": 12.167,
+      "mouth": 0,
+      "eyes_closed": true,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -0.6
+    },
+    {
+      "frame": 293,
+      "t": 12.208,
+      "mouth": 0,
+      "eyes_closed": true,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -0.9
+    },
+    {
+      "frame": 294,
+      "t": 12.25,
+      "mouth": 0,
+      "eyes_closed": true,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.2
+    },
+    {
+      "frame": 295,
+      "t": 12.292,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.6
+    },
+    {
+      "frame": 296,
+      "t": 12.333,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.9
+    },
+    {
+      "frame": 297,
+      "t": 12.375,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.1
+    },
+    {
+      "frame": 298,
+      "t": 12.417,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.4
+    },
+    {
+      "frame": 299,
+      "t": 12.458,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.6
+    },
+    {
+      "frame": 300,
+      "t": 12.5,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.7
+    },
+    {
+      "frame": 301,
+      "t": 12.542,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.9
+    },
+    {
+      "frame": 302,
+      "t": 12.583,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.9
+    },
+    {
+      "frame": 303,
+      "t": 12.625,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -3
+    },
+    {
+      "frame": 304,
+      "t": 12.667,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -3
+    },
+    {
+      "frame": 305,
+      "t": 12.708,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -3
+    },
+    {
+      "frame": 306,
+      "t": 12.75,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.9
+    },
+    {
+      "frame": 307,
+      "t": 12.792,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.8
+    },
+    {
+      "frame": 308,
+      "t": 12.833,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.6
+    },
+    {
+      "frame": 309,
+      "t": 12.875,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.4
+    },
+    {
+      "frame": 310,
+      "t": 12.917,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.2
+    },
+    {
+      "frame": 311,
+      "t": 12.958,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.9
+    },
+    {
+      "frame": 312,
+      "t": 13,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.6
+    },
+    {
+      "frame": 313,
+      "t": 13.042,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.3
+    },
+    {
+      "frame": 314,
+      "t": 13.083,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1
+    },
+    {
+      "frame": 315,
+      "t": 13.125,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -0.6
+    },
+    {
+      "frame": 316,
+      "t": 13.167,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -0.3
+    },
+    {
+      "frame": 317,
+      "t": 13.208,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.1
+    },
+    {
+      "frame": 318,
+      "t": 13.25,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.4
+    },
+    {
+      "frame": 319,
+      "t": 13.292,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.8
+    },
+    {
+      "frame": 320,
+      "t": 13.333,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.1
+    },
+    {
+      "frame": 321,
+      "t": 13.375,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.4
+    },
+    {
+      "frame": 322,
+      "t": 13.417,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.7
+    },
+    {
+      "frame": 323,
+      "t": 13.458,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2
+    },
+    {
+      "frame": 324,
+      "t": 13.5,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.3
+    },
+    {
+      "frame": 325,
+      "t": 13.542,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.5
+    },
+    {
+      "frame": 326,
+      "t": 13.583,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.7
+    },
+    {
+      "frame": 327,
+      "t": 13.625,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.8
+    },
+    {
+      "frame": 328,
+      "t": 13.667,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.9
+    },
+    {
+      "frame": 329,
+      "t": 13.708,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 3
+    },
+    {
+      "frame": 330,
+      "t": 13.75,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 3
+    },
+    {
+      "frame": 331,
+      "t": 13.792,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 3
+    },
+    {
+      "frame": 332,
+      "t": 13.833,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.9
+    },
+    {
+      "frame": 333,
+      "t": 13.875,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.8
+    },
+    {
+      "frame": 334,
+      "t": 13.917,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.7
+    },
+    {
+      "frame": 335,
+      "t": 13.958,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.5
+    },
+    {
+      "frame": 336,
+      "t": 14,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.3
+    },
+    {
+      "frame": 337,
+      "t": 14.042,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2
+    },
+    {
+      "frame": 338,
+      "t": 14.083,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.7
+    },
+    {
+      "frame": 339,
+      "t": 14.125,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.4
+    },
+    {
+      "frame": 340,
+      "t": 14.167,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.1
+    },
+    {
+      "frame": 341,
+      "t": 14.208,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.8
+    },
+    {
+      "frame": 342,
+      "t": 14.25,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.4
+    },
+    {
+      "frame": 343,
+      "t": 14.292,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.1
+    },
+    {
+      "frame": 344,
+      "t": 14.333,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -0.3
+    },
+    {
+      "frame": 345,
+      "t": 14.375,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -0.6
+    },
+    {
+      "frame": 346,
+      "t": 14.417,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1
+    },
+    {
+      "frame": 347,
+      "t": 14.458,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.3
+    },
+    {
+      "frame": 348,
+      "t": 14.5,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.6
+    },
+    {
+      "frame": 349,
+      "t": 14.542,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.9
+    },
+    {
+      "frame": 350,
+      "t": 14.583,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.2
+    },
+    {
+      "frame": 351,
+      "t": 14.625,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.4
+    },
+    {
+      "frame": 352,
+      "t": 14.667,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.6
+    },
+    {
+      "frame": 353,
+      "t": 14.708,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.8
+    },
+    {
+      "frame": 354,
+      "t": 14.75,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.9
+    },
+    {
+      "frame": 355,
+      "t": 14.792,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -3
+    },
+    {
+      "frame": 356,
+      "t": 14.833,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -3
+    },
+    {
+      "frame": 357,
+      "t": 14.875,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -3
+    },
+    {
+      "frame": 358,
+      "t": 14.917,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.9
+    },
+    {
+      "frame": 359,
+      "t": 14.958,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.9
+    },
+    {
+      "frame": 360,
+      "t": 15,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.7
+    },
+    {
+      "frame": 361,
+      "t": 15.042,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.6
+    },
+    {
+      "frame": 362,
+      "t": 15.083,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.4
+    },
+    {
+      "frame": 363,
+      "t": 15.125,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.1
+    },
+    {
+      "frame": 364,
+      "t": 15.167,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.9
+    },
+    {
+      "frame": 365,
+      "t": 15.208,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.6
+    },
+    {
+      "frame": 366,
+      "t": 15.25,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.2
+    },
+    {
+      "frame": 367,
+      "t": 15.292,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -0.9
+    },
+    {
+      "frame": 368,
+      "t": 15.333,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -0.6
+    },
+    {
+      "frame": 369,
+      "t": 15.375,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -0.2
+    },
+    {
+      "frame": 370,
+      "t": 15.417,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.1
+    },
+    {
+      "frame": 371,
+      "t": 15.458,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.5
+    },
+    {
+      "frame": 372,
+      "t": 15.5,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.8
+    },
+    {
+      "frame": 373,
+      "t": 15.542,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.2
+    },
+    {
+      "frame": 374,
+      "t": 15.583,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.5
+    },
+    {
+      "frame": 375,
+      "t": 15.625,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.8
+    },
+    {
+      "frame": 376,
+      "t": 15.667,
+      "mouth": 1,
+      "eyes_closed": true,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.1
+    },
+    {
+      "frame": 377,
+      "t": 15.708,
+      "mouth": 2,
+      "eyes_closed": true,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.3
+    },
+    {
+      "frame": 378,
+      "t": 15.75,
+      "mouth": 2,
+      "eyes_closed": true,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.5
+    },
+    {
+      "frame": 379,
+      "t": 15.792,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.7
+    },
+    {
+      "frame": 380,
+      "t": 15.833,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.8
+    },
+    {
+      "frame": 381,
+      "t": 15.875,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.9
+    },
+    {
+      "frame": 382,
+      "t": 15.917,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 3
+    },
+    {
+      "frame": 383,
+      "t": 15.958,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 3
+    },
+    {
+      "frame": 384,
+      "t": 16,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 3
+    },
+    {
+      "frame": 385,
+      "t": 16.042,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.9
+    },
+    {
+      "frame": 386,
+      "t": 16.083,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.8
+    },
+    {
+      "frame": 387,
+      "t": 16.125,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.6
+    },
+    {
+      "frame": 388,
+      "t": 16.167,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.4
+    },
+    {
+      "frame": 389,
+      "t": 16.208,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.2
+    },
+    {
+      "frame": 390,
+      "t": 16.25,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2
+    },
+    {
+      "frame": 391,
+      "t": 16.292,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.7
+    },
+    {
+      "frame": 392,
+      "t": 16.333,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.4
+    },
+    {
+      "frame": 393,
+      "t": 16.375,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1
+    },
+    {
+      "frame": 394,
+      "t": 16.417,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.7
+    },
+    {
+      "frame": 395,
+      "t": 16.458,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.4
+    },
+    {
+      "frame": 396,
+      "t": 16.5,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0
+    },
+    {
+      "frame": 397,
+      "t": 16.542,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -0.4
+    },
+    {
+      "frame": 398,
+      "t": 16.583,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -0.7
+    },
+    {
+      "frame": 399,
+      "t": 16.625,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1
+    },
+    {
+      "frame": 400,
+      "t": 16.667,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.4
+    },
+    {
+      "frame": 401,
+      "t": 16.708,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.7
+    },
+    {
+      "frame": 402,
+      "t": 16.75,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2
+    },
+    {
+      "frame": 403,
+      "t": 16.792,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.2
+    },
+    {
+      "frame": 404,
+      "t": 16.833,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.4
+    },
+    {
+      "frame": 405,
+      "t": 16.875,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.6
+    },
+    {
+      "frame": 406,
+      "t": 16.917,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.8
+    },
+    {
+      "frame": 407,
+      "t": 16.958,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.9
+    },
+    {
+      "frame": 408,
+      "t": 17,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -3
+    },
+    {
+      "frame": 409,
+      "t": 17.042,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -3
+    },
+    {
+      "frame": 410,
+      "t": 17.083,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -3
+    },
+    {
+      "frame": 411,
+      "t": 17.125,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.9
+    },
+    {
+      "frame": 412,
+      "t": 17.167,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.8
+    },
+    {
+      "frame": 413,
+      "t": 17.208,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.7
+    },
+    {
+      "frame": 414,
+      "t": 17.25,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.5
+    },
+    {
+      "frame": 415,
+      "t": 17.292,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.3
+    },
+    {
+      "frame": 416,
+      "t": 17.333,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.1
+    },
+    {
+      "frame": 417,
+      "t": 17.375,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.8
+    },
+    {
+      "frame": 418,
+      "t": 17.417,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.5
+    },
+    {
+      "frame": 419,
+      "t": 17.458,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.2
+    },
+    {
+      "frame": 420,
+      "t": 17.5,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -0.8
+    },
+    {
+      "frame": 421,
+      "t": 17.542,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -0.5
+    },
+    {
+      "frame": 422,
+      "t": 17.583,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -0.1
+    },
+    {
+      "frame": 423,
+      "t": 17.625,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.2
+    },
+    {
+      "frame": 424,
+      "t": 17.667,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.6
+    },
+    {
+      "frame": 425,
+      "t": 17.708,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.9
+    },
+    {
+      "frame": 426,
+      "t": 17.75,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.2
+    },
+    {
+      "frame": 427,
+      "t": 17.792,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.6
+    },
+    {
+      "frame": 428,
+      "t": 17.833,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.9
+    },
+    {
+      "frame": 429,
+      "t": 17.875,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.1
+    },
+    {
+      "frame": 430,
+      "t": 17.917,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.4
+    },
+    {
+      "frame": 431,
+      "t": 17.958,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.6
+    },
+    {
+      "frame": 432,
+      "t": 18,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.7
+    },
+    {
+      "frame": 433,
+      "t": 18.042,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.9
+    },
+    {
+      "frame": 434,
+      "t": 18.083,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.9
+    },
+    {
+      "frame": 435,
+      "t": 18.125,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 3
+    },
+    {
+      "frame": 436,
+      "t": 18.167,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 3
+    },
+    {
+      "frame": 437,
+      "t": 18.208,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 3
+    },
+    {
+      "frame": 438,
+      "t": 18.25,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.9
+    },
+    {
+      "frame": 439,
+      "t": 18.292,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.8
+    },
+    {
+      "frame": 440,
+      "t": 18.333,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.6
+    },
+    {
+      "frame": 441,
+      "t": 18.375,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.4
+    },
+    {
+      "frame": 442,
+      "t": 18.417,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.2
+    },
+    {
+      "frame": 443,
+      "t": 18.458,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.9
+    },
+    {
+      "frame": 444,
+      "t": 18.5,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.6
+    },
+    {
+      "frame": 445,
+      "t": 18.542,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.3
+    },
+    {
+      "frame": 446,
+      "t": 18.583,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1
+    },
+    {
+      "frame": 447,
+      "t": 18.625,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.6
+    },
+    {
+      "frame": 448,
+      "t": 18.667,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.3
+    },
+    {
+      "frame": 449,
+      "t": 18.708,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -0.1
+    },
+    {
+      "frame": 450,
+      "t": 18.75,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -0.4
+    },
+    {
+      "frame": 451,
+      "t": 18.792,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -0.8
+    },
+    {
+      "frame": 452,
+      "t": 18.833,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.1
+    },
+    {
+      "frame": 453,
+      "t": 18.875,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.4
+    },
+    {
+      "frame": 454,
+      "t": 18.917,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.7
+    },
+    {
+      "frame": 455,
+      "t": 18.958,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2
+    },
+    {
+      "frame": 456,
+      "t": 19,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.3
+    },
+    {
+      "frame": 457,
+      "t": 19.042,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.5
+    },
+    {
+      "frame": 458,
+      "t": 19.083,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.7
+    },
+    {
+      "frame": 459,
+      "t": 19.125,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.8
+    },
+    {
+      "frame": 460,
+      "t": 19.167,
+      "mouth": 2,
+      "eyes_closed": true,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.9
+    },
+    {
+      "frame": 461,
+      "t": 19.208,
+      "mouth": 1,
+      "eyes_closed": true,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -3
+    },
+    {
+      "frame": 462,
+      "t": 19.25,
+      "mouth": 2,
+      "eyes_closed": true,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -3
+    },
+    {
+      "frame": 463,
+      "t": 19.292,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -3
+    },
+    {
+      "frame": 464,
+      "t": 19.333,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.9
+    },
+    {
+      "frame": 465,
+      "t": 19.375,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.8
+    },
+    {
+      "frame": 466,
+      "t": 19.417,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.7
+    },
+    {
+      "frame": 467,
+      "t": 19.458,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.5
+    },
+    {
+      "frame": 468,
+      "t": 19.5,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.3
+    },
+    {
+      "frame": 469,
+      "t": 19.542,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2
+    },
+    {
+      "frame": 470,
+      "t": 19.583,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.7
+    },
+    {
+      "frame": 471,
+      "t": 19.625,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.4
+    },
+    {
+      "frame": 472,
+      "t": 19.667,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.1
+    },
+    {
+      "frame": 473,
+      "t": 19.708,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -0.8
+    },
+    {
+      "frame": 474,
+      "t": 19.75,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -0.4
+    },
+    {
+      "frame": 475,
+      "t": 19.792,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -0.1
+    },
+    {
+      "frame": 476,
+      "t": 19.833,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.3
+    },
+    {
+      "frame": 477,
+      "t": 19.875,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.6
+    },
+    {
+      "frame": 478,
+      "t": 19.917,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1
+    },
+    {
+      "frame": 479,
+      "t": 19.958,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.3
+    },
+    {
+      "frame": 480,
+      "t": 20,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.6
+    },
+    {
+      "frame": 481,
+      "t": 20.042,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.9
+    },
+    {
+      "frame": 482,
+      "t": 20.083,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.2
+    },
+    {
+      "frame": 483,
+      "t": 20.125,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.4
+    },
+    {
+      "frame": 484,
+      "t": 20.167,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.6
+    },
+    {
+      "frame": 485,
+      "t": 20.208,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.8
+    },
+    {
+      "frame": 486,
+      "t": 20.25,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.9
+    },
+    {
+      "frame": 487,
+      "t": 20.292,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 3
+    },
+    {
+      "frame": 488,
+      "t": 20.333,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 3
+    },
+    {
+      "frame": 489,
+      "t": 20.375,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 3
+    },
+    {
+      "frame": 490,
+      "t": 20.417,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.9
+    },
+    {
+      "frame": 491,
+      "t": 20.458,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.9
+    },
+    {
+      "frame": 492,
+      "t": 20.5,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.7
+    },
+    {
+      "frame": 493,
+      "t": 20.542,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.6
+    },
+    {
+      "frame": 494,
+      "t": 20.583,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.4
+    },
+    {
+      "frame": 495,
+      "t": 20.625,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.1
+    },
+    {
+      "frame": 496,
+      "t": 20.667,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.9
+    },
+    {
+      "frame": 497,
+      "t": 20.708,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.6
+    },
+    {
+      "frame": 498,
+      "t": 20.75,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.2
+    },
+    {
+      "frame": 499,
+      "t": 20.792,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.9
+    },
+    {
+      "frame": 500,
+      "t": 20.833,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.6
+    },
+    {
+      "frame": 501,
+      "t": 20.875,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.2
+    },
+    {
+      "frame": 502,
+      "t": 20.917,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -0.1
+    },
+    {
+      "frame": 503,
+      "t": 20.958,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -0.5
+    },
+    {
+      "frame": 504,
+      "t": 21,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -0.8
+    },
+    {
+      "frame": 505,
+      "t": 21.042,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.2
+    },
+    {
+      "frame": 506,
+      "t": 21.083,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.5
+    },
+    {
+      "frame": 507,
+      "t": 21.125,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.8
+    },
+    {
+      "frame": 508,
+      "t": 21.167,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.1
+    },
+    {
+      "frame": 509,
+      "t": 21.208,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.3
+    },
+    {
+      "frame": 510,
+      "t": 21.25,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.5
+    },
+    {
+      "frame": 511,
+      "t": 21.292,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.7
+    },
+    {
+      "frame": 512,
+      "t": 21.333,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.8
+    },
+    {
+      "frame": 513,
+      "t": 21.375,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.9
+    },
+    {
+      "frame": 514,
+      "t": 21.417,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -3
+    },
+    {
+      "frame": 515,
+      "t": 21.458,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -3
+    },
+    {
+      "frame": 516,
+      "t": 21.5,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -3
+    },
+    {
+      "frame": 517,
+      "t": 21.542,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.9
+    },
+    {
+      "frame": 518,
+      "t": 21.583,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.8
+    },
+    {
+      "frame": 519,
+      "t": 21.625,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.6
+    },
+    {
+      "frame": 520,
+      "t": 21.667,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.4
+    },
+    {
+      "frame": 521,
+      "t": 21.708,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.2
+    },
+    {
+      "frame": 522,
+      "t": 21.75,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2
+    },
+    {
+      "frame": 523,
+      "t": 21.792,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.7
+    },
+    {
+      "frame": 524,
+      "t": 21.833,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.4
+    },
+    {
+      "frame": 525,
+      "t": 21.875,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1
+    },
+    {
+      "frame": 526,
+      "t": 21.917,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -0.7
+    },
+    {
+      "frame": 527,
+      "t": 21.958,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.18,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -0.4
+    },
+    {
+      "frame": 528,
+      "t": 22,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0
+    },
+    {
+      "frame": 529,
+      "t": 22.042,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.4
+    },
+    {
+      "frame": 530,
+      "t": 22.083,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.7
+    },
+    {
+      "frame": 531,
+      "t": 22.125,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1
+    },
+    {
+      "frame": 532,
+      "t": 22.167,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.4
+    },
+    {
+      "frame": 533,
+      "t": 22.208,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.7
+    },
+    {
+      "frame": 534,
+      "t": 22.25,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2
+    },
+    {
+      "frame": 535,
+      "t": 22.292,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.2
+    },
+    {
+      "frame": 536,
+      "t": 22.333,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.4
+    },
+    {
+      "frame": 537,
+      "t": 22.375,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.6
+    },
+    {
+      "frame": 538,
+      "t": 22.417,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.8
+    },
+    {
+      "frame": 539,
+      "t": 22.458,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.9
+    },
+    {
+      "frame": 540,
+      "t": 22.5,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 3
+    },
+    {
+      "frame": 541,
+      "t": 22.542,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 3
+    },
+    {
+      "frame": 542,
+      "t": 22.583,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 3
+    },
+    {
+      "frame": 543,
+      "t": 22.625,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.9
+    },
+    {
+      "frame": 544,
+      "t": 22.667,
+      "mouth": 0,
+      "eyes_closed": true,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.8
+    },
+    {
+      "frame": 545,
+      "t": 22.708,
+      "mouth": 0,
+      "eyes_closed": true,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.7
+    },
+    {
+      "frame": 546,
+      "t": 22.75,
+      "mouth": 0,
+      "eyes_closed": true,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.5
+    },
+    {
+      "frame": 547,
+      "t": 22.792,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.3
+    },
+    {
+      "frame": 548,
+      "t": 22.833,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.1
+    },
+    {
+      "frame": 549,
+      "t": 22.875,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.8
+    },
+    {
+      "frame": 550,
+      "t": 22.917,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.5
+    },
+    {
+      "frame": 551,
+      "t": 22.958,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.2
+    },
+    {
+      "frame": 552,
+      "t": 23,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.8
+    },
+    {
+      "frame": 553,
+      "t": 23.042,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.5
+    },
+    {
+      "frame": 554,
+      "t": 23.083,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.1
+    },
+    {
+      "frame": 555,
+      "t": 23.125,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -0.2
+    },
+    {
+      "frame": 556,
+      "t": 23.167,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -0.6
+    },
+    {
+      "frame": 557,
+      "t": 23.208,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -0.9
+    },
+    {
+      "frame": 558,
+      "t": 23.25,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.2
+    },
+    {
+      "frame": 559,
+      "t": 23.292,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.6
+    },
+    {
+      "frame": 560,
+      "t": 23.333,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.9
+    },
+    {
+      "frame": 561,
+      "t": 23.375,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.1
+    },
+    {
+      "frame": 562,
+      "t": 23.417,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.4
+    },
+    {
+      "frame": 563,
+      "t": 23.458,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.6
+    },
+    {
+      "frame": 564,
+      "t": 23.5,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.7
+    },
+    {
+      "frame": 565,
+      "t": 23.542,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.9
+    },
+    {
+      "frame": 566,
+      "t": 23.583,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.9
+    },
+    {
+      "frame": 567,
+      "t": 23.625,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -3
+    },
+    {
+      "frame": 568,
+      "t": 23.667,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -3
+    },
+    {
+      "frame": 569,
+      "t": 23.708,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -3
+    },
+    {
+      "frame": 570,
+      "t": 23.75,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.9
+    },
+    {
+      "frame": 571,
+      "t": 23.792,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.8
+    },
+    {
+      "frame": 572,
+      "t": 23.833,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.6
+    },
+    {
+      "frame": 573,
+      "t": 23.875,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.4
+    },
+    {
+      "frame": 574,
+      "t": 23.917,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.2
+    },
+    {
+      "frame": 575,
+      "t": 23.958,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.9
+    },
+    {
+      "frame": 576,
+      "t": 24,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.6
+    },
+    {
+      "frame": 577,
+      "t": 24.042,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.3
+    },
+    {
+      "frame": 578,
+      "t": 24.083,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1
+    },
+    {
+      "frame": 579,
+      "t": 24.125,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -0.6
+    },
+    {
+      "frame": 580,
+      "t": 24.167,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -0.3
+    },
+    {
+      "frame": 581,
+      "t": 24.208,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.1
+    },
+    {
+      "frame": 582,
+      "t": 24.25,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.4
+    },
+    {
+      "frame": 583,
+      "t": 24.292,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.8
+    },
+    {
+      "frame": 584,
+      "t": 24.333,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.1
+    },
+    {
+      "frame": 585,
+      "t": 24.375,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.4
+    },
+    {
+      "frame": 586,
+      "t": 24.417,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.7
+    },
+    {
+      "frame": 587,
+      "t": 24.458,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2
+    },
+    {
+      "frame": 588,
+      "t": 24.5,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.3
+    },
+    {
+      "frame": 589,
+      "t": 24.542,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.5
+    },
+    {
+      "frame": 590,
+      "t": 24.583,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.7
+    },
+    {
+      "frame": 591,
+      "t": 24.625,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.8
+    },
+    {
+      "frame": 592,
+      "t": 24.667,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.9
+    },
+    {
+      "frame": 593,
+      "t": 24.708,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 3
+    },
+    {
+      "frame": 594,
+      "t": 24.75,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 3
+    },
+    {
+      "frame": 595,
+      "t": 24.792,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 3
+    },
+    {
+      "frame": 596,
+      "t": 24.833,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.9
+    },
+    {
+      "frame": 597,
+      "t": 24.875,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.8
+    },
+    {
+      "frame": 598,
+      "t": 24.917,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.7
+    },
+    {
+      "frame": 599,
+      "t": 24.958,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.5
+    },
+    {
+      "frame": 600,
+      "t": 25,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.3
+    },
+    {
+      "frame": 601,
+      "t": 25.042,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2
+    },
+    {
+      "frame": 602,
+      "t": 25.083,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.7
+    },
+    {
+      "frame": 603,
+      "t": 25.125,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.4
+    },
+    {
+      "frame": 604,
+      "t": 25.167,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.1
+    },
+    {
+      "frame": 605,
+      "t": 25.208,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.8
+    },
+    {
+      "frame": 606,
+      "t": 25.25,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.4
+    },
+    {
+      "frame": 607,
+      "t": 25.292,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.1
+    },
+    {
+      "frame": 608,
+      "t": 25.333,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -0.3
+    },
+    {
+      "frame": 609,
+      "t": 25.375,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -0.6
+    },
+    {
+      "frame": 610,
+      "t": 25.417,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1
+    },
+    {
+      "frame": 611,
+      "t": 25.458,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.3
+    },
+    {
+      "frame": 612,
+      "t": 25.5,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.6
+    },
+    {
+      "frame": 613,
+      "t": 25.542,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.9
+    },
+    {
+      "frame": 614,
+      "t": 25.583,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.2
+    },
+    {
+      "frame": 615,
+      "t": 25.625,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.4
+    },
+    {
+      "frame": 616,
+      "t": 25.667,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.6
+    },
+    {
+      "frame": 617,
+      "t": 25.708,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.8
+    },
+    {
+      "frame": 618,
+      "t": 25.75,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.9
+    },
+    {
+      "frame": 619,
+      "t": 25.792,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -3
+    },
+    {
+      "frame": 620,
+      "t": 25.833,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -3
+    },
+    {
+      "frame": 621,
+      "t": 25.875,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -3
+    },
+    {
+      "frame": 622,
+      "t": 25.917,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.9
+    },
+    {
+      "frame": 623,
+      "t": 25.958,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.9
+    },
+    {
+      "frame": 624,
+      "t": 26,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.7
+    },
+    {
+      "frame": 625,
+      "t": 26.042,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.6
+    },
+    {
+      "frame": 626,
+      "t": 26.083,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.4
+    },
+    {
+      "frame": 627,
+      "t": 26.125,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.1
+    },
+    {
+      "frame": 628,
+      "t": 26.167,
+      "mouth": 2,
+      "eyes_closed": true,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.9
+    },
+    {
+      "frame": 629,
+      "t": 26.208,
+      "mouth": 1,
+      "eyes_closed": true,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.6
+    },
+    {
+      "frame": 630,
+      "t": 26.25,
+      "mouth": 2,
+      "eyes_closed": true,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.2
+    },
+    {
+      "frame": 631,
+      "t": 26.292,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -0.9
+    },
+    {
+      "frame": 632,
+      "t": 26.333,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -0.6
+    },
+    {
+      "frame": 633,
+      "t": 26.375,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -0.2
+    },
+    {
+      "frame": 634,
+      "t": 26.417,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.1
+    },
+    {
+      "frame": 635,
+      "t": 26.458,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.5
+    },
+    {
+      "frame": 636,
+      "t": 26.5,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.8
+    },
+    {
+      "frame": 637,
+      "t": 26.542,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.2
+    },
+    {
+      "frame": 638,
+      "t": 26.583,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.5
+    },
+    {
+      "frame": 639,
+      "t": 26.625,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.8
+    },
+    {
+      "frame": 640,
+      "t": 26.667,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.1
+    },
+    {
+      "frame": 641,
+      "t": 26.708,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.3
+    },
+    {
+      "frame": 642,
+      "t": 26.75,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.5
+    },
+    {
+      "frame": 643,
+      "t": 26.792,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.7
+    },
+    {
+      "frame": 644,
+      "t": 26.833,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.8
+    },
+    {
+      "frame": 645,
+      "t": 26.875,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.9
+    },
+    {
+      "frame": 646,
+      "t": 26.917,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 3
+    },
+    {
+      "frame": 647,
+      "t": 26.958,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 3
+    },
+    {
+      "frame": 648,
+      "t": 27,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 3
+    },
+    {
+      "frame": 649,
+      "t": 27.042,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.9
+    },
+    {
+      "frame": 650,
+      "t": 27.083,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.8
+    },
+    {
+      "frame": 651,
+      "t": 27.125,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.6
+    },
+    {
+      "frame": 652,
+      "t": 27.167,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.4
+    },
+    {
+      "frame": 653,
+      "t": 27.208,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.2
+    },
+    {
+      "frame": 654,
+      "t": 27.25,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2
+    },
+    {
+      "frame": 655,
+      "t": 27.292,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.7
+    },
+    {
+      "frame": 656,
+      "t": 27.333,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.4
+    },
+    {
+      "frame": 657,
+      "t": 27.375,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1
+    },
+    {
+      "frame": 658,
+      "t": 27.417,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.7
+    },
+    {
+      "frame": 659,
+      "t": 27.458,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.4
+    },
+    {
+      "frame": 660,
+      "t": 27.5,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0
+    },
+    {
+      "frame": 661,
+      "t": 27.542,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -0.4
+    },
+    {
+      "frame": 662,
+      "t": 27.583,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -0.7
+    },
+    {
+      "frame": 663,
+      "t": 27.625,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1
+    },
+    {
+      "frame": 664,
+      "t": 27.667,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.4
+    },
+    {
+      "frame": 665,
+      "t": 27.708,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.7
+    },
+    {
+      "frame": 666,
+      "t": 27.75,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2
+    },
+    {
+      "frame": 667,
+      "t": 27.792,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.2
+    },
+    {
+      "frame": 668,
+      "t": 27.833,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.4
+    },
+    {
+      "frame": 669,
+      "t": 27.875,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.6
+    },
+    {
+      "frame": 670,
+      "t": 27.917,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.8
+    },
+    {
+      "frame": 671,
+      "t": 27.958,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.9
+    },
+    {
+      "frame": 672,
+      "t": 28,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -3
+    },
+    {
+      "frame": 673,
+      "t": 28.042,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -3
+    },
+    {
+      "frame": 674,
+      "t": 28.083,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -3
+    },
+    {
+      "frame": 675,
+      "t": 28.125,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.9
+    },
+    {
+      "frame": 676,
+      "t": 28.167,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.8
+    },
+    {
+      "frame": 677,
+      "t": 28.208,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.7
+    },
+    {
+      "frame": 678,
+      "t": 28.25,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.5
+    },
+    {
+      "frame": 679,
+      "t": 28.292,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.3
+    },
+    {
+      "frame": 680,
+      "t": 28.333,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2.1
+    },
+    {
+      "frame": 681,
+      "t": 28.375,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.8
+    },
+    {
+      "frame": 682,
+      "t": 28.417,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.5
+    },
+    {
+      "frame": 683,
+      "t": 28.458,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.2
+    },
+    {
+      "frame": 684,
+      "t": 28.5,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -0.8
+    },
+    {
+      "frame": 685,
+      "t": 28.542,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -0.5
+    },
+    {
+      "frame": 686,
+      "t": 28.583,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -0.1
+    },
+    {
+      "frame": 687,
+      "t": 28.625,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.2
+    },
+    {
+      "frame": 688,
+      "t": 28.667,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.6
+    },
+    {
+      "frame": 689,
+      "t": 28.708,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.9
+    },
+    {
+      "frame": 690,
+      "t": 28.75,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.2
+    },
+    {
+      "frame": 691,
+      "t": 28.792,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.6
+    },
+    {
+      "frame": 692,
+      "t": 28.833,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.9
+    },
+    {
+      "frame": 693,
+      "t": 28.875,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.1
+    },
+    {
+      "frame": 694,
+      "t": 28.917,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.4
+    },
+    {
+      "frame": 695,
+      "t": 28.958,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.6
+    },
+    {
+      "frame": 696,
+      "t": 29,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.7
+    },
+    {
+      "frame": 697,
+      "t": 29.042,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.9
+    },
+    {
+      "frame": 698,
+      "t": 29.083,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.9
+    },
+    {
+      "frame": 699,
+      "t": 29.125,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 3
+    },
+    {
+      "frame": 700,
+      "t": 29.167,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 3
+    },
+    {
+      "frame": 701,
+      "t": 29.208,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 3
+    },
+    {
+      "frame": 702,
+      "t": 29.25,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.9
+    },
+    {
+      "frame": 703,
+      "t": 29.292,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.8
+    },
+    {
+      "frame": 704,
+      "t": 29.333,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.6
+    },
+    {
+      "frame": 705,
+      "t": 29.375,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.4
+    },
+    {
+      "frame": 706,
+      "t": 29.417,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 2.2
+    },
+    {
+      "frame": 707,
+      "t": 29.458,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.9
+    },
+    {
+      "frame": 708,
+      "t": 29.5,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.6
+    },
+    {
+      "frame": 709,
+      "t": 29.542,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1.3
+    },
+    {
+      "frame": 710,
+      "t": 29.583,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 1
+    },
+    {
+      "frame": 711,
+      "t": 29.625,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.6
+    },
+    {
+      "frame": 712,
+      "t": 29.667,
+      "mouth": 2,
+      "eyes_closed": true,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": 0.3
+    },
+    {
+      "frame": 713,
+      "t": 29.708,
+      "mouth": 2,
+      "eyes_closed": true,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -0.1
+    },
+    {
+      "frame": 714,
+      "t": 29.75,
+      "mouth": 1,
+      "eyes_closed": true,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -0.4
+    },
+    {
+      "frame": 715,
+      "t": 29.792,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -0.8
+    },
+    {
+      "frame": 716,
+      "t": 29.833,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.1
+    },
+    {
+      "frame": 717,
+      "t": 29.875,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.4
+    },
+    {
+      "frame": 718,
+      "t": 29.917,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -1.7
+    },
+    {
+      "frame": 719,
+      "t": 29.958,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.4,
+        "pan_x": 0,
+        "pan_y": 0
+      },
+      "breath_y": -2
+    },
+    {
+      "frame": 720,
+      "t": 30,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.058,
+        "pan_x": -19,
+        "pan_y": 0
+      },
+      "breath_y": -2.3
+    },
+    {
+      "frame": 721,
+      "t": 30.042,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.058,
+        "pan_x": -19,
+        "pan_y": 0
+      },
+      "breath_y": -2.5
+    },
+    {
+      "frame": 722,
+      "t": 30.083,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.058,
+        "pan_x": -19,
+        "pan_y": 0
+      },
+      "breath_y": -2.7
+    },
+    {
+      "frame": 723,
+      "t": 30.125,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.058,
+        "pan_x": -19,
+        "pan_y": 0
+      },
+      "breath_y": -2.8
+    },
+    {
+      "frame": 724,
+      "t": 30.167,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.058,
+        "pan_x": -19,
+        "pan_y": 0
+      },
+      "breath_y": -2.9
+    },
+    {
+      "frame": 725,
+      "t": 30.208,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.058,
+        "pan_x": -19,
+        "pan_y": 0
+      },
+      "breath_y": -3
+    },
+    {
+      "frame": 726,
+      "t": 30.25,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.058,
+        "pan_x": -19,
+        "pan_y": 0
+      },
+      "breath_y": -3
+    },
+    {
+      "frame": 727,
+      "t": 30.292,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.058,
+        "pan_x": -19,
+        "pan_y": 0
+      },
+      "breath_y": -3
+    },
+    {
+      "frame": 728,
+      "t": 30.333,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.059,
+        "pan_x": -20,
+        "pan_y": 0
+      },
+      "breath_y": -2.9
+    },
+    {
+      "frame": 729,
+      "t": 30.375,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.059,
+        "pan_x": -20,
+        "pan_y": 0
+      },
+      "breath_y": -2.8
+    },
+    {
+      "frame": 730,
+      "t": 30.417,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.059,
+        "pan_x": -20,
+        "pan_y": 0
+      },
+      "breath_y": -2.7
+    },
+    {
+      "frame": 731,
+      "t": 30.458,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.059,
+        "pan_x": -20,
+        "pan_y": 0
+      },
+      "breath_y": -2.5
+    },
+    {
+      "frame": 732,
+      "t": 30.5,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.059,
+        "pan_x": -20,
+        "pan_y": 0
+      },
+      "breath_y": -2.3
+    },
+    {
+      "frame": 733,
+      "t": 30.542,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.059,
+        "pan_x": -20,
+        "pan_y": 0
+      },
+      "breath_y": -2
+    },
+    {
+      "frame": 734,
+      "t": 30.583,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.059,
+        "pan_x": -20,
+        "pan_y": 0
+      },
+      "breath_y": -1.7
+    },
+    {
+      "frame": 735,
+      "t": 30.625,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.059,
+        "pan_x": -20,
+        "pan_y": 0
+      },
+      "breath_y": -1.4
+    },
+    {
+      "frame": 736,
+      "t": 30.667,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.059,
+        "pan_x": -20,
+        "pan_y": 0
+      },
+      "breath_y": -1.1
+    },
+    {
+      "frame": 737,
+      "t": 30.708,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.059,
+        "pan_x": -20,
+        "pan_y": 0
+      },
+      "breath_y": -0.8
+    },
+    {
+      "frame": 738,
+      "t": 30.75,
+      "mouth": 2,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.059,
+        "pan_x": -20,
+        "pan_y": 0
+      },
+      "breath_y": -0.4
+    },
+    {
+      "frame": 739,
+      "t": 30.792,
+      "mouth": 1,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.059,
+        "pan_x": -20,
+        "pan_y": 0
+      },
+      "breath_y": -0.1
+    },
+    {
+      "frame": 740,
+      "t": 30.833,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.06,
+        "pan_x": -20,
+        "pan_y": 0
+      },
+      "breath_y": 0.3
+    },
+    {
+      "frame": 741,
+      "t": 30.875,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.06,
+        "pan_x": -20,
+        "pan_y": 0
+      },
+      "breath_y": 0.6
+    },
+    {
+      "frame": 742,
+      "t": 30.917,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.06,
+        "pan_x": -20,
+        "pan_y": 0
+      },
+      "breath_y": 1
+    },
+    {
+      "frame": 743,
+      "t": 30.958,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.06,
+        "pan_x": -20,
+        "pan_y": 0
+      },
+      "breath_y": 1.3
+    },
+    {
+      "frame": 744,
+      "t": 31,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.06,
+        "pan_x": -20,
+        "pan_y": 0
+      },
+      "breath_y": 1.6
+    },
+    {
+      "frame": 745,
+      "t": 31.042,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.06,
+        "pan_x": -20,
+        "pan_y": 0
+      },
+      "breath_y": 1.9
+    },
+    {
+      "frame": 746,
+      "t": 31.083,
+      "mouth": 0,
+      "eyes_closed": false,
+      "cam": {
+        "zoom": 1.06,
+        "pan_x": -20,
+        "pan_y": 0
+      },
+      "breath_y": 2.2
+    }
+  ]
+}
