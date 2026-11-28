@@ -25,6 +25,7 @@ COPY --from=builder /app/public ./public
 COPY compose.py prep_assets.py make_timesheet.py lipsync.py prep_one.py ./
 COPY assets ./assets
 COPY demo ./demo
+COPY scenes ./scenes
 RUN mkdir -p scenes renders
 
 ENV PORT=8080
