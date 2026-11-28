@@ -1,8 +1,8 @@
 import { NextRequest } from "next/server";
-import { generateTimesheet, openaiKeyConfigured, OpenAIError } from "@/lib/openai";
+import { generateTimesheet, openaiKeyConfigured, OpenAIError, type CameraShot } from "@/lib/openai";
 
 export async function POST(req: NextRequest) {
-  let body: { script?: string; fps?: number };
+  let body: { script?: string; fps?: number; shots?: CameraShot[] };
   try {
     body = await req.json();
   } catch {
@@ -18,8 +18,21 @@ export async function POST(req: NextRequest) {
       { status: 503 },
     );
   }
+  // Rencana kamera (dari Agent Editor) bersifat opsional; bila ada,
+  // nilai cam per frame ditimpa dari shot itu (validasi ringan saja).
+  const shots = Array.isArray(body.shots)
+    ? (body.shots.filter(
+        (s) =>
+          s &&
+          typeof s.start === "number" &&
+          typeof s.end === "number" &&
+          s.end > s.start &&
+          ["wide", "medium", "close-up"].includes(s.angle) &&
+          ["static", "zoom-in", "zoom-out", "pan-left", "pan-right"].includes(s.movement),
+      ) as CameraShot[])
+    : undefined;
   try {
-    const result = await generateTimesheet(script, body.fps ?? 24);
+    const result = await generateTimesheet(script, body.fps ?? 24, shots);
     return Response.json(result);
   } catch (e) {
     if (e instanceof OpenAIError) {

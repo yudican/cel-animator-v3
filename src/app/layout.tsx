@@ -14,7 +14,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="id">
       <body>
         <AntdRegistry>
-          <ConfigProvider theme={{ algorithm: theme.darkAlgorithm }} locale={idID}>
+          <ConfigProvider
+            theme={{
+              algorithm: theme.darkAlgorithm,
+              token: {
+                // Aksen kuning ala artefak "漫才セル編集室".
+                colorPrimary: "#eab308",
+                colorLink: "#facc15",
+              },
+            }}
+            locale={idID}
+          >
             {children}
           </ConfigProvider>
         </AntdRegistry>

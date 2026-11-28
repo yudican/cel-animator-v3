@@ -9,6 +9,7 @@ import type { LayerCategory } from "@/lib/scene";
 
 interface Props {
   keyConfigured: boolean | null;
+  imageModel: string | null;
   onUseAsLayer: (file: string, category: LayerCategory) => void;
   onPrepAndUseAsLayer: (file: string) => Promise<void>;
 }
@@ -22,7 +23,7 @@ const KIND_HINT: Record<Kind, string> = {
   asset: "Contoh: meja kayu kecil dengan dua gelas kopi panas",
 };
 
-export default function GeneratorPanel({ keyConfigured, onUseAsLayer, onPrepAndUseAsLayer }: Props) {
+export default function GeneratorPanel({ keyConfigured, imageModel, onUseAsLayer, onPrepAndUseAsLayer }: Props) {
   const [kind, setKind] = useState<Kind>("background");
   const [prompt, setPrompt] = useState("");
   const [busy, setBusy] = useState(false);
@@ -80,7 +81,7 @@ export default function GeneratorPanel({ keyConfigured, onUseAsLayer, onPrepAndU
         placeholder={KIND_HINT[kind]}
       />
       <Typography.Text type="secondary" style={{ fontSize: 12 }}>
-        Model gpt-image-1. Background dihasilkan tanpa orang (1536×1024), aktor full-body latar polos (1024×1536), aset satu objek (1024×1024).
+        Model {imageModel ?? "gpt-image-1.5"}. Background dihasilkan tanpa orang (1536×1024), aktor full-body latar polos (1024×1536), aset satu objek (1024×1024).
       </Typography.Text>
       <Button type="primary" loading={busy} disabled={keyConfigured === false} onClick={generate} block>
         Generate {KIND_LABEL[kind]}

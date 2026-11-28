@@ -48,6 +48,14 @@ async function openaiFetch(path: string, body: unknown): Promise<unknown> {
 
 export type GenerateKind = "background" | "actor" | "asset";
 
+/** Model image generation. Default gpt-image-1.5 — kunci yang terdaftar
+ *  saat ini TIDAK punya gpt-image-1 ("The model 'gpt-image-1' does not
+ *  exist"), jadi jangan kembalikan default ke gpt-image-1 tanpa mengetes
+ *  dulu. Bisa di-override lewat env OPENAI_IMAGE_MODEL. */
+export function imageModelName(): string {
+  return process.env.OPENAI_IMAGE_MODEL || "gpt-image-1.5";
+}
+
 const SIZE_BY_KIND: Record<GenerateKind, "1536x1024" | "1024x1536" | "1024x1024"> = {
   background: "1536x1024",
   actor: "1024x1536",
@@ -63,10 +71,10 @@ const STYLE_SUFFIX: Record<GenerateKind, string> = {
     "Gaya anime 2D, satu objek/properti saja di tengah, latar polos satu warna terang, tanpa orang, tanpa teks.",
 };
 
-/** Generate gambar lewat gpt-image-1. Mengembalikan PNG sebagai Buffer. */
+/** Generate gambar lewat model image yang terkonfigurasi. Mengembalikan PNG sebagai Buffer. */
 export async function generateImage(kind: GenerateKind, prompt: string): Promise<Buffer> {
   const data = (await openaiFetch("/images/generations", {
-    model: "gpt-image-1",
+    model: imageModelName(),
     prompt: `${prompt.trim()}\n\n${STYLE_SUFFIX[kind]}`,
     size: SIZE_BY_KIND[kind],
     n: 1,
@@ -112,8 +120,10 @@ export interface TimesheetResult {
   }[];
 }
 
-/** Minta gpt-4.1 menulis timesheet dari naskah. Validasi bentuk dasar. */
-export async function generateTimesheet(script: string, fps = 24): Promise<TimesheetResult> {
+/** Minta gpt-4.1 menulis timesheet dari naskah. Validasi bentuk dasar.
+ *  Bila cameraShots diisi, nilai cam per frame ditimpa secara deterministik
+ *  dari rencana kamera tiap shot (lihat applyCameraPlan). */
+export async function generateTimesheet(script: string, fps = 24, cameraShots?: CameraShot[]): Promise<TimesheetResult> {
   const data = (await openaiFetch("/chat/completions", {
     model: "gpt-4.1",
     messages: [
@@ -144,11 +154,184 @@ export async function generateTimesheet(script: string, fps = 24): Promise<Times
       throw new OpenAIError(502, "Entri timesheet dari OpenAI tidak sesuai format");
     }
   }
+  const timesheet = cameraShots ? applyCameraPlan(r.timesheet as TimesheetResult["timesheet"], cameraShots) : (r.timesheet as TimesheetResult["timesheet"]);
   return {
-    duration: r.duration ?? r.timesheet[r.timesheet.length - 1].t + 1 / fps,
-    frames: r.timesheet.length,
+    duration: r.duration ?? timesheet[timesheet.length - 1].t + 1 / fps,
+    frames: timesheet.length,
     dialogue: r.dialogue,
     subtitles: r.subtitles,
-    timesheet: r.timesheet,
+    timesheet,
   };
+}
+
+// ---------------------------------------------------------------------------
+// Agent Editor: rencana shot dari naskah
+// ---------------------------------------------------------------------------
+
+export type CameraAngle = "wide" | "medium" | "close-up";
+export type CameraMovement = "static" | "zoom-in" | "zoom-out" | "pan-left" | "pan-right";
+
+export interface CameraShot {
+  start: number;
+  end: number;
+  angle: CameraAngle;
+  movement: CameraMovement;
+}
+
+export interface PlanActor {
+  name: string;
+  description: string;
+  image_prompt: string;
+}
+
+export interface PlanAsset {
+  name: string;
+  image_prompt: string;
+}
+
+export interface PlanShot {
+  title: string;
+  setting: string;
+  start: number;
+  end: number;
+  background_prompt: string;
+  actors: PlanActor[];
+  assets: PlanAsset[];
+  camera: { angle: CameraAngle; movement: CameraMovement };
+  dialogue: { speaker: string; start: number; end: number; text: string }[];
+}
+
+export interface ShotPlan {
+  title: string;
+  shots: PlanShot[];
+}
+
+const ZOOM_BY_ANGLE: Record<CameraAngle, number> = {
+  wide: 1.0,
+  medium: 1.18,
+  "close-up": 1.4,
+};
+
+/** Timpa nilai cam tiap frame dari rencana kamera shot (deterministik,
+ *  tanpa memanggil model lagi). Frame di luar semua shot dibiarkan apa adanya. */
+export function applyCameraPlan(
+  timesheet: TimesheetResult["timesheet"],
+  shots: CameraShot[],
+): TimesheetResult["timesheet"] {
+  return timesheet.map((f) => {
+    const shot = shots.find((s) => f.t >= s.start && f.t < s.end);
+    if (!shot) return f;
+    const span = Math.max(0.01, shot.end - shot.start);
+    const p = Math.min(1, Math.max(0, (f.t - shot.start) / span));
+    const base = ZOOM_BY_ANGLE[shot.angle];
+    let zoom = base;
+    let pan_x = 0;
+    switch (shot.movement) {
+      case "zoom-in":
+        zoom = base * (1 + 0.15 * p);
+        break;
+      case "zoom-out":
+        zoom = base * (1.15 - 0.15 * p);
+        break;
+      case "pan-left":
+        pan_x = Math.round(-40 * p);
+        break;
+      case "pan-right":
+        pan_x = Math.round(40 * p);
+        break;
+      default:
+        break;
+    }
+    return { ...f, cam: { zoom: Math.round(zoom * 1000) / 1000, pan_x, pan_y: 0 } };
+  });
+}
+
+const PLAN_SYSTEM = `Kamu adalah agent editor animasi cel gaya anime. Dari naskah, buat RENCANA SHOT dalam JSON — bukan video, bukan gambar, hanya rencana.
+
+FORMAT OUTPUT (satu objek JSON saja, tanpa markdown, tanpa penjelasan):
+{
+  "title": "<judul scene, pendek, mis. 'Warung Kopi Pagi'>",
+  "shots": [
+    {
+      "title": "Shot 1 — <nama singkat>",
+      "setting": "<lokasi + waktu, mis. 'Warung kopi pinggir jalan, pagi hari'>",
+      "start": <detik mulai shot, angka>,
+      "end": <detik selesai shot, angka>,
+      "background_prompt": "<deskripsi latar TANPA orang untuk digambar AI, detail, gaya anime 2D>",
+      "actors": [{"name": "<nama kecil, mis. 'sari'>", "description": "<penampilan tokoh>", "image_prompt": "<deskripsi tokoh full-body untuk digambar AI>"}],
+      "assets": [{"name": "<nama kecil, mis. 'kucing'>", "image_prompt": "<deskripsi satu objek untuk digambar AI>"}],
+      "camera": {"angle": "wide" | "medium" | "close-up", "movement": "static" | "zoom-in" | "zoom-out" | "pan-left" | "pan-right"},
+      "dialogue": [{"speaker": "narator" | "<nama tokoh kecil>", "start": <detik>, "end": <detik>, "text": "<kalimat persis dari naskah>"}]
+    }
+  ]
+}
+
+ATURAN:
+- Pecah naskah jadi 1-6 shot. Satu shot = satu lokasi/waktu atau satu pergantian fokus yang jelas. Shot berurutan, tidak tumpang tindih, shot pertama mulai 0,3, shot terakhir berakhir = akhir naskah.
+- Estimasi durasi bicara ~2,5 kata/detik; narasi dan dialog bergantian sesuai urutan naskah. "NARATOR: ..." jadi speaker "narator"; "NAMA: ..." jadi speaker nama itu huruf kecil.
+- background_prompt: SELALU tanpa orang, gaya anime 2D, cukup detail untuk digambar ulang konsisten antar shot (sebut lokasi yang sama bila shot-nya sama).
+- actors: tokoh yang TAMPIL di shot itu saja. image_prompt: SATU tokoh full-body, penampilan konsisten antar shot (sebut ciri yang sama: rambut, baju, warna).
+- assets: hanya prop yang benar-benar disebut/dibutuhkan di shot itu (boleh kosong []). Jangan masukkan tokoh sebagai aset.
+- camera: pilih angle sesuai isi shot — wide untuk suasana/lokasi, medium untuk dialog dua tokoh, close-up untuk emosi/reaksi penting. movement: zoom-in untuk penekanan, zoom-out untuk membuka suasana, pan untuk mengikuti gerak, static bila tidak perlu gerak.
+- dialogue: salin kalimat dari naskah, jangan mengarang kalimat baru; potong kalimat panjang jadi beberapa segmen bila perlu.
+- JSON harus valid. Jangan tambah field lain.`;
+
+/** Validasi rencana shot (pure — bisa dites tanpa key). */
+export function validateShotPlan(input: unknown): { ok: true; plan: ShotPlan } | { ok: false; error: string } {
+  if (!input || typeof input !== "object") return { ok: false, error: "rencana harus objek JSON" };
+  const p = input as Partial<ShotPlan>;
+  if (typeof p.title !== "string" || !p.title.trim()) return { ok: false, error: "rencana.title wajib diisi" };
+  if (!Array.isArray(p.shots) || p.shots.length === 0) return { ok: false, error: "rencana.shots kosong" };
+  if (p.shots.length > 8) return { ok: false, error: "maksimal 8 shot per rencana" };
+  const ANGLES: CameraAngle[] = ["wide", "medium", "close-up"];
+  const MOVES: CameraMovement[] = ["static", "zoom-in", "zoom-out", "pan-left", "pan-right"];
+  for (let i = 0; i < p.shots.length; i++) {
+    const s = p.shots[i] as Partial<PlanShot>;
+    const tag = `shot ${i + 1}`;
+    if (typeof s.title !== "string" || !s.title.trim()) return { ok: false, error: `${tag}: title wajib diisi` };
+    if (typeof s.background_prompt !== "string" || s.background_prompt.trim().length < 5)
+      return { ok: false, error: `${tag}: background_prompt wajib diisi` };
+    if (typeof s.start !== "number" || typeof s.end !== "number" || s.end <= s.start)
+      return { ok: false, error: `${tag}: start/end tidak valid` };
+    if (!s.camera || !ANGLES.includes(s.camera.angle) || !MOVES.includes(s.camera.movement))
+      return { ok: false, error: `${tag}: camera.angle/movement tidak valid` };
+    if (!Array.isArray(s.actors)) return { ok: false, error: `${tag}: actors wajib array` };
+    for (const a of s.actors as Partial<PlanActor>[]) {
+      if (typeof a?.name !== "string" || !a.name.trim() || typeof a?.image_prompt !== "string" || !a.image_prompt.trim())
+        return { ok: false, error: `${tag}: actor wajib punya name + image_prompt` };
+    }
+    if (!Array.isArray(s.assets)) return { ok: false, error: `${tag}: assets wajib array` };
+    for (const a of s.assets as Partial<PlanAsset>[]) {
+      if (typeof a?.name !== "string" || !a.name.trim() || typeof a?.image_prompt !== "string" || !a.image_prompt.trim())
+        return { ok: false, error: `${tag}: asset wajib punya name + image_prompt` };
+    }
+    if (!Array.isArray(s.dialogue)) return { ok: false, error: `${tag}: dialogue wajib array` };
+    for (const d of s.dialogue as Partial<PlanShot["dialogue"][number]>[]) {
+      if (typeof d?.speaker !== "string" || !d.speaker.trim() || typeof d?.text !== "string" || !d.text.trim())
+        return { ok: false, error: `${tag}: dialogue wajib punya speaker + text` };
+    }
+  }
+  return { ok: true, plan: p as ShotPlan };
+}
+
+/** Minta gpt-4.1 membuat rencana shot dari naskah. */
+export async function generateShotPlan(script: string): Promise<ShotPlan> {
+  const data = (await openaiFetch("/chat/completions", {
+    model: "gpt-4.1",
+    messages: [
+      { role: "system", content: PLAN_SYSTEM },
+      { role: "user", content: `Naskah (format "NARATOR: ..." / "NAMA TOKOH: ..."):\n${script.trim()}` },
+    ],
+    response_format: { type: "json_object" },
+  })) as { choices?: { message?: { content?: string } }[] };
+  const content = data.choices?.[0]?.message?.content ?? "";
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(content);
+  } catch {
+    throw new OpenAIError(502, "OpenAI mengembalikan rencana yang bukan JSON valid");
+  }
+  const v = validateShotPlan(parsed);
+  if (!v.ok) throw new OpenAIError(502, `Rencana dari OpenAI tidak valid: ${v.error}`);
+  return v.plan;
 }

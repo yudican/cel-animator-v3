@@ -1,13 +1,13 @@
 import fs from "node:fs";
 import path from "node:path";
 import { NextRequest } from "next/server";
-import { generateImage, openaiKeyConfigured, OpenAIError, type GenerateKind } from "@/lib/openai";
+import { generateImage, imageModelName, openaiKeyConfigured, OpenAIError, type GenerateKind } from "@/lib/openai";
 import { REPO_ROOT } from "@/lib/fsx";
 
 const KINDS: GenerateKind[] = ["background", "actor", "asset"];
 
 export async function GET() {
-  return Response.json({ key_configured: openaiKeyConfigured() });
+  return Response.json({ key_configured: openaiKeyConfigured(), image_model: imageModelName() });
 }
 
 export async function POST(req: NextRequest) {

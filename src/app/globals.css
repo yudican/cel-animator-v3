@@ -2,9 +2,19 @@ html,
 body {
   margin: 0;
   padding: 0;
-  background: #141414;
+  background: #0c0c0d;
 }
 
 canvas {
   display: block;
+}
+
+/* Tombol primer kuning (aksen artefak) butuh teks gelap supaya terbaca. */
+.ant-btn-primary {
+  color: #111 !important;
+  font-weight: 600;
+}
+
+.ant-btn-primary:disabled {
+  color: rgba(0, 0, 0, 0.4) !important;
 }

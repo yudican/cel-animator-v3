@@ -6,7 +6,7 @@
   "height": 1080,
   "duration": 13.541666666666666,
   "frames": 325,
-  "audio": "audio_full.mp3",
+  "audio": "demo/audio_full.mp3",
   "layout_rule": "background full-bleed z=0; karakter di sepertiga bawah, tengah-kanan frame, tinggi ~85% frame",
   "layers": [
     {

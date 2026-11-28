@@ -16,6 +16,15 @@ export interface SceneLayer {
   category?: LayerCategory;
   visible?: boolean;
   variant?: string;
+  /** Geser hue warna layer (derajat, 0–360; 0 = asli). Dipakai panel
+   *  "Warna pakaian" per aktor; diterapkan di preview (CSS filter) dan
+   *  render (PIL HSV shift). */
+  hue?: number;
+  /** Rentang tampil layer dalam detik (opsional, dari Agent Editor:
+   *  layer hanya tampil selama shot-nya). Tanpa field ini layer selalu
+   *  tampil. */
+  show_from?: number;
+  show_to?: number;
 }
 
 export interface SceneAnchors {
@@ -46,6 +55,10 @@ export interface Scene {
   frames: number;
   audio?: string;
   layout_rule?: string;
+  /** Grading "shooting" scene: penyesuaian warna tokoh ke latar
+   *  (brightness/color, 1.0 = asli). Dipilih panel Background per latar;
+   *  diterapkan di preview (CSS filter) dan render (PIL ImageEnhance). */
+  grade?: { brightness: number; color: number };
   layers: SceneLayer[];
   anchors?: SceneAnchors;
   mouth_parts?: Record<string, string | null>;
@@ -67,6 +80,24 @@ export function categoryOf(l: SceneLayer): LayerCategory {
 
 export function isVisible(l: SceneLayer): boolean {
   return l.visible !== false;
+}
+
+/** Apakah layer tampil pada detik t (rentang show_from/show_to bila ada). */
+export function layerVisibleAt(l: SceneLayer, t: number): boolean {
+  if (!isVisible(l)) return false;
+  if (typeof l.show_from === "number" && t < l.show_from) return false;
+  if (typeof l.show_to === "number" && t >= l.show_to) return false;
+  return true;
+}
+
+/** Daftar pembicara unik dari dialogue, sesuai urutan kemunculan. */
+export function speakersOf(scene: Scene): string[] {
+  const out: string[] = [];
+  for (const d of scene.dialogue) {
+    const s = d.speaker.toLowerCase();
+    if (!out.includes(s)) out.push(s);
+  }
+  return out;
 }
 
 /** Layer aktor utama scene (untuk lip-sync / breath / part mulut). */

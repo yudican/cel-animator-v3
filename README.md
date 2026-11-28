@@ -37,10 +37,22 @@ aset AI (gambar) ──► prep ──► timesheet ──► compose.py ──�
    subtitle, lalu ffmpeg menggabung jadi mp4 1920x1080 + audio.
    Frame yang sudah valid di-skip — bisa jalan via nohup / resume.
 4. **Studio (Next.js + Ant Design, `src/`).** Pengganti `editor.html`
-   lama: stage canvas 16:9 (klik layer, drag geser, resize handle,
-   scrub timeline + strip warna bentuk mulut), daftar layer
-   Background / Aset / Aktor, panel properti, Generator OpenAI,
-   Naskah → Timesheet, Audio + lip-sync, dan Render.
+   lama, tampilannya meniru artefak "漫才セル編集室" (demo interaktif
+   @nakazakifam): tema gelap + aksen kuning, preview 16:9 dengan label
+   layer mengambang + subtitle besar, tombol putar kuning, timecode
+   MM:SS:FF @ 24 fps, timesheet 6 track (suara/mulut/gambar per tokoh),
+   panel Layer (mata + slider "Urai layer" → tampilan 3D terurai),
+   Background (4 thumbnail, grading shooting ke tokoh), per-Aktor
+   (Ukuran / Warna pakaian hue / Posisi), Material (ketuk kartu untuk
+   tambah layer), dan catatan kaki kredit teknis.
+5. **Agent Editor (tab utama, FITUR BARU — tidak ada di contoh).**
+   Tempel naskah → gpt-4.1 membuat rencana shot (latar, aktor, aset,
+   angle + gerakan kamera, dialog + timing) yang bisa dibaca/diedit →
+   agent men-generate semua gambar (latar per shot, aktor full-body
+   lalu dipotong transparan otomatis, aset per shot) → gpt-4.1 menulis
+   timesheet dengan nilai kamera mengikuti rencana shot → hasilnya jadi
+   scene baru (scene demo tidak diubah). Layer tiap shot hanya tampil
+   selama rentang shot-nya (`show_from`/`show_to`).
 
 ## Studio (Next.js)
 
@@ -54,11 +66,35 @@ Halaman utama `/` adalah studio; `/health` mengembalikan `{"status":"ok"}`.
 
 ### Halaman / panel
 
-- **Layer** — daftar layer dikelompokkan Background / Aset / Aktor:
-  tampil/sembunyi, naik/turun z, hapus, tambah dari `assets/prepared/`.
-  Drag di canvas untuk geser, handle pojok kanan-bawah untuk resize
-  (tahan Shift = proporsional), edit angka x/y/w/h/z di panel properti.
-- **Generate** — prompt → gambar lewat OpenAI `gpt-image-1`:
+- **Agent Editor** (tab utama) — naskah → rencana shot (bisa diedit:
+  prompt latar/tokoh/aset, angle + gerakan kamera, waktu shot) →
+  generate semua aset → timesheet (kamera mengikuti rencana) →
+  scene baru. Tanpa key OpenAI, panel menampilkan peringatan 503 yang
+  jelas.
+- **Preview + transport + timesheet** — stage canvas 16:9 (klik layer,
+  drag geser, resize handle, label kuning saat terurai/hover/terpilih);
+  tombol kuning "▶ Putar", "🔊 Putar dengan suara" (audio scene
+  disinkronkan ke frame), timecode MM:SS:FF, checkbox Subtitle;
+  timesheet 6 track (Suara/Mulut/Gambar × 2 pembicara, waveform dari
+  audio asli bila ada, playhead merah, klik/drag untuk scrub).
+- **Layer** — daftar layer (atas = paling depan): tampil/sembunyi
+  (baris meredup + mata tercoret), naik/turun z, hapus, tambah dari
+  `assets/prepared/`, slider "Urai layer" 0–1 (tampilan 3D terurai,
+  drag di canvas untuk memutar).
+- **Background** — 4 thumbnail latar (siang/sore/hujan/malam), yang aktif
+  berbingkai kuning; ganti latar juga menerapkan grading shooting ke
+  tokoh (brightness/color, tersimpan di `scene.grade`, ikut ter-render).
+- **Aktor** (satu panel per aktor) — slider Ukuran %, Warna pakaian
+  (hue 0–360°, tersimpan di `layer.hue`, ikut ter-render), Posisi
+  horizontal. Semua live di preview.
+- **Material** — kartu aset (mis. kucing oranye): ketuk untuk tambah
+  sebagai layer paling atas; tombol "Hapus semua <nama>" bila sudah
+  ditambah.
+- **Properti Layer** — edit angka x/y/w/h/z, kategori, tampil, file.
+- **Kembali ke keadaan awal** — kembalikan latar/ukuran/hue/posisi/
+  urai + hapus aset tambahan (timecode TIDAK direset).
+- **Generate** — prompt → gambar lewat OpenAI (model default
+  `gpt-image-1.5`, bisa di-override env `OPENAI_IMAGE_MODEL`):
   Background (1536×1024, tanpa orang), Aktor (1024×1536, full-body,
   latar polos — lalu dipotong transparan otomatis via rembg),
   Aset (1024×1024). Hasil masuk `assets/` dan bisa langsung jadi layer.
@@ -79,17 +115,28 @@ Halaman utama `/` adalah studio; `/health` mengembalikan `{"status":"ok"}`.
 - `GET /api/assets` — daftar `assets/prepared/` + `assets/`.
 - `GET /api/files/<path>` — file `assets/`, `demo/`, `renders/`,
   `scenes/` (proteksi traversal).
-- `POST /api/generate/image` — `{kind, prompt}` → gpt-image-1.
-- `POST /api/generate/timesheet` — `{script}` → gpt-4.1.
+- `POST /api/generate/image` — `{kind, prompt}` → model gambar yang
+  terkonfigurasi. `GET` → `{key_configured, image_model}`.
+- `POST /api/generate/timesheet` — `{script, shots?}` → gpt-4.1; bila
+  `shots` (rencana kamera) diisi, nilai cam per frame ditimpa dari shot.
+- `POST /api/agent/plan` — `{script}` → gpt-4.1 menulis rencana shot
+  JSON (validasi `validateShotPlan`). `GET` → `{key_configured, image_model}`.
 - `POST /api/prep` — `{src}` → potong tokoh transparan (rembg).
 - `POST /api/lipsync` — form-data audio + dialogue → timesheet.
 - `GET/POST /api/render`, `GET /api/render/[id]` — job render.
 
-### OpenAI API key (WAJIB untuk Generator)
+### OpenAI API key (WAJIB untuk Generator + Agent Editor)
 
 Key **tidak ada di repo dan tidak boleh di-hardcode**. App membaca
 `OPENAI_API_KEY` dari env (process.env). Bila kosong, panel Generator
-menampilkan peringatan yang jelas.
+dan Agent Editor menampilkan peringatan yang jelas (API mengembalikan
+503 dengan instruksi yang sama).
+
+Model gambar default adalah `gpt-image-1.5` — kunci yang terdaftar
+saat ini TIDAK punya `gpt-image-1` ("The model 'gpt-image-1' does not
+exist", terverifikasi 28 Nov 2026). Jangan kembalikan default ke
+`gpt-image-1` tanpa mengetes dulu; bila key lain dipakai, override
+lewat env `OPENAI_IMAGE_MODEL`.
 
 **Di deployment Semapod:** panel Semapod → deployment `cel-animator-v3`
 → tab ENV → tambah `OPENAI_API_KEY` = key OpenAI kamu → restart
@@ -102,11 +149,14 @@ ditulis ke file/log.
 cel-animator-v3/
   src/                     Next.js App Router + Ant Design
     app/                   halaman studio + /health + /api/*
-    components/            StageCanvas, LayerPanel, PropertiesPanel,
-                           GeneratorPanel, ScriptPanel, AudioPanel,
-                           RenderPanel
+    components/            StageCanvas, TransportBar, TimesheetCanvas,
+                           LayerPanel, BackgroundPanel, ActorPanel,
+                           MaterialPanel, PropertiesPanel, GeneratorPanel,
+                           ScriptPanel, AudioPanel, RenderPanel,
+                           AgentEditorPanel
     lib/                   scene.ts (tipe + validasi), fsx.ts,
-                           openai.ts, jobs.ts
+                           openai.ts (generate + rencana shot + kamera),
+                           jobs.ts
   compose.py               render frame (PIL) + ffmpeg
   prep_assets.py           prep aset demo (rembg + part + anchor)
   prep_one.py              potong SATU tokoh (dipakai /api/prep)
@@ -193,6 +243,10 @@ persis, hanya latar yang berubah.
 Field `category` ("background" | "asset" | "actor") dan `visible`
 di layer adalah tambahan baru (opsional — scene lama tetap valid,
 fallback dari id: `bg` → background, `sari` → actor).
+Tambahan opsional lainnya (tidak merusak format lama): `hue` di layer
+(geser hue 0–360°), `show_from`/`show_to` di layer (rentang tampil
+dalam detik, dari Agent Editor), dan `grade` di scene
+(`{brightness, color}` — grading shooting tokoh ke latar).
 Koordinat anchor dalam kanvas asli tokoh (1920x1280); `crop_box` adalah
 posisi crop tokoh di kanvas itu. Composer menghitung posisi part dari
 anchor + crop + scale otomatis.
@@ -225,6 +279,18 @@ anchor + crop + scale otomatis.
   `renders/`). Redeploy tanpa volume akan menghapusnya — scene demo
   aman karena ada di repo. Backup scene penting dengan mengunduh
   scene.json-nya (atau commit ke repo).
+- **Agent Editor: satu set layer per adegan, bukan satu gambar per shot.**
+  Tiap shot memakai latar + aktor + asetnya sendiri (layer dengan
+  rentang tampil), tapi pose tokoh tetap satu per aktor dan part
+  mulut/mata hanya ada untuk tokoh demo — aktor baru dari agent tampil
+  tanpa lip-sync mulut (napas + kamera tetap jalan). Timing shot dari
+  rencana adalah estimasi (~2,5 kata/detik); timesheet ditulis ulang
+  dari naskah sehingga waktunya bisa sedikit bergeser dari rencana.
+- **Audio scene demo diperbaiki 28 Nov 2026:** field `audio` di
+  `demo/scene.json` tadinya `"audio_full.mp3"` (tidak ada di root repo)
+  sehingga render lama kemungkinan tanpa suara — sekarang
+  `"demo/audio_full.mp3"`; render demo via API terverifikasi berisi
+  audio AAC + video H.264.
 
 ## Demo yang sudah jadi (terverifikasi)
 
@@ -232,6 +298,10 @@ anchor + crop + scale otomatis.
   tokoh Sari, narasi + dialog Bahasa Indonesia, lip-sync + kedip + zoom
   pelan + subtitle. Dicek visual frame 1/7/12 dtk.
 - `demo/demo_malam.mp4` — varian re-render timesheet sama, latar malam.
+- Latar demo kini 4 varian (siang/sore/hujan/malam, semua digambar
+  gpt-image-1.5) + material kucing oranye transparan
+  (`assets/prepared/prop-kucing-oranye.png`, potong rembg) untuk panel
+  Material.
 
 ## Deploy (Semapod) — Next.js + Python
 

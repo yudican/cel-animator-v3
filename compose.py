@@ -18,9 +18,38 @@ import os
 import subprocess
 import sys
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageEnhance, ImageFont
 
 W, H = 1920, 1080
+
+
+def shift_hue(img, deg):
+    """Geser hue (derajat) pada gambar RGBA; alpha dipertahankan.
+    Dipakai panel 'Warna pakaian' per aktor (layer.hue)."""
+    if not deg:
+        return img
+    r, g, b, a = img.split()
+    rgb = Image.merge("RGB", (r, g, b)).convert("HSV")
+    h, s, v = rgb.split()
+    shift = int(round((deg % 360) / 360 * 255))
+    h = h.point(lambda x: (x + shift) % 256)
+    rgb2 = Image.merge("HSV", (h, s, v)).convert("RGB")
+    r2, g2, b2 = rgb2.split()
+    return Image.merge("RGBA", (r2, g2, b2, a))
+
+
+def apply_grade(img, grade):
+    """Grading shooting (scene.grade): brightness + color pada tokoh
+    supaya warnanya menyesuaikan latar. Mengembalikan gambar baru."""
+    if not grade:
+        return img
+    b = grade.get("brightness", 1.0)
+    c = grade.get("color", 1.0)
+    if b and b != 1.0:
+        img = ImageEnhance.Brightness(img).enhance(b)
+    if c and c != 1.0:
+        img = ImageEnhance.Color(img).enhance(c)
+    return img
 
 
 def load_font(size):
@@ -58,12 +87,27 @@ class Composer:
     def render_frame(self, i):
         sc = self.scene
         ts = sc["timesheet"][i]
+        t = i / self.fps
         frame = Image.new("RGBA", (W, H), (0, 0, 0, 255))
 
         # Layer terlihat saja, urut z. Kategori dari field `category`
-        # (scene baru) atau fallback id lama ("bg"/"sari").
-        layers = [l for l in sc["layers"] if l.get("visible", True)]
+        # (scene baru) atau fallback id lama ("bg"/"sari"). Layer dengan
+        # show_from/show_to (dari Agent Editor) hanya tampil selama
+        # rentang shot-nya.
+        def layer_visible(l):
+            if not l.get("visible", True):
+                return False
+            sf = l.get("show_from")
+            st = l.get("show_to")
+            if sf is not None and t < sf:
+                return False
+            if st is not None and t >= st:
+                return False
+            return True
+
+        layers = [l for l in sc["layers"] if layer_visible(l)]
         layers.sort(key=lambda l: l.get("z", 0))
+        grade = sc.get("grade") or {}
 
         def is_bg(l):
             return l.get("category") == "background" or l["id"] == "bg"
@@ -89,8 +133,12 @@ class Composer:
                 bg = self.img(bg_file).resize((W, H), Image.LANCZOS)
                 frame.alpha_composite(bg)
             elif l is actor:
-                # karakter: fit by-height, posisi dari scene.json
+                # karakter: fit by-height, posisi dari scene.json.
+                # Grade shooting + hue pakaian diterapkan di sini.
                 char_img = self.img(l["file"])  # sudah crop ke bbox orang
+                char_img = apply_grade(char_img, grade)
+                if l.get("hue"):
+                    char_img = shift_hue(char_img, l["hue"])
                 scale = l["h"] / char_img.height
                 cw, chh = int(char_img.width * scale), int(char_img.height * scale)
                 cx = l["x"] + (l["w"] - cw) // 2
@@ -98,18 +146,25 @@ class Composer:
                 char_r = char_img.resize((cw, chh), Image.LANCZOS)
                 frame.alpha_composite(char_r, (cx, cy))
             else:
-                # aset/prop: gambar di rect-nya apa adanya
+                # aset/prop: gambar di rect-nya apa adanya (hue bila ada).
                 im = self.img(l["file"])
+                if l.get("hue"):
+                    im = shift_hue(im, l["hue"])
                 frame.alpha_composite(
                     im.resize((int(l["w"]), int(l["h"])), Image.LANCZOS),
                     (int(l["x"]), int(l["y"])))
 
         # --- part mulut/mata: hanya bila scene punya anchors + parts ---
+        # Part ikut grade + hue aktor supaya warnanya menyatu.
         if actor is not None and anchors.get("crop_box"):
             ox, oy = anchors["crop_box"][0], anchors["crop_box"][1]
+            actor_hue = actor.get("hue") or 0
 
             def place_part(part_rel, box):
                 part = self.img(part_rel)
+                part = apply_grade(part, grade)
+                if actor_hue:
+                    part = shift_hue(part, actor_hue)
                 pw, ph = int(part.width * scale), int(part.height * scale)
                 px = cx + int((box[0] - ox) * scale)
                 py = cy + int((box[1] - oy) * scale)
