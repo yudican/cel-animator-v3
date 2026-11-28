@@ -2,8 +2,8 @@
 // Naskah -> Timesheet: tempel naskah/dialog, gpt-4.1 menulis timesheet
 // JSON (mouth/eyes/cam/breath/subtitles) mengikuti format scene.json.
 import { useState } from "react";
-import { Alert, Button, Descriptions, Input, Typography, message } from "antd";
 import type { TimesheetResult } from "@/lib/openai";
+import { notify } from "@/components/ui";
 
 const EXAMPLE = `NARATOR: Pagi itu, di warung kopi pinggir jalan, Sari membuka warungnya seperti biasa.
 SARI: Selamat datang di warung kopi Sari! Kopinya baru diseduh, masih panas. Silakan duduk dulu, ya.`;
@@ -20,7 +20,7 @@ export default function ScriptPanel({ keyConfigured, onApply }: Props) {
 
   const generate = async () => {
     if (script.trim().length < 10) {
-      message.warning("Tempel naskah dulu (minimal 10 karakter)");
+      notify("Tempel naskah dulu (minimal 10 karakter)", "warn");
       return;
     }
     setBusy(true);
@@ -34,9 +34,9 @@ export default function ScriptPanel({ keyConfigured, onApply }: Props) {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? `Generate gagal (HTTP ${res.status})`);
       setResult(data as TimesheetResult);
-      message.success("Timesheet berhasil dibuat");
+      notify("Timesheet berhasil dibuat", "ok");
     } catch (e) {
-      message.error(e instanceof Error ? e.message : "Generate gagal");
+      notify(e instanceof Error ? e.message : "Generate gagal", "err");
     } finally {
       setBusy(false);
     }
@@ -45,48 +45,53 @@ export default function ScriptPanel({ keyConfigured, onApply }: Props) {
   return (
     <div>
       {keyConfigured === false && (
-        <Alert
-          type="warning"
-          showIcon
-          style={{ marginBottom: 8 }}
-          message="API key OpenAI belum diatur"
-          description="Atur OPENAI_API_KEY di panel Semapod → deployment cel-animator-v3 → ENV, lalu restart deployment."
-        />
+        <div className="alert warn">
+          <strong>API key OpenAI belum diatur.</strong> Atur OPENAI_API_KEY di panel Semapod → deployment cel-animator-v3
+          → ENV, lalu restart deployment.
+        </div>
       )}
-      <Input.TextArea
+      <textarea
+        className="fld"
         rows={8}
         value={script}
         onChange={(e) => setScript(e.target.value)}
         placeholder={'Format per baris:\nNARATOR: ...\nSARI: ...\n\nBaris "NARATOR:" jadi narasi (mulut tokoh diam), baris "NAMA:" jadi dialog tokoh itu.'}
       />
       <div style={{ display: "flex", gap: 8, marginTop: 8 }}>
-        <Button type="primary" loading={busy} disabled={keyConfigured === false} onClick={generate} style={{ flex: 1 }}>
-          Buat Timesheet
-        </Button>
-        <Button onClick={() => setScript(EXAMPLE)}>Contoh</Button>
+        <button type="button" className="btn primary" disabled={busy || keyConfigured === false} onClick={generate} style={{ flex: 1, justifyContent: "center" }}>
+          {busy ? "Membuat…" : "Buat Timesheet"}
+        </button>
+        <button type="button" className="btn" onClick={() => setScript(EXAMPLE)}>
+          Contoh
+        </button>
       </div>
-      <Typography.Text type="secondary" style={{ display: "block", fontSize: 12, marginTop: 8 }}>
-        Model gpt-4.1 menulis timesheet 24 fps: mulut 0/1/2 per frame, kedip tiap ~3,5 detik, kamera zoom/pan pelan, napas sinus, dan subtitle (maks 55 karakter). Format sama persis dengan scene.json yang ada.
-      </Typography.Text>
+      <p className="note">
+        Model gpt-4.1 menulis timesheet 24 fps: mulut 0/1/2 per frame, kedip tiap ~3,5 detik, kamera zoom/pan pelan, napas
+        sinus, dan subtitle (maks 55 karakter). Format sama persis dengan scene.json yang ada.
+      </p>
       {result && (
         <div style={{ marginTop: 12 }}>
-          <Descriptions size="small" column={1} bordered>
-            <Descriptions.Item label="Durasi">{result.duration.toFixed(2)} dtk</Descriptions.Item>
-            <Descriptions.Item label="Frame">{result.frames} frame @ 24 fps</Descriptions.Item>
-            <Descriptions.Item label="Dialog">{result.dialogue.length} segmen</Descriptions.Item>
-            <Descriptions.Item label="Subtitle">{result.subtitles.length} baris</Descriptions.Item>
-          </Descriptions>
-          <Button
-            type="primary"
-            style={{ marginTop: 8 }}
-            block
+          <dl className="kv">
+            <dt>Durasi</dt>
+            <dd>{result.duration.toFixed(2)} dtk</dd>
+            <dt>Frame</dt>
+            <dd>{result.frames} frame @ 24 fps</dd>
+            <dt>Dialog</dt>
+            <dd>{result.dialogue.length} segmen</dd>
+            <dt>Subtitle</dt>
+            <dd>{result.subtitles.length} baris</dd>
+          </dl>
+          <button
+            type="button"
+            className="btn primary"
+            style={{ marginTop: 8, width: "100%", justifyContent: "center" }}
             onClick={() => {
               onApply(result);
-              message.success("Timesheet diterapkan ke scene — jangan lupa Simpan");
+              notify("Timesheet diterapkan ke scene — jangan lupa Simpan", "ok");
             }}
           >
             Terapkan ke scene
-          </Button>
+          </button>
         </div>
       )}
     </div>

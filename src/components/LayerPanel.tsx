@@ -5,9 +5,8 @@
 // "Urai layer" — digeser, gambar "meledak" jadi tampilan 3D miring.
 // Tambah layer dari aset yang sudah disiapkan tetap tersedia di bawah.
 import { useMemo, useState } from "react";
-import { Button, Empty, Input, List, Select, Slider, Space, Typography } from "antd";
-import { ArrowDownOutlined, ArrowUpOutlined, DeleteOutlined, EyeInvisibleOutlined, EyeOutlined, PlusOutlined } from "@ant-design/icons";
 import { CATEGORY_LABEL, categoryOf, isVisible, type LayerCategory, type Scene, type SceneLayer } from "@/lib/scene";
+import { RangeRow } from "@/components/ui";
 
 export interface AssetItem {
   file: string;
@@ -36,7 +35,7 @@ function guessCategory(file: string): LayerCategory {
 }
 
 export default function LayerPanel({ scene, selectedId, assets, onSelect, onChangeLayer, onDeleteLayer, onAddLayer, explode = 0, onExplodeChange }: Props) {
-  const [addFile, setAddFile] = useState<string | undefined>(undefined);
+  const [addFile, setAddFile] = useState<string>("");
   const [addCat, setAddCat] = useState<LayerCategory>("asset");
 
   // Urutan atas = paling depan (z besar dulu), seperti artefak.
@@ -46,98 +45,94 @@ export default function LayerPanel({ scene, selectedId, assets, onSelect, onChan
 
   return (
     <div>
-      {scene.layers.length === 0 && <Empty description="Belum ada layer — tambah dari aset di bawah" />}
-      <List
-        size="small"
-        dataSource={ordered}
-        renderItem={(l) => {
+      {scene.layers.length === 0 && <p className="muted">Belum ada layer — tambah dari aset di bawah</p>}
+      <div className="layers">
+        {ordered.map((l) => {
           const hidden = !isVisible(l);
           const selected = l.id === selectedId;
           return (
-            <List.Item
-              style={{
-                cursor: "pointer",
-                background: selected ? "#3f3f0a" : undefined,
-                borderLeft: selected ? "3px solid #facc15" : "3px solid transparent",
-                padding: "6px 8px",
-                borderBottom: "1px solid #333",
-                opacity: hidden ? 0.45 : 1,
-              }}
-              onClick={() => onSelect(l.id)}
-              actions={[
-                <Button key="eye" type="text" size="small" icon={hidden ? <EyeInvisibleOutlined /> : <EyeOutlined />} onClick={(e) => { e.stopPropagation(); onChangeLayer(l.id, { visible: !isVisible(l) }); }} />,
-                <Button key="up" type="text" size="small" icon={<ArrowUpOutlined />} onClick={(e) => { e.stopPropagation(); moveZ(l, 1); }} />,
-                <Button key="down" type="text" size="small" icon={<ArrowDownOutlined />} onClick={(e) => { e.stopPropagation(); moveZ(l, -1); }} />,
-                <Button key="del" type="text" size="small" danger icon={<DeleteOutlined />} onClick={(e) => { e.stopPropagation(); onDeleteLayer(l.id); }} />,
-              ]}
-            >
-              <List.Item.Meta
-                avatar={<img src={`/api/files/${l.file}`} alt="" style={{ width: 36, height: 36, objectFit: "cover", borderRadius: 4 }} />}
-                title={
-                  <span style={{ fontSize: 13, color: selected ? "#facc15" : undefined, fontWeight: selected ? 700 : undefined }}>
-                    {l.id} · {CATEGORY_LABEL[categoryOf(l)]}
-                  </span>
-                }
-                description={<span style={{ fontSize: 11 }}>z={l.z} · {l.w}×{l.h}{hidden ? " · sembunyi" : ""}</span>}
-              />
-            </List.Item>
+            <div key={l.id} className={`ly${hidden ? " off" : ""}${selected ? " sel" : ""}`} onClick={() => onSelect(l.id)}>
+              <em />
+              <span className="nm">
+                {l.id} · {CATEGORY_LABEL[categoryOf(l)]}
+                <small>
+                  z={l.z} · {l.w}×{l.h}
+                  {hidden ? " · sembunyi" : ""}
+                </small>
+              </span>
+              <button
+                type="button"
+                className="eye"
+                title={hidden ? "Tampilkan" : "Sembunyikan"}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onChangeLayer(l.id, { visible: !isVisible(l) });
+                }}
+              >
+                {hidden ? "🚫" : "👁"}
+              </button>
+              <button type="button" className="mini-btn" title="Naik" onClick={(e) => { e.stopPropagation(); moveZ(l, 1); }}>
+                ↑
+              </button>
+              <button type="button" className="mini-btn" title="Turun" onClick={(e) => { e.stopPropagation(); moveZ(l, -1); }}>
+                ↓
+              </button>
+              <button type="button" className="mini-btn danger" title="Hapus" onClick={(e) => { e.stopPropagation(); onDeleteLayer(l.id); }}>
+                ✕
+              </button>
+            </div>
           );
-        }}
-      />
-
-      <div style={{ marginTop: 12 }}>
-        <Typography.Text type="secondary" style={{ fontSize: 12 }}>
-          Urai layer — {explode.toFixed(2)}
-        </Typography.Text>
-        <Slider
-          min={0}
-          max={1}
-          step={0.01}
-          value={explode}
-          onChange={(v) => onExplodeChange?.(v)}
-        />
-        <Typography.Text type="secondary" style={{ fontSize: 12 }}>
-          Geser ke 1.00: layer terpisah depan/belakang dengan outline kuning. Drag di canvas untuk memutar.
-        </Typography.Text>
+        })}
       </div>
 
-      <Typography.Text strong style={{ fontSize: 12, color: "#aaa" }}>TAMBAH LAYER DARI ASET</Typography.Text>
-      <Space.Compact style={{ width: "100%", marginTop: 6 }}>
-        <Select
-          style={{ flex: 1 }}
-          placeholder="Pilih gambar (assets/prepared)"
-          value={addFile}
-          onChange={(v) => {
-            setAddFile(v);
-            setAddCat(guessCategory(v));
-          }}
-          options={assets.map((a) => ({ value: a.file, label: a.file.split("/").pop() }))}
-          showSearch
-        />
-      </Space.Compact>
-      <Space style={{ marginTop: 8 }} wrap>
-        <Select value={addCat} onChange={(v) => setAddCat(v)} options={Object.entries(CATEGORY_LABEL).map(([v, l]) => ({ value: v, label: l }))} />
-        <Button
-          type="primary"
-          icon={<PlusOutlined />}
+      <RangeRow
+        label="Urai layer"
+        value={explode.toFixed(2)}
+        min={0}
+        max={1}
+        step={0.01}
+        onChange={(v) => onExplodeChange?.(v)}
+      />
+      <p className="note">Geser ke 1.00: layer terpisah depan/belakang dengan outline kuning. Drag di canvas untuk memutar.</p>
+
+      <label className="lbl">TAMBAH LAYER DARI ASET</label>
+      <select
+        className="fld"
+        value={addFile}
+        onChange={(e) => {
+          setAddFile(e.target.value);
+          setAddCat(guessCategory(e.target.value));
+        }}
+      >
+        <option value="">Pilih gambar (assets/prepared)</option>
+        {assets.map((a) => (
+          <option key={a.file} value={a.file}>
+            {a.file.split("/").pop()}
+          </option>
+        ))}
+      </select>
+      <div style={{ display: "flex", gap: 8, marginTop: 8 }}>
+        <select className="fld" value={addCat} onChange={(e) => setAddCat(e.target.value as LayerCategory)} style={{ flex: 1 }}>
+          {Object.entries(CATEGORY_LABEL).map(([v, l]) => (
+            <option key={v} value={v}>
+              {l}
+            </option>
+          ))}
+        </select>
+        <button
+          type="button"
+          className="btn primary"
           disabled={!addFile}
           onClick={() => {
             if (!addFile) return;
             onAddLayer(addFile, addCat);
-            setAddFile(undefined);
+            setAddFile("");
           }}
         >
-          Tambah
-        </Button>
-      </Space>
-      <div style={{ marginTop: 8 }}>
-        <Input.TextArea
-          rows={2}
-          readOnly
-          value="Tips: klik layer di canvas untuk memilih. Drag untuk geser, handle pojok kanan-bawah untuk resize (tahan Shift = proporsional)."
-          style={{ fontSize: 12, background: "transparent", border: "none", color: "#888", padding: 0 }}
-        />
+          + Tambah
+        </button>
       </div>
+      <p className="note">Tips: klik layer di canvas untuk memilih. Drag untuk geser, handle pojok kanan-bawah untuk resize (tahan Shift = proporsional).</p>
     </div>
   );
 }

@@ -1,7 +1,6 @@
 "use client";
 // Panel Material ala artefak: kartu aset — ketuk untuk tambah sebagai
 // layer paling atas. Bila sudah ditambah, muncul tombol "Hapus semua <nama>".
-import { Button, Empty, Typography } from "antd";
 import type { Scene, SceneLayer } from "@/lib/scene";
 import type { AssetItem } from "@/components/LayerPanel";
 
@@ -31,14 +30,9 @@ export default function MaterialPanel({ materials, scene, onAddLayer, onRemoveLa
 
   if (materials.length === 0) {
     return (
-      <Empty
-        description={
-          <span>
-            Belum ada material. Generate aset lewat tab Generate (jenis Aset) — hasilnya muncul di sini setelah
-            dipotong transparan.
-          </span>
-        }
-      />
+      <p className="muted">
+        Belum ada material. Generate aset lewat panel Generate (jenis Aset) — hasilnya muncul di sini setelah dipotong transparan.
+      </p>
     );
   }
   return (
@@ -68,28 +62,26 @@ export default function MaterialPanel({ materials, scene, onAddLayer, onRemoveLa
                   style={{ width: "100%", aspectRatio: "1/1", objectFit: "contain", display: "block" }}
                 />
               </button>
-              <Typography.Text style={{ fontSize: 11, display: "block", textAlign: "center", marginTop: 2 }}>
+              <span style={{ fontSize: 11, display: "block", textAlign: "center", marginTop: 2 }}>
                 {materialName(m.file)}
                 {added.length > 0 ? ` (${added.length})` : ""}
-              </Typography.Text>
+              </span>
             </div>
           );
         })}
       </div>
       {[...addedByMaterial.entries()].map(([file, layers]) => (
-        <Button
+        <button
           key={file}
-          danger
-          size="small"
+          type="button"
+          className="btn danger small"
           style={{ marginTop: 8 }}
           onClick={() => onRemoveLayers(layers.map((l) => l.id))}
         >
           Hapus semua {materialName(file)}
-        </Button>
+        </button>
       ))}
-      <Typography.Text type="secondary" style={{ display: "block", fontSize: 12, marginTop: 8 }}>
-        Ketuk kartu untuk menambah sebagai layer paling atas.
-      </Typography.Text>
+      <p className="note">Ketuk kartu untuk menambah sebagai layer paling atas.</p>
     </div>
   );
 }

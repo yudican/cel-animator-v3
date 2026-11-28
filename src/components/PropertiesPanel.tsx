@@ -1,7 +1,5 @@
 "use client";
 // Panel properti layer terpilih + info scene.
-import { Button, Descriptions, InputNumber, Select, Space, Switch, Typography } from "antd";
-import { DeleteOutlined } from "@ant-design/icons";
 import { CATEGORY_LABEL, categoryOf, isVisible, type LayerCategory, type Scene, type SceneLayer } from "@/lib/scene";
 
 interface Props {
@@ -15,72 +13,92 @@ export default function PropertiesPanel({ scene, layer, onChangeLayer, onDeleteL
   if (!layer) {
     return (
       <div>
-        <Typography.Text type="secondary">Pilih layer dulu (klik di canvas atau di daftar layer).</Typography.Text>
-        <Descriptions size="small" column={1} style={{ marginTop: 12 }}>
-          <Descriptions.Item label="Scene">{scene.name}</Descriptions.Item>
-          <Descriptions.Item label="Frame">{scene.frames} frame @ {scene.fps} fps</Descriptions.Item>
-          <Descriptions.Item label="Durasi">{scene.duration.toFixed(1)} dtk</Descriptions.Item>
-          <Descriptions.Item label="Dialog">{scene.dialogue.length} segmen</Descriptions.Item>
-          <Descriptions.Item label="Subtitle">{scene.subtitles.length} baris</Descriptions.Item>
+        <p className="muted">Pilih layer dulu (klik di canvas atau di daftar layer).</p>
+        <dl className="kv" style={{ marginTop: 12 }}>
+          <dt>Scene</dt>
+          <dd>{scene.name}</dd>
+          <dt>Frame</dt>
+          <dd>
+            {scene.frames} frame @ {scene.fps} fps
+          </dd>
+          <dt>Durasi</dt>
+          <dd>{scene.duration.toFixed(1)} dtk</dd>
+          <dt>Dialog</dt>
+          <dd>{scene.dialogue.length} segmen</dd>
+          <dt>Subtitle</dt>
+          <dd>{scene.subtitles.length} baris</dd>
           {scene.anchors && (
-            <Descriptions.Item label="Anchor mulut">
-              ({scene.anchors.mouth.center.x}, {scene.anchors.mouth.center.y})
-            </Descriptions.Item>
+            <>
+              <dt>Anchor mulut</dt>
+              <dd>
+                ({scene.anchors.mouth.center.x}, {scene.anchors.mouth.center.y})
+              </dd>
+            </>
           )}
-        </Descriptions>
+        </dl>
       </div>
     );
   }
   const num = (key: "x" | "y" | "w" | "h" | "z") => (
-    <InputNumber
+    <input
+      type="number"
+      className="fld"
       value={layer[key]}
-      style={{ width: "100%" }}
-      onChange={(v) => onChangeLayer(layer.id, { [key]: typeof v === "number" ? Math.round(v) : 0 } as Partial<SceneLayer>)}
+      onChange={(e) => onChangeLayer(layer.id, { [key]: Math.round(Number(e.target.value) || 0) } as Partial<SceneLayer>)}
     />
   );
   return (
     <div>
-      <Space direction="vertical" style={{ width: "100%" }} size="small">
+      <label className="lbl">ID</label>
+      <strong>{layer.id}</strong>
+      <label className="lbl">Kategori</label>
+      <select className="fld" value={categoryOf(layer)} onChange={(e) => onChangeLayer(layer.id, { category: e.target.value as LayerCategory })}>
+        {Object.entries(CATEGORY_LABEL).map(([v, l]) => (
+          <option key={v} value={v}>
+            {l}
+          </option>
+        ))}
+      </select>
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginTop: 4 }}>
         <div>
-          <Typography.Text type="secondary" style={{ fontSize: 12 }}>ID</Typography.Text>
-          <Typography.Text strong style={{ display: "block" }}>{layer.id}</Typography.Text>
-        </div>
-        <div>
-          <Typography.Text type="secondary" style={{ fontSize: 12 }}>Kategori</Typography.Text>
-          <Select
-            style={{ width: "100%" }}
-            value={categoryOf(layer)}
-            onChange={(v) => onChangeLayer(layer.id, { category: v as LayerCategory })}
-            options={Object.entries(CATEGORY_LABEL).map(([v, l]) => ({ value: v, label: l }))}
-          />
-        </div>
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
-          <div><Typography.Text type="secondary" style={{ fontSize: 12 }}>X</Typography.Text>{num("x")}</div>
-          <div><Typography.Text type="secondary" style={{ fontSize: 12 }}>Y</Typography.Text>{num("y")}</div>
-          <div><Typography.Text type="secondary" style={{ fontSize: 12 }}>Lebar</Typography.Text>{num("w")}</div>
-          <div><Typography.Text type="secondary" style={{ fontSize: 12 }}>Tinggi</Typography.Text>{num("h")}</div>
-          <div><Typography.Text type="secondary" style={{ fontSize: 12 }}>Z-order</Typography.Text>{num("z")}</div>
-          <div>
-            <Typography.Text type="secondary" style={{ fontSize: 12 }}>Tampil</Typography.Text>
-            <div><Switch checked={isVisible(layer)} onChange={(v) => onChangeLayer(layer.id, { visible: v })} /></div>
-          </div>
+          <label className="lbl">X</label>
+          {num("x")}
         </div>
         <div>
-          <Typography.Text type="secondary" style={{ fontSize: 12 }}>File</Typography.Text>
-          <Typography.Text code style={{ display: "block", wordBreak: "break-all", fontSize: 12 }}>{layer.file}</Typography.Text>
+          <label className="lbl">Y</label>
+          {num("y")}
         </div>
-        {categoryOf(layer) === "background" && (
-          <div>
-            <Typography.Text type="secondary" style={{ fontSize: 12 }}>File varian (mis. malam)</Typography.Text>
-            <Typography.Text code style={{ display: "block", wordBreak: "break-all", fontSize: 12 }}>
-              {layer.variant ?? "—"}
-            </Typography.Text>
-          </div>
-        )}
-        <Button danger icon={<DeleteOutlined />} onClick={() => onDeleteLayer(layer.id)}>
-          Hapus layer
-        </Button>
-      </Space>
+        <div>
+          <label className="lbl">Lebar</label>
+          {num("w")}
+        </div>
+        <div>
+          <label className="lbl">Tinggi</label>
+          {num("h")}
+        </div>
+        <div>
+          <label className="lbl">Z-order</label>
+          {num("z")}
+        </div>
+        <div>
+          <label className="lbl">Tampil</label>
+          <label className="tog" style={{ marginTop: 8 }}>
+            <input type="checkbox" checked={isVisible(layer)} onChange={(e) => onChangeLayer(layer.id, { visible: e.target.checked })} />
+            Tampil
+          </label>
+        </div>
+      </div>
+      <label className="lbl">File</label>
+      <code style={{ display: "block", wordBreak: "break-all", fontSize: 12 }}>{layer.file}</code>
+      {categoryOf(layer) === "background" && (
+        <>
+          <label className="lbl">File varian (mis. malam)</label>
+          <code style={{ display: "block", wordBreak: "break-all", fontSize: 12 }}>{layer.variant ?? "—"}</code>
+        </>
+      )}
+      <button type="button" className="btn danger" style={{ marginTop: 12 }} onClick={() => onDeleteLayer(layer.id)}>
+        Hapus layer
+      </button>
     </div>
   );
 }

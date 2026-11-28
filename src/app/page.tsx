@@ -1,17 +1,14 @@
 "use client";
-// Studio utama Cel Animator v3 (Next.js + Ant Design) — tampilan meniru
-// artefak "漫才セル編集室" (nakazakifam): tema gelap + aksen kuning,
-// 2 kolom (preview + timesheet di kiri, panel bertumpuk di kanan),
-// transport kuning, timesheet 6 track, panel Layer/Background/Aktor/
-// Material, dan catatan kaki kredit teknis.
+// Studio utama Cel Animator v3 — tampilan SAMA PERSIS dengan artefak
+// "漫才セル編集室" (nakazakifam): tema gelap #121015 + aksen kuning
+// #f3c77a, font Zen Kaku Gothic New + JetBrains Mono, layout 2 kolom
+// (viewer 16:9 + timesheet di kiri, inspector 340px di kanan).
+// TANPA Ant Design — semua kontrol HTML biasa + CSS Manzai.
 //
-// Tab "Agent Editor" (fitur BARU, bukan dari contoh): naskah -> rencana
-// shot -> generate aset -> timesheet -> scene baru. Workflow manual
-// (Generate per-layer, Naskah->Timesheet, Audio, Render) tetap ada di
-// tab "Studio" di bawah preview.
+// Fitur produksi v3 tetap ada, sebagai panel .sec di bawah layar utama:
+// Agent Editor (naskah -> rencana shot -> generate -> timesheet -> scene
+// baru), Generate, Naskah, Audio, Render, dan Asset Library.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Button, Card, Col, Layout, Modal, Row, Select, Space, Tabs, Typography, message } from "antd";
-import { PlusOutlined, SaveOutlined } from "@ant-design/icons";
 import StageCanvas from "@/components/StageCanvas";
 import TransportBar from "@/components/TransportBar";
 import SheetBar from "@/components/SheetBar";
@@ -27,6 +24,8 @@ import BackgroundPanel, { type BgGrade } from "@/components/BackgroundPanel";
 import ActorPanel from "@/components/ActorPanel";
 import MaterialPanel from "@/components/MaterialPanel";
 import AgentEditorPanel from "@/components/AgentEditorPanel";
+import LibraryPanel from "@/components/LibraryPanel";
+import { Sec, ToastHost, notify } from "@/components/ui";
 import {
   blankScene,
   categoryOf,
@@ -36,8 +35,6 @@ import {
   type TimesheetFrame,
 } from "@/lib/scene";
 import type { ShotPlan, TimesheetResult } from "@/lib/openai";
-
-const { Header, Content } = Layout;
 
 interface SceneEntry {
   name: string;
@@ -66,8 +63,6 @@ export default function StudioPage() {
   const [assets, setAssets] = useState<AssetItem[]>([]);
   const [keyConfigured, setKeyConfigured] = useState<boolean | null>(null);
   const [imageModel, setImageModel] = useState<string | null>(null);
-  const [topTab, setTopTab] = useState("agent");
-  const [manualTab, setManualTab] = useState("generate");
   const [explode, setExplode] = useState(0);
   const [rotate, setRotate] = useState(0);
   const [showSubtitle, setShowSubtitle] = useState(true);
@@ -92,7 +87,7 @@ export default function StudioPage() {
   const loadScene = useCallback(async (key: string, path: string) => {
     const res = await fetch(`/api/scenes/${encodeURIComponent(key)}`);
     if (!res.ok) {
-      message.error("Scene tidak bisa dimuat");
+      notify("Scene tidak bisa dimuat", "err");
       return;
     }
     const data = (await res.json()) as Scene;
@@ -174,7 +169,7 @@ export default function StudioPage() {
       return s;
     });
     setSelectedId(id);
-    message.success(`Layer "${id}" ditambah (${category === "background" ? "Background" : category === "actor" ? "Aktor" : "Aset"})`);
+    notify(`Layer "${id}" ditambah (${category === "background" ? "Background" : category === "actor" ? "Aktor" : "Aset"})`, "ok");
   };
 
   const prepAndAddActor = async (file: string) => {
@@ -230,9 +225,9 @@ export default function StudioPage() {
       await saveScene(sceneKey, scene);
       setDirty(false);
       loadScenes();
-      message.success("Scene tersimpan");
+      notify("Scene tersimpan", "ok");
     } catch (e) {
-      message.error(e instanceof Error ? e.message : "Simpan gagal");
+      notify(e instanceof Error ? e.message : "Simpan gagal", "err");
     }
   };
 
@@ -243,13 +238,7 @@ export default function StudioPage() {
       loadScene(key, entry?.path ?? `scenes/${key}/scene.json`);
     };
     if (dirty) {
-      Modal.confirm({
-        title: "Pindah scene?",
-        content: "Perubahan di scene ini belum disimpan — pindah scene akan membuang perubahan itu.",
-        okText: "Buang & pindah",
-        cancelText: "Batal",
-        onOk: go,
-      });
+      if (window.confirm("Pindah scene? Perubahan di scene ini belum disimpan — pindah scene akan membuang perubahan itu.")) go();
     } else {
       go();
     }
@@ -265,12 +254,12 @@ export default function StudioPage() {
     });
     const data = await res.json();
     if (!res.ok) {
-      message.error(data.error ?? "Buat scene gagal");
+      notify(data.error ?? "Buat scene gagal", "err");
       return;
     }
     await loadScenes();
     loadScene(data.name as string, data.path as string);
-    message.success(`Scene "${data.name}" dibuat`);
+    notify(`Scene "${data.name}" dibuat`, "ok");
   };
 
   /** Ganti latar + terapkan grading shooting ke tokoh. */
@@ -297,7 +286,7 @@ export default function StudioPage() {
     setExplode(0);
     setRotate(0);
     setSelectedId(null);
-    message.success("Kembali ke keadaan awal (timecode tidak direset)");
+    notify("Kembali ke keadaan awal (timecode tidak direset)", "ok");
   };
 
   /** Agent Editor: rencana + layer hasil generate + timesheet -> scene baru. */
@@ -336,7 +325,6 @@ export default function StudioPage() {
     await saveScene(created.name, full);
     await loadScenes();
     await loadScene(created.name, created.path);
-    setTopTab("studio");
   };
 
   const backgrounds = useMemo(
@@ -358,189 +346,154 @@ export default function StudioPage() {
   const selectedLayer = scene?.layers.find((l) => l.id === selectedId) ?? null;
 
   return (
-    <Layout style={{ minHeight: "100vh", background: "#0c0c0d" }}>
-      <Header style={{ display: "flex", alignItems: "center", gap: 12, padding: "0 16px", flexWrap: "wrap", height: "auto", minHeight: 56, background: "#0c0c0d", borderBottom: "1px solid #27272a" }}>
-        <Typography.Title level={4} style={{ color: "#fff", margin: 0, whiteSpace: "nowrap" }}>
-          Cel Animator
-        </Typography.Title>
-        <Typography.Text type="secondary" style={{ whiteSpace: "nowrap" }}>Studio Animasi Cel</Typography.Text>
-        <Select
-          value={sceneKey}
-          onChange={switchScene}
-          style={{ minWidth: 200, flex: 1, maxWidth: 320 }}
-          options={scenes.map((s) => ({
-            value: s.path === "demo/scene.json" ? "demo" : s.path.split("/")[1],
-            label: `${s.name} (${s.frames} frame)`,
-          }))}
-        />
-        <Space wrap>
-          <Button icon={<PlusOutlined />} onClick={() => createScene(false)}>Scene baru</Button>
-          <Button onClick={() => createScene(true)}>Duplikasi</Button>
-          <Button type="primary" icon={<SaveOutlined />} disabled={!dirty || !scene} onClick={save}>
-            Simpan{dirty ? " *" : ""}
-          </Button>
-        </Space>
-      </Header>
+    <div className="wrap">
+      <ToastHost />
+      <header>
+        <h1>Cel Animator</h1>
+        <p>
+          Tanpa AI video generator — tokoh bergerak lewat pergantian sel transparan; bentuk mulut dipilih dari kerasnya
+          suara; lip-sync tetap mengikuti suara walau layer digeser.
+        </p>
+        <span className="sp" />
+        <select className="fld" style={{ width: 260, flex: "none" }} value={sceneKey} onChange={(e) => switchScene(e.target.value)} aria-label="Pilih scene">
+          {scenes.map((s) => (
+            <option key={s.path} value={s.path === "demo/scene.json" ? "demo" : s.path.split("/")[1]}>
+              {s.name} ({s.frames} frame)
+            </option>
+          ))}
+        </select>
+        <button type="button" className="btn" onClick={() => createScene(false)}>
+          + Scene baru
+        </button>
+        <button type="button" className="btn" onClick={() => createScene(true)}>
+          Duplikasi
+        </button>
+        <button type="button" className="btn primary" disabled={!dirty || !scene} onClick={save}>
+          Simpan{dirty ? " *" : ""}
+        </button>
+      </header>
 
-      <Content style={{ padding: "12px 16px 24px", maxWidth: 1440, margin: "0 auto", width: "100%" }}>
-        <Typography.Paragraph style={{ color: "#a1a1aa", margin: "4px 0 12px", fontSize: 13 }}>
-          Tanpa AI video generator — tokoh bergerak lewat pergantian sel transparan; bentuk mulut dipilih dari
-          kerasnya suara; lip-sync tetap mengikuti suara walau layer digeser. Tempel naskah di Agent Editor, dan AI
-          menyusun shot, menggambar latar/tokoh/aset, lalu menulis timesheet-nya.
-        </Typography.Paragraph>
+      <section className="stage" aria-label="Gambar dan timesheet">
+        {!scene ? (
+          <p className="muted">Memuat scene…</p>
+        ) : (
+          <>
+            <div className="vw">
+              <StageCanvas
+                scene={scene}
+                frame={frame}
+                selectedId={selectedId}
+                onSelect={setSelectedId}
+                onChangeLayer={changeLayer}
+                explode={explode}
+                rotate={rotate}
+                onRotate={setRotate}
+                showSubtitle={showSubtitle}
+              />
+            </div>
+            <TransportBar
+              scene={scene}
+              frame={frame}
+              onFrameChange={(f) => setFrame(f)}
+              showSubtitle={showSubtitle}
+              onToggleSubtitle={setShowSubtitle}
+              explode={explode}
+              onExplodeChange={setExplode}
+            />
+            <SheetBar scene={scene} frame={frame} onSeek={(f) => setFrame(f)} />
+            <div className="xs">
+              <h2>
+                Timesheet<small>suara → bentuk mulut → nomor gambar (1 frame = 1/24 detik). Klik/drag untuk pindah</small>
+              </h2>
+              <TimesheetCanvas scene={scene} frame={frame} onSeek={(f) => setFrame(f)} />
+            </div>
+            <Sec title="Naskah" sub="klik baris untuk lompat">
+              <DialoguePanel scene={scene} frame={frame} onSeek={(f) => setFrame(f)} />
+            </Sec>
+          </>
+        )}
+      </section>
 
-        <Tabs
-          activeKey={topTab}
-          onChange={setTopTab}
-          size="large"
-          items={[
-            {
-              key: "agent",
-              label: "Agent Editor",
-              children: (
-                <Card size="small" title="Agent Editor — AI sebagai editor: naskah → rencana shot → gambar → timesheet">
-                  <AgentEditorPanel keyConfigured={keyConfigured} imageModel={imageModel} onApplyPlan={applyAgentPlan} />
-                </Card>
-              ),
-            },
-            {
-              key: "studio",
-              label: "Studio",
-              children: !scene ? (
-                <Typography.Text>Memuat scene…</Typography.Text>
-              ) : (
-                <>
-                  <Row gutter={[16, 16]}>
-                    <Col xs={24} lg={16}>
-                      <Card size="small" title={`${scene.name} — ${scene.width}×${scene.height} @ ${scene.fps} fps`}>
-                        <StageCanvas
-                          scene={scene}
-                          frame={frame}
-                          selectedId={selectedId}
-                          onSelect={setSelectedId}
-                          onChangeLayer={changeLayer}
-                          explode={explode}
-                          rotate={rotate}
-                          onRotate={setRotate}
-                          showSubtitle={showSubtitle}
-                        />
-                        <TransportBar
-                          scene={scene}
-                          frame={frame}
-                          onFrameChange={(f) => setFrame(f)}
-                          showSubtitle={showSubtitle}
-                          onToggleSubtitle={setShowSubtitle}
-                          explode={explode}
-                          onExplodeChange={setExplode}
-                        />
-                        <SheetBar scene={scene} frame={frame} onSeek={(f) => setFrame(f)} />
-                        <div style={{ marginTop: 12 }}>
-                          <TimesheetCanvas scene={scene} frame={frame} onSeek={(f) => setFrame(f)} />
-                        </div>
-                      </Card>
+      <aside className="insp" aria-label="Panel layer dan produksi">
+        {scene && (
+          <>
+            <Sec title="Layer">
+              <LayerPanel
+                scene={scene}
+                selectedId={selectedId}
+                assets={assets}
+                onSelect={setSelectedId}
+                onChangeLayer={changeLayer}
+                onDeleteLayer={deleteLayer}
+                onAddLayer={addLayer}
+                explode={explode}
+                onExplodeChange={setExplode}
+              />
+            </Sec>
+            <Sec title="Background" sub="latar">
+              <BackgroundPanel scene={scene} backgrounds={backgrounds} onChangeBackground={changeBackground} />
+            </Sec>
+            {actorLayers.map((l) => (
+              <Sec key={l.id} title="Aktor" sub={l.id}>
+                <ActorPanel layer={l} onChangeLayer={changeLayer} />
+              </Sec>
+            ))}
+            <Sec title="Material">
+              <MaterialPanel scene={scene} materials={materials} onAddLayer={(f) => addLayer(f, "asset")} onRemoveLayers={deleteLayers} />
+            </Sec>
+            <Sec title="Properti Layer">
+              <PropertiesPanel scene={scene} layer={selectedLayer} onChangeLayer={changeLayer} onDeleteLayer={deleteLayer} />
+            </Sec>
+            <button type="button" className="btn" onClick={resetToInitial} style={{ justifyContent: "center" }}>
+              Kembali ke keadaan awal
+            </button>
+          </>
+        )}
+      </aside>
 
-                      <Card size="small" title="Buat / ubah scene (manual)" style={{ marginTop: 16 }}>
-                        <Tabs
-                          activeKey={manualTab}
-                          onChange={setManualTab}
-                          size="small"
-                          items={[
-                            {
-                              key: "generate",
-                              label: "Generate",
-                              children: (
-                                <GeneratorPanel
-                                  keyConfigured={keyConfigured}
-                                  imageModel={imageModel}
-                                  onUseAsLayer={addLayer}
-                                  onPrepAndUseAsLayer={prepAndAddActor}
-                                  onAssetsChanged={loadAssets}
-                                />
-                              ),
-                            },
-                            {
-                              key: "naskah",
-                              label: "Naskah",
-                              children: <ScriptPanel keyConfigured={keyConfigured} onApply={applyTimesheet} />,
-                            },
-                            {
-                              key: "audio",
-                              label: "Audio",
-                              children: (
-                                <AudioPanel
-                                  key={scenePath}
-                                  scenePath={scenePath}
-                                  initialDialogue={scene.dialogue}
-                                  currentAudio={scene.audio}
-                                  onApply={applyLipsync}
-                                />
-                              ),
-                            },
-                          ]}
-                        />
-                      </Card>
+      {/* Produksi — panel tambahan di bawah layar utama (bukan bagian artefak). */}
+      <section style={{ gridColumn: "1 / -1", display: "flex", flexDirection: "column", gap: 10 }} aria-label="Produksi">
+        <Sec title="Agent Editor" sub="naskah → rencana shot → gambar → timesheet → scene baru">
+          <AgentEditorPanel keyConfigured={keyConfigured} imageModel={imageModel} onApplyPlan={applyAgentPlan} />
+        </Sec>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))", gap: 10, alignItems: "start" }}>
+          <Sec title="Generate" sub="gambar + unggah aset sendiri">
+            <GeneratorPanel
+              keyConfigured={keyConfigured}
+              imageModel={imageModel}
+              onUseAsLayer={addLayer}
+              onPrepAndUseAsLayer={prepAndAddActor}
+              onAssetsChanged={loadAssets}
+            />
+          </Sec>
+          <Sec title="Naskah → Timesheet" sub="manual">
+            <ScriptPanel keyConfigured={keyConfigured} onApply={applyTimesheet} />
+          </Sec>
+          <Sec title="Audio & Lip-sync" sub="dari amplitudo audio">
+            {scene && (
+              <AudioPanel
+                key={scenePath}
+                scenePath={scenePath}
+                initialDialogue={scene.dialogue}
+                currentAudio={scene.audio}
+                onApply={applyLipsync}
+              />
+            )}
+          </Sec>
+          <Sec title="Render" sub="ffmpeg → mp4">
+            <RenderPanel scenePath={scenePath} hasVariant={Boolean(scene?.layers.find((l) => categoryOf(l) === "background")?.variant)} />
+          </Sec>
+          <Sec title="Asset Library" sub="hemat GPT Image — cek dulu, generate belakangan">
+            <LibraryPanel />
+          </Sec>
+        </div>
+      </section>
 
-                      <Card size="small" title="Render" style={{ marginTop: 16 }}>
-                        <RenderPanel scenePath={scenePath} hasVariant={Boolean(scene.layers.find((l) => categoryOf(l) === "background")?.variant)} />
-                      </Card>
-                    </Col>
-
-                    <Col xs={24} lg={8}>
-                      <Space direction="vertical" style={{ width: "100%" }} size="middle">
-                        <Card size="small" title="Layer">
-                          <LayerPanel
-                            scene={scene}
-                            selectedId={selectedId}
-                            assets={assets}
-                            onSelect={setSelectedId}
-                            onChangeLayer={changeLayer}
-                            onDeleteLayer={deleteLayer}
-                            onAddLayer={addLayer}
-                            explode={explode}
-                            onExplodeChange={setExplode}
-                          />
-                        </Card>
-
-                        <Card size="small" title="Naskah">
-                          <DialoguePanel scene={scene} frame={frame} onSeek={(f) => setFrame(f)} />
-                        </Card>
-
-                        <Card size="small" title="Background">
-                          <BackgroundPanel scene={scene} backgrounds={backgrounds} onChangeBackground={changeBackground} />
-                        </Card>
-
-                        {actorLayers.map((l) => (
-                          <Card size="small" key={l.id} title={`Aktor — ${l.id}`}>
-                            <ActorPanel layer={l} onChangeLayer={changeLayer} />
-                          </Card>
-                        ))}
-
-                        <Card size="small" title="Material">
-                          <MaterialPanel scene={scene} materials={materials} onAddLayer={(f) => addLayer(f, "asset")} onRemoveLayers={deleteLayers} />
-                        </Card>
-
-                        <Card size="small" title="Properti Layer">
-                          <PropertiesPanel scene={scene} layer={selectedLayer} onChangeLayer={changeLayer} onDeleteLayer={deleteLayer} />
-                        </Card>
-
-                        <Button onClick={resetToInitial} block>
-                          Kembali ke keadaan awal
-                        </Button>
-                      </Space>
-                    </Col>
-                  </Row>
-                </>
-              ),
-            },
-          ]}
-        />
-
-        <Typography.Paragraph style={{ color: "#71717a", fontSize: 12, textAlign: "center", marginTop: 20 }}>
-          Suara: Gemini TTS • ElevenLabs — bentuk mulut: dari kerasnya suara per frame — gambar: 2 frame hold
-          (1 gambar per 1/12 detik). Studio animasi cel: satu gambar dipecah jadi layer, timesheet mengendalikan
-          tiap frame, ffmpeg merangkai jadi video — tanpa AI video generator.
-        </Typography.Paragraph>
-      </Content>
-    </Layout>
+      <p className="foot">
+        Suara: Gemini TTS • ElevenLabs — bentuk mulut: dari kerasnya suara per frame — gambar: 2 frame hold (1 gambar per
+        1/12 detik). Studio animasi cel: satu gambar dipecah jadi layer, timesheet mengendalikan tiap frame, ffmpeg
+        merangkai jadi video — tanpa AI video generator.
+      </p>
+    </div>
   );
 }

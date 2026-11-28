@@ -1,10 +1,10 @@
 "use client";
 // Kontrol putar ala artefak "漫才セル編集室": tombol kuning Putar/Berhenti,
 // "Putar dengan suara" (audio scene disinkronkan ke frame), timecode
-// MM:SS:FF @ 24 fps, dan checkbox Subtitle.
+// HH:MM:SS @ 24 fps, dan checkbox Subtitle.
 import { useEffect, useRef, useState } from "react";
-import { Button, Checkbox, Typography, message } from "antd";
 import type { Scene } from "@/lib/scene";
+import { notify } from "@/components/ui";
 
 interface Props {
   scene: Scene;
@@ -57,7 +57,7 @@ export default function TransportBar({ scene, frame, onFrameChange, showSubtitle
       return;
     }
     if (scene.frames === 0) {
-      message.warning("Scene belum punya frame — buat timesheet dulu");
+      notify("Scene belum punya frame — buat timesheet dulu", "warn");
       return;
     }
     // "Suara pembaca" dicentang + scene punya audio -> Putar memakai audio.
@@ -83,18 +83,18 @@ export default function TransportBar({ scene, frame, onFrameChange, showSubtitle
     }
     const a = audioRef.current;
     if (!a || !scene.audio) {
-      message.warning("Scene ini belum punya audio");
+      notify("Scene ini belum punya audio", "warn");
       return;
     }
     if (scene.frames === 0) {
-      message.warning("Scene belum punya frame — buat timesheet dulu");
+      notify("Scene belum punya frame — buat timesheet dulu", "warn");
       return;
     }
     stop();
     a.currentTime = frameRef.current / scene.fps;
     setMode("audio");
     a.play().catch(() => {
-      message.error("Audio tidak bisa diputar");
+      notify("Audio tidak bisa diputar", "err");
       setMode("idle");
     });
     const tick = () => {
@@ -113,41 +113,27 @@ export default function TransportBar({ scene, frame, onFrameChange, showSubtitle
   const audioSrc = scene.audio ? `/api/files/${scene.audio}` : undefined;
 
   return (
-    <div style={{ display: "flex", gap: 8, alignItems: "center", marginTop: 12, flexWrap: "wrap" }}>
-      <button
-        type="button"
-        onClick={toggleSilent}
-        disabled={scene.frames === 0}
-        style={{
-          background: "#facc15",
-          color: "#111",
-          border: "none",
-          borderRadius: 6,
-          padding: "6px 16px",
-          fontWeight: 700,
-          fontSize: 14,
-          cursor: scene.frames === 0 ? "not-allowed" : "pointer",
-          opacity: scene.frames === 0 ? 0.5 : 1,
-        }}
-      >
+    <div className="transport" style={{ marginTop: 0 }}>
+      <button type="button" className="btn primary" onClick={toggleSilent} disabled={scene.frames === 0}>
         {mode === "silent" ? "⏸ Berhenti" : "▶ Putar"}
       </button>
-      <Button size="small" onClick={toggleAudio} disabled={!audioSrc || scene.frames === 0}>
+      <button type="button" className="btn" onClick={toggleAudio} disabled={!audioSrc || scene.frames === 0}>
         🔊 Putar dengan suara
-      </Button>
-      <Typography.Text strong style={{ fontSize: 13, fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" }}>
-        {formatTimecode(frame, scene.fps)}
-      </Typography.Text>
-      <span style={{ flex: 1 }} />
-      <Checkbox checked={readerVoice} onChange={(e) => setReaderVoice(e.target.checked)} disabled={!scene.audio}>
+      </button>
+      <span id="tc">{formatTimecode(frame, scene.fps)}</span>
+      <span className="sp" />
+      <label className="tog">
+        <input type="checkbox" checked={readerVoice} disabled={!scene.audio} onChange={(e) => setReaderVoice(e.target.checked)} />
         Suara pembaca
-      </Checkbox>
-      <Checkbox checked={showSubtitle} onChange={(e) => onToggleSubtitle(e.target.checked)}>
+      </label>
+      <label className="tog">
+        <input type="checkbox" checked={showSubtitle} onChange={(e) => onToggleSubtitle(e.target.checked)} />
         Teks
-      </Checkbox>
-      <Checkbox checked={explode > 0} onChange={(e) => onExplodeChange(e.target.checked ? 1 : 0)}>
+      </label>
+      <label className="tog">
+        <input type="checkbox" checked={explode > 0} onChange={(e) => onExplodeChange(e.target.checked ? 1 : 0)} />
         Pisahkan lapisan
-      </Checkbox>
+      </label>
       {audioSrc && (
         <audio
           ref={audioRef}
@@ -155,10 +141,7 @@ export default function TransportBar({ scene, frame, onFrameChange, showSubtitle
           preload="metadata"
           onEnded={stop}
           onError={() => {
-            if (mode === "audio") {
-              message.error("Audio gagal dimuat");
-              stop();
-            }
+            if (mode === "audio") notify("Audio gagal dimuat", "err");
           }}
           style={{ display: "none" }}
         />

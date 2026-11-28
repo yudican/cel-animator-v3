@@ -2,8 +2,7 @@
 // Render: jalankan compose.py di background (1 job dalam satu waktu),
 // polling status + log, unduh mp4 bila selesai.
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Button, List, Select, Space, Tag, Typography, message } from "antd";
-import { DownloadOutlined, PlayCircleOutlined, ReloadOutlined } from "@ant-design/icons";
+import { notify } from "@/components/ui";
 
 export interface RenderJob {
   job_id: string;
@@ -62,8 +61,8 @@ export default function RenderPanel({ scenePath, hasVariant }: Props) {
         if (timerRef.current) clearInterval(timerRef.current);
         timerRef.current = null;
         setActiveId(null);
-        if (job.status === "done") message.success("Render selesai — video siap diunduh");
-        else message.error("Render gagal — lihat log");
+        if (job.status === "done") notify("Render selesai — video siap diunduh", "ok");
+        else notify("Render gagal — lihat log", "err");
       }
     }, 2000);
   };
@@ -78,12 +77,12 @@ export default function RenderPanel({ scenePath, hasVariant }: Props) {
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? `Render gagal (HTTP ${res.status})`);
-      message.success("Render dimulai");
+      notify("Render dimulai", "ok");
       setActiveId(data.job_id as string);
       refresh();
       poll(data.job_id as string);
     } catch (e) {
-      message.error(e instanceof Error ? e.message : "Render gagal");
+      notify(e instanceof Error ? e.message : "Render gagal", "err");
     } finally {
       setBusy(false);
     }
@@ -91,70 +90,48 @@ export default function RenderPanel({ scenePath, hasVariant }: Props) {
 
   return (
     <div>
-      <Space wrap>
+      <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
         {hasVariant && (
-          <Select
-            value={variant}
-            onChange={(v) => setVariant(v)}
-            options={[
-              { value: null, label: "Varian: normal" },
-              { value: "malam", label: "Varian: malam (ganti background)" },
-            ]}
-            style={{ width: 260 }}
-          />
+          <select className="fld" value={variant ?? ""} onChange={(e) => setVariant(e.target.value || null)} style={{ width: 260, flex: "none" }}>
+            <option value="">Varian: normal</option>
+            <option value="malam">Varian: malam (ganti background)</option>
+          </select>
         )}
-        <Button type="primary" icon={<PlayCircleOutlined />} loading={busy} onClick={start}>
-          Render scene ini
-        </Button>
-        <Button icon={<ReloadOutlined />} onClick={refresh}>
-          Muat ulang job
-        </Button>
-      </Space>
-      <Typography.Text type="secondary" style={{ display: "block", fontSize: 12, marginTop: 6 }}>
-        Render frame demi frame (PIL) lalu ffmpeg jadi mp4 1920×1080. Satu render dalam satu waktu; scene demo 325 frame ≈ 2 menit.
-      </Typography.Text>
-      <List
-        size="small"
-        style={{ marginTop: 8 }}
-        dataSource={jobs}
-        renderItem={(j) => (
-          <List.Item
-            actions={
-              j.status === "done" && j.output
-                ? [
-                    <a key="dl" href={`/api/files${j.output}`} download>
-                      <Button size="small" icon={<DownloadOutlined />}>Unduh mp4</Button>
-                    </a>,
-                  ]
-                : undefined
-            }
-          >
-            <List.Item.Meta
-              title={
-                <Space>
-                  <Typography.Text code style={{ fontSize: 12 }}>{j.job_id}</Typography.Text>
-                  <Tag color={j.status === "done" ? "green" : j.status === "failed" ? "red" : "blue"}>{j.status}</Tag>
-                  {j.status === "running" && <Typography.Text type="secondary">render jalan…</Typography.Text>}
-                </Space>
-              }
-              description={
-                <span style={{ fontSize: 12 }}>
-                  {j.scene}
-                  {j.variant ? ` · varian ${j.variant}` : ""} · {new Date(j.created_at).toLocaleString("id-ID")}
-                  {j.log && (
-                    <pre style={{ margin: "6px 0 0", padding: 8, background: "#1f1f1f", borderRadius: 6, maxHeight: 140, overflow: "auto", fontSize: 11, whiteSpace: "pre-wrap" }}>
-                      {j.log}
-                    </pre>
-                  )}
-                  {j.status === "done" && j.output && (
-                    <video controls src={`/api/files${j.output}`} style={{ width: "100%", maxWidth: 480, marginTop: 8, borderRadius: 8 }} />
-                  )}
-                </span>
-              }
-            />
-          </List.Item>
-        )}
-      />
+        <button type="button" className="btn primary" disabled={busy} onClick={start}>
+          ▶ Render scene ini
+        </button>
+        <button type="button" className="btn" onClick={refresh}>
+          ↻ Muat ulang job
+        </button>
+      </div>
+      <p className="note">
+        Render frame demi frame (PIL) lalu ffmpeg jadi mp4 1920×1080. Satu render dalam satu waktu; scene demo 325 frame ≈
+        2 menit.
+      </p>
+      <div>
+        {jobs.map((j) => (
+          <div key={j.job_id} style={{ padding: "8px 0", borderBottom: "1px solid var(--line)" }}>
+            <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
+              <code style={{ fontSize: 12 }}>{j.job_id}</code>
+              <span className={`tag ${j.status === "done" ? "green" : j.status === "failed" ? "red" : "blue"}`}>{j.status}</span>
+              {j.status === "running" && <span className="muted">render jalan…</span>}
+              {j.status === "done" && j.output && (
+                <a className="btn small" href={`/api/files${j.output}`} download>
+                  ⬇ Unduh mp4
+                </a>
+              )}
+            </div>
+            <p className="note" style={{ marginTop: 4 }}>
+              {j.scene}
+              {j.variant ? ` · varian ${j.variant}` : ""} · {new Date(j.created_at).toLocaleString("id-ID")}
+            </p>
+            {j.log && <pre className="log">{j.log}</pre>}
+            {j.status === "done" && j.output && (
+              <video controls src={`/api/files${j.output}`} style={{ width: "100%", maxWidth: 480, marginTop: 8, borderRadius: 8 }} />
+            )}
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

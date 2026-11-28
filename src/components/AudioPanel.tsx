@@ -2,9 +2,7 @@
 // Audio + lip-sync: upload audio, isi segmen dialog (speaker/start/end),
 // lipsync.py menghitung timesheet dari amplitudo audio.
 import { useState } from "react";
-import { Button, Descriptions, Input, InputNumber, Space, Table, Typography, Upload, message } from "antd";
-import { DeleteOutlined, PlusOutlined, UploadOutlined } from "@ant-design/icons";
-import type { UploadFile } from "antd";
+import { notify } from "@/components/ui";
 
 export interface DialogueSeg {
   speaker: string;
@@ -30,7 +28,7 @@ interface Props {
 }
 
 export default function AudioPanel({ scenePath, initialDialogue, currentAudio, onApply }: Props) {
-  const [file, setFile] = useState<UploadFile | null>(null);
+  const [file, setFile] = useState<File | null>(null);
   const [dialogue, setDialogue] = useState<DialogueSeg[]>(
     initialDialogue.length > 0 ? initialDialogue : [{ speaker: "sari", start: 0.3, end: 3, text: "" }],
   );
@@ -42,132 +40,125 @@ export default function AudioPanel({ scenePath, initialDialogue, currentAudio, o
   };
 
   const run = async () => {
-    const f = file?.originFileObj;
-    if (!f) {
-      message.warning("Pilih file audio dulu (mp3/wav)");
+    if (!file) {
+      notify("Pilih file audio dulu (mp3/wav)", "warn");
       return;
     }
     const bad = dialogue.find((s) => !s.speaker.trim() || !s.text.trim() || s.end <= s.start);
     if (bad) {
-      message.warning("Periksa segmen dialog: speaker + teks wajib isi, end harus > start");
+      notify("Periksa segmen dialog: speaker + teks wajib isi, end harus > start", "warn");
       return;
     }
     setBusy(true);
     setResult(null);
     try {
       const form = new FormData();
-      form.append("audio", f);
+      form.append("audio", file);
       form.append("dialogue", JSON.stringify(dialogue));
       form.append("out_scene", scenePath);
       const res = await fetch("/api/lipsync", { method: "POST", body: form });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? `Lip-sync gagal (HTTP ${res.status})`);
       setResult(data as LipsyncResult);
-      message.success("Lip-sync selesai");
+      notify("Lip-sync selesai", "ok");
     } catch (e) {
-      message.error(e instanceof Error ? e.message : "Lip-sync gagal");
+      notify(e instanceof Error ? e.message : "Lip-sync gagal", "err");
     } finally {
       setBusy(false);
     }
   };
 
   return (
-    <Space direction="vertical" style={{ width: "100%" }} size="small">
+    <div>
       {currentAudio && (
         <div>
-          <Typography.Text type="secondary" style={{ fontSize: 12 }}>Audio scene saat ini: {currentAudio}</Typography.Text>
+          <p className="note" style={{ marginTop: 0 }}>
+            Audio scene saat ini: {currentAudio}
+          </p>
           <audio controls src={`/api/files/${currentAudio}`} style={{ width: "100%", marginTop: 4 }} />
         </div>
       )}
-      <Upload
-        accept="audio/*"
-        maxCount={1}
-        beforeUpload={() => false}
-        fileList={file ? [file] : []}
-        onChange={({ fileList }) => setFile(fileList[0] ?? null)}
-      >
-        <Button icon={<UploadOutlined />}>Pilih audio (mp3/wav)</Button>
-      </Upload>
-      <Typography.Text strong style={{ fontSize: 12 }}>SEGMEN DIALOG (speaker, mulai–selesai detik, teks)</Typography.Text>
-      <Table
-        size="small"
-        pagination={false}
-        dataSource={dialogue.map((s, i) => ({ ...s, key: i }))}
-        columns={[
-          {
-            title: "Speaker",
-            dataIndex: "speaker",
-            render: (v: string, _r: unknown, i: number) => (
-              <Input value={v} onChange={(e) => setSeg(i, { speaker: e.target.value.toLowerCase() })} />
-            ),
-          },
-          {
-            title: "Mulai",
-            dataIndex: "start",
-            width: 76,
-            render: (v: number, _r: unknown, i: number) => (
-              <InputNumber value={v} step={0.1} min={0} onChange={(v) => setSeg(i, { start: typeof v === "number" ? v : 0 })} />
-            ),
-          },
-          {
-            title: "Selesai",
-            dataIndex: "end",
-            width: 76,
-            render: (v: number, _r: unknown, i: number) => (
-              <InputNumber value={v} step={0.1} min={0} onChange={(v) => setSeg(i, { end: typeof v === "number" ? v : 0 })} />
-            ),
-          },
-          {
-            title: "Teks",
-            dataIndex: "text",
-            render: (v: string, _r: unknown, i: number) => (
-              <Input value={v} onChange={(e) => setSeg(i, { text: e.target.value })} />
-            ),
-          },
-          {
-            title: "",
-            width: 40,
-            render: (_v: unknown, _r: unknown, i: number) => (
-              <Button type="text" danger size="small" icon={<DeleteOutlined />} onClick={() => setDialogue((d) => d.filter((_, j) => j !== i))} />
-            ),
-          },
-        ]}
-      />
-      <Button
-        icon={<PlusOutlined />}
+      <label className="lbl">File audio (mp3/wav)</label>
+      <input className="fld" type="file" accept="audio/*" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
+      <p style={{ fontSize: 12, margin: "10px 0 4px" }}>
+        <strong>SEGMEN DIALOG</strong> <span className="muted">(speaker, mulai–selesai detik, teks)</span>
+      </p>
+      <table className="tbl">
+        <thead>
+          <tr>
+            <th>Speaker</th>
+            <th style={{ width: 64 }}>Mulai</th>
+            <th style={{ width: 64 }}>Selesai</th>
+            <th>Teks</th>
+            <th style={{ width: 32 }} />
+          </tr>
+        </thead>
+        <tbody>
+          {dialogue.map((s, i) => (
+            <tr key={i}>
+              <td>
+                <input className="fld" value={s.speaker} onChange={(e) => setSeg(i, { speaker: e.target.value.toLowerCase() })} />
+              </td>
+              <td>
+                <input className="fld" type="number" step={0.1} min={0} value={s.start} onChange={(e) => setSeg(i, { start: Number(e.target.value) || 0 })} />
+              </td>
+              <td>
+                <input className="fld" type="number" step={0.1} min={0} value={s.end} onChange={(e) => setSeg(i, { end: Number(e.target.value) || 0 })} />
+              </td>
+              <td>
+                <input className="fld" value={s.text} onChange={(e) => setSeg(i, { text: e.target.value })} />
+              </td>
+              <td>
+                <button type="button" className="mini-btn danger" title="Hapus segmen" onClick={() => setDialogue((d) => d.filter((_, j) => j !== i))}>
+                  ✕
+                </button>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <button
+        type="button"
+        className="btn"
+        style={{ marginTop: 8 }}
         onClick={() =>
           setDialogue((d) => [...d, { speaker: "sari", start: d.length ? d[d.length - 1].end + 0.3 : 0.3, end: d.length ? d[d.length - 1].end + 3 : 3, text: "" }])
         }
       >
-        Tambah segmen
-      </Button>
-      <Typography.Text type="secondary" style={{ fontSize: 12 }}>
-        Mulut tokoh bergerak mengikuti amplitudo audio (RMS per frame, threshold 0,02/0,07) hanya saat speaker selain "narator" bicara. Kedip tiap ~3,5 detik, kamera dan napas otomatis.
-      </Typography.Text>
-      <Button type="primary" loading={busy} onClick={run} block>
-        Buat Lip-sync dari Audio
-      </Button>
+        + Tambah segmen
+      </button>
+      <p className="note">
+        Mulut tokoh bergerak mengikuti amplitudo audio (RMS per frame, threshold 0,02/0,07) hanya saat speaker selain
+        &quot;narator&quot; bicara. Kedip tiap ~3,5 detik, kamera dan napas otomatis.
+      </p>
+      <button type="button" className="btn primary" disabled={busy} onClick={run} style={{ width: "100%", justifyContent: "center" }}>
+        {busy ? "Menghitung…" : "Buat Lip-sync dari Audio"}
+      </button>
       {result && (
-        <div>
-          <Descriptions size="small" column={1} bordered>
-            <Descriptions.Item label="Durasi">{result.duration.toFixed(2)} dtk</Descriptions.Item>
-            <Descriptions.Item label="Frame">{result.frames} frame @ 24 fps</Descriptions.Item>
-            <Descriptions.Item label="Subtitle">{result.subtitles.length} baris</Descriptions.Item>
-            <Descriptions.Item label="Audio tersimpan">{result.audio}</Descriptions.Item>
-          </Descriptions>
-          <Button
-            type="primary"
-            style={{ marginTop: 8 }}
-            block
+        <div style={{ marginTop: 12 }}>
+          <dl className="kv">
+            <dt>Durasi</dt>
+            <dd>{result.duration.toFixed(2)} dtk</dd>
+            <dt>Frame</dt>
+            <dd>{result.frames} frame @ 24 fps</dd>
+            <dt>Subtitle</dt>
+            <dd>{result.subtitles.length} baris</dd>
+            <dt>Audio tersimpan</dt>
+            <dd>{result.audio}</dd>
+          </dl>
+          <button
+            type="button"
+            className="btn primary"
+            style={{ marginTop: 8, width: "100%", justifyContent: "center" }}
             onClick={() => {
               onApply(result);
-              message.success("Lip-sync diterapkan ke scene — jangan lupa Simpan");
+              notify("Lip-sync diterapkan ke scene — jangan lupa Simpan", "ok");
             }}
           >
             Terapkan ke scene
-          </Button>
+          </button>
         </div>
       )}
-    </Space>
+    </div>
   );
 }

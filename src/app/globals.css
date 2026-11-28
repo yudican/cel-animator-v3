@@ -1,20 +1,174 @@
-html,
+/* Gaya "漫才セル編集室" (Manzai) — disalin dari artefak sumber
+ * ~/workspace/manzai-analysis/index.html, lalu ditambah gaya untuk
+ * kontrol produksi v3 (input, tabel, tab, toast). TIDAK ADA Ant Design
+ * di proyek ini lagi. */
+:root {
+  --bg: #121015;
+  --panel: #1c1920;
+  --raise: #26222b;
+  --line: #36313d;
+  --fg: #ece6da;
+  --muted: #9d9488;
+  --dim: #6d665d;
+  --accent: #f3c77a;
+  --accent2: #f0a85a;
+  --play: #f0675d;
+  --voiceS: #8fb7d6;
+  --voiceR: #e0a35b;
+  --sans: "Zen Kaku Gothic New", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  color-scheme: dark;
+}
+html, body { background: var(--bg); color: var(--fg); }
 body {
-  margin: 0;
-  padding: 0;
-  background: #0c0c0d;
+  margin: 0; padding: 0;
+  font-family: var(--sans); font-size: 14px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 40px;
+}
+* { box-sizing: border-box; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+canvas { display: block; }
+a { color: var(--accent); }
+
+.wrap { max-width: 1500px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 18px; align-items: start; }
+header { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; }
+h1 { margin: 0; font-size: 22px; font-weight: 900; letter-spacing: .06em; }
+header p { margin: 0; color: var(--muted); max-width: 68ch; }
+header .sp { flex: 1; }
+
+.stage { min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+/* Viewer 16:9 ala Manzai (#vw) — StageCanvas mengisi penuh. */
+.vw {
+  position: relative; width: 100%; aspect-ratio: 16 / 9; max-width: 100%;
+  border-radius: 10px; background: #0b090d; overflow: hidden;
+  user-select: none; -webkit-user-select: none;
+}
+.vw canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; }
+.vw .cap {
+  position: absolute; left: 0; right: 0; bottom: 26px; text-align: center;
+  font-size: 38px; font-weight: 900; letter-spacing: .03em; color: #fff;
+  -webkit-text-stroke: 8px #120d10; paint-order: stroke fill;
+  text-shadow: 0 3px 10px rgba(0, 0, 0, .55); white-space: nowrap; pointer-events: none;
 }
 
-canvas {
-  display: block;
+.transport { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px;
+  border-radius: 8px; background: var(--raise); border: 1px solid var(--line);
+  cursor: pointer; font-weight: 500; color: var(--fg); text-decoration: none;
 }
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #1a140c; font-weight: 700; }
+.btn.danger { border-color: #7f2d2d; color: #fca5a5; }
+.btn.small { height: 30px; font-size: 13px; padding: 0 10px; }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+#tc { font-family: var(--mono); color: var(--accent); font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+.tog { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); cursor: pointer; }
+.tog input { accent-color: var(--accent); }
+.sp { flex: 1; }
 
-/* Tombol primer kuning (aksen artefak) butuh teks gelap supaya terbaca. */
-.ant-btn-primary {
-  color: #111 !important;
-  font-weight: 600;
-}
+.xs { position: relative; background: var(--panel); border-radius: 10px; padding: 10px 12px 8px; }
+.xs h2 { margin: 0 0 4px; font-size: 13px; font-weight: 700; letter-spacing: .08em; color: var(--muted); }
+.xs h2 small { font-weight: 400; margin-left: 8px; color: var(--dim); }
+#sheet { display: block; width: 100%; height: 150px; cursor: ew-resize; touch-action: none; }
 
-.ant-btn-primary:disabled {
-  color: rgba(0, 0, 0, 0.4) !important;
+.insp { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.sec { background: var(--panel); border-radius: 10px; padding: 12px 16px 14px; }
+.sec h3 { margin: 0 0 8px; font-size: 14px; font-weight: 700; letter-spacing: .08em; }
+.sec h3 small { font-weight: 400; color: var(--dim); margin-left: 6px; }
+.sec p { margin: 6px 0; }
+.muted { color: var(--muted); }
+.dim { color: var(--dim); }
+.note { font-size: 12px; color: var(--dim); margin: 8px 0 0; }
+
+/* Daftar layer ala Manzai */
+.layers { display: flex; flex-direction: column; }
+.layers .ly { display: flex; align-items: center; gap: 10px; min-height: 32px; border-bottom: 1px solid var(--line); cursor: pointer; }
+.layers .ly:last-child { border-bottom: 0; }
+.layers em { width: 10px; height: 10px; border-radius: 2px; background: var(--accent); opacity: .8; flex: none; }
+.layers .nm { flex: 1; min-width: 0; }
+.layers .nm small { color: var(--dim); margin-left: 6px; }
+.layers .off .nm { color: var(--dim); text-decoration: line-through; }
+.layers .off em { opacity: .2; }
+.layers .ly.sel .nm { color: var(--accent); font-weight: 700; }
+.eye { width: 34px; height: 30px; border: 0; background: none; cursor: pointer; padding: 4px; border-radius: 6px; color: var(--muted); font-size: 15px; }
+.eye:hover { background: var(--raise); }
+.mini-btn { border: 0; background: none; color: var(--muted); cursor: pointer; font-size: 14px; padding: 2px 5px; border-radius: 4px; }
+.mini-btn:hover { background: var(--raise); color: var(--fg); }
+.mini-btn.danger:hover { color: #fca5a5; }
+
+.ctl { margin-top: 10px; }
+.ctl .row { display: flex; justify-content: space-between; align-items: baseline; }
+.ctl label { color: var(--muted); }
+.val { font-family: var(--mono); font-size: 13px; color: var(--accent); font-variant-numeric: tabular-nums; }
+input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 28px; background: transparent; margin: 2px 0 0; cursor: pointer; }
+input[type="range"]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--accent2), var(--accent)) 0 / var(--p, 0%) 100% no-repeat, #3a3540; }
+input[type="range"]::-moz-range-track { height: 6px; border-radius: 3px; background: #3a3540; }
+input[type="range"]::-moz-range-progress { height: 6px; border-radius: 3px; background: var(--accent); }
+input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; margin-top: -8px; border-radius: 50%; background: #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, .5); border: 0; }
+input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 0; }
+input[type="range"].hue::-webkit-slider-runnable-track { background: linear-gradient(90deg, #d98a3a, #b9c43a, #3ac48a, #3a9ac4, #7a3ac4, #c43a8a, #d98a3a); }
+input[type="range"].hue::-moz-range-track { background: linear-gradient(90deg, #d98a3a, #b9c43a, #3ac48a, #3a9ac4, #7a3ac4, #c43a8a, #d98a3a); }
+input[type="range"].hue::-moz-range-progress { background: transparent; }
+
+.thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.thumbs button { position: relative; aspect-ratio: 16 / 10; border-radius: 6px; background: center / cover no-repeat var(--raise); border: 2px solid transparent; cursor: pointer; padding: 0; }
+.thumbs button span { position: absolute; left: 5px; bottom: 2px; font-size: 12px; text-shadow: 0 1px 4px #000; }
+.thumbs button[aria-pressed="true"] { border-color: var(--accent); }
+
+.src { display: flex; align-items: center; gap: 12px; padding: 8px; border-radius: 8px; border: 1px dashed var(--line); cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; background: none; width: 100%; text-align: left; color: var(--fg); }
+.src:hover { border-color: var(--accent); }
+.src .th { width: 84px; height: 52px; border-radius: 6px; background: center / contain no-repeat #2e2a33; flex: none; }
+.src small { display: block; color: var(--dim); font-size: 12px; }
+.mini { margin-top: 8px; display: flex; gap: 8px; flex-wrap: wrap; }
+
+.foot { grid-column: 1 / -1; color: var(--dim); font-size: 12px; margin: 4px 0 0; text-align: center; }
+
+/* Kontrol produksi v3 (pengganti komponen Ant Design) */
+.fld, select.fld, textarea.fld {
+  width: 100%; background: var(--raise); border: 1px solid var(--line);
+  border-radius: 8px; padding: 8px 10px; color: var(--fg);
 }
+.fld:focus { border-color: var(--accent); outline: none; }
+textarea.fld { resize: vertical; line-height: 1.5; }
+select.fld { cursor: pointer; }
+input[type="checkbox"] { accent-color: var(--accent); }
+input[type="number"].fld { width: 100%; }
+.lbl { color: var(--muted); font-size: 12px; display: block; margin: 8px 0 2px; }
+.alert { border: 1px solid var(--line); border-left: 3px solid var(--accent); background: var(--raise); border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; font-size: 13px; }
+.alert.warn { border-left-color: #f59e0b; }
+.alert.ok { border-left-color: #4ade80; }
+.alert.err { border-left-color: #f87171; }
+.tag { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+.tag.green { color: #4ade80; border-color: #166534; }
+.tag.red { color: #f87171; border-color: #7f1d1d; }
+.tag.blue { color: #7dd3fc; border-color: #075985; }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+.tabs .btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #1a140c; font-weight: 700; }
+table.tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+.tbl th, .tbl td { border-bottom: 1px solid var(--line); padding: 6px 4px; text-align: left; vertical-align: middle; }
+.tbl th { color: var(--muted); font-weight: 600; font-size: 12px; }
+.tbl input.fld { padding: 4px 6px; }
+.dlg-row { padding: 5px 8px; border-radius: 4px; cursor: pointer; font-size: 13px; line-height: 1.5; }
+.dlg-row:hover { background: var(--raise); }
+.dlg-row.active { background: var(--accent); color: #1a140c; }
+.kv { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; font-size: 13px; }
+.kv dt { color: var(--muted); }
+.kv dd { margin: 0; font-family: var(--mono); font-size: 12px; word-break: break-all; }
+pre.log { margin: 6px 0 0; padding: 8px; background: #0b090d; border-radius: 6px; max-height: 140px; overflow: auto; font-size: 11px; white-space: pre-wrap; color: var(--muted); }
+.sheetbar { display: flex; gap: 4px; cursor: pointer; touch-action: none; user-select: none; }
+.sheetbar > div { flex-grow: 1; flex-basis: 0; height: 26px; border-radius: 4px; background: #3f3f46; color: #d4d4d8; display: flex; align-items: center; justify-content: center; font-size: 12px; }
+.sheetbar > div.cur { background: var(--accent); color: #1a140c; font-weight: 700; }
+
+/* Toast (pengganti message library lama) */
+.toasts { position: fixed; right: 16px; bottom: 16px; z-index: 100; display: flex; flex-direction: column; gap: 8px; max-width: min(420px, 90vw); }
+.toast { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 8px; padding: 10px 14px; font-size: 13px; box-shadow: 0 6px 24px rgba(0, 0, 0, .5); }
+.toast.err { border-left-color: #f87171; }
+.toast.warn { border-left-color: #f59e0b; }
+
+@media (max-width: 1000px) { .wrap { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 520px) { h1 { font-size: 19px; } #sheet { height: 132px; } .btn { padding: 0 10px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

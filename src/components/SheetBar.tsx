@@ -4,7 +4,6 @@
 // (show_from/show_to); tiap lembar = satu shot. Klik lembar melompat ke
 // awal shot; geser (drag) di atas bar melompat terus-menerus.
 import { useRef } from "react";
-import { Typography } from "antd";
 import { categoryOf, type Scene } from "@/lib/scene";
 
 interface Props {
@@ -49,11 +48,12 @@ export default function SheetBar({ scene, frame, onSeek }: Props) {
 
   return (
     <div style={{ marginTop: 12 }}>
-      <Typography.Text strong style={{ fontSize: 13, display: "block", marginBottom: 6 }}>
+      <strong style={{ fontSize: 13, display: "block", marginBottom: 6 }}>
         Lembar {current >= 0 ? current + 1 : "—"} dari {sheets.length}
-      </Typography.Text>
+      </strong>
       <div
         ref={barRef}
+        className="sheetbar"
         onPointerDown={(e) => {
           draggingRef.current = true;
           (e.target as HTMLElement).setPointerCapture?.(e.pointerId);
@@ -65,32 +65,13 @@ export default function SheetBar({ scene, frame, onSeek }: Props) {
         onPointerUp={() => {
           draggingRef.current = false;
         }}
-        style={{
-          display: "flex",
-          gap: 4,
-          cursor: "pointer",
-          touchAction: "none",
-          userSelect: "none",
-        }}
       >
         {sheets.map((s, i) => (
           <div
             key={s.n}
+            className={i === current ? "cur" : undefined}
             onClick={() => onSeek(s.from)}
             title={`Lembar ${s.n} — ${s.from / scene.fps}s`}
-            style={{
-              flexGrow: Math.max(1, s.to - s.from),
-              flexBasis: 0,
-              height: 26,
-              borderRadius: 4,
-              background: i === current ? "#facc15" : "#3f3f46",
-              color: i === current ? "#111" : "#d4d4d8",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontSize: 12,
-              fontWeight: i === current ? 700 : 400,
-            }}
           >
             Lembar {s.n}
           </div>

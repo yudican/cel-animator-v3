@@ -2,7 +2,6 @@
 // Panel Background ala artefak: thumbnail latar, yang aktif berbingkai
 // kuning. Ganti latar juga menerapkan grading shooting ke tokoh
 // (filter warna) supaya tokoh menyatu dengan latar.
-import { Typography } from "antd";
 import type { Scene, SceneLayer } from "@/lib/scene";
 import type { AssetItem } from "@/components/LayerPanel";
 
@@ -39,49 +38,35 @@ interface Props {
 }
 
 export default function BackgroundPanel({ scene, backgrounds, onChangeBackground }: Props) {
-  const bgLayer: SceneLayer | undefined = scene.layers.find(
-    (l) => l.category === "background" || l.id === "bg",
-  );
+  const bgLayer: SceneLayer | undefined = scene.layers.find((l) => l.category === "background" || l.id === "bg");
   const activeFile = bgLayer?.file ?? "";
   if (backgrounds.length === 0) {
-    return <Typography.Text type="secondary">Belum ada latar — generate lewat tab Generate.</Typography.Text>;
+    return <p className="muted">Belum ada latar — generate lewat panel Generate.</p>;
   }
   return (
     <div>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 8 }}>
+      <div className="thumbs">
         {backgrounds.map((b) => {
           const active = b.file === activeFile;
           return (
             <button
               key={b.file}
               type="button"
+              aria-pressed={active}
               onClick={() => onChangeBackground(b.file, gradeForBg(b.file))}
               title={bgLabel(b.file)}
-              style={{
-                padding: 0,
-                border: active ? "3px solid #facc15" : "1px solid #444",
-                borderRadius: 6,
-                overflow: "hidden",
-                cursor: "pointer",
-                background: "transparent",
-              }}
+              style={{ backgroundImage: `url(/api/files/${b.file})` }}
             >
-              <img
-                src={`/api/files/${b.file}`}
-                alt={bgLabel(b.file)}
-                style={{ width: "100%", aspectRatio: "16/9", objectFit: "cover", display: "block" }}
-              />
+              <span>{bgLabel(b.file)}</span>
             </button>
           );
         })}
       </div>
-      <Typography.Text type="secondary" style={{ display: "block", fontSize: 12, marginTop: 8 }}>
+      <p className="note">
         Latar aktif: <b style={{ color: "#e4e4e7" }}>{activeFile ? bgLabel(activeFile) : "—"}</b>
         {scene.grade ? ` · grading tokoh: brightness ${scene.grade.brightness}, color ${scene.grade.color}` : ""}
-      </Typography.Text>
-      <Typography.Text type="secondary" style={{ display: "block", fontSize: 12 }}>
-        Warna tokoh disesuaikan ke latar lewat filter shooting.
-      </Typography.Text>
+      </p>
+      <p className="note">Warna tokoh disesuaikan ke latar lewat filter shooting. Variasi waktu/cahaya (siang/sore/malam) dilakukan lewat filter, bukan generate ulang — lihat Library.</p>
     </div>
   );
 }

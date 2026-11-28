@@ -3,8 +3,8 @@
 // Posisi horizontal. Semua live di preview. Ukuran/posisi relatif
 // terhadap keadaan layer saat panel dibuka (100% / 0 = keadaan itu).
 import { useEffect, useRef, useState } from "react";
-import { Slider, Typography } from "antd";
 import type { SceneLayer } from "@/lib/scene";
+import { RangeRow } from "@/components/ui";
 
 interface Props {
   layer: SceneLayer;
@@ -36,33 +36,12 @@ export default function ActorPanel({ layer, onChangeLayer }: Props) {
 
   return (
     <div>
-      <Typography.Text strong style={{ display: "block", marginBottom: 4 }}>
-        {layer.id}
-      </Typography.Text>
-      <div>
-        <Typography.Text type="secondary" style={{ fontSize: 12 }}>
-          Ukuran — {sizePct}%
-        </Typography.Text>
-        <Slider min={50} max={150} value={sizePct} onChange={setSize} />
-      </div>
-      <div>
-        <Typography.Text type="secondary" style={{ fontSize: 12 }}>
-          Warna pakaian — {hue}°
-        </Typography.Text>
-        <Slider
-          min={0}
-          max={360}
-          value={hue}
-          onChange={(v) => onChangeLayer(layer.id, { hue: v })}
-          styles={{ track: { background: "linear-gradient(90deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)" } }}
-        />
-      </div>
-      <div>
-        <Typography.Text type="secondary" style={{ fontSize: 12 }}>
-          Posisi — {posOff > 0 ? `+${posOff}` : posOff} px
-        </Typography.Text>
-        <Slider min={-600} max={600} value={posOff} onChange={(v) => onChangeLayer(layer.id, { x: base.x + v })} />
-      </div>
+      <p style={{ margin: "0 0 4px" }}>
+        <strong>{layer.id}</strong>
+      </p>
+      <RangeRow label="Ukuran" value={`${sizePct}%`} min={50} max={150} onChange={setSize} />
+      <RangeRow label="Warna pakaian" value={`${hue}°`} min={0} max={360} hue onChange={(v) => onChangeLayer(layer.id, { hue: v })} />
+      <RangeRow label="Posisi" value={posOff > 0 ? `+${posOff}` : `${posOff}`} min={-600} max={600} onChange={(v) => onChangeLayer(layer.id, { x: base.x + v })} />
     </div>
   );
 }
