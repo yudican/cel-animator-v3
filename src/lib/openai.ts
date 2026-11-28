@@ -84,26 +84,20 @@ export async function generateImage(kind: GenerateKind, prompt: string): Promise
   return Buffer.from(b64, "base64");
 }
 
-const TIMESHEET_SYSTEM = `Kamu menulis timesheet animasi cel (gaya anime, lip-sync) dalam JSON.
+const TIMESHEET_SYSTEM = `Kamu menulis timing dialog dan subtitle untuk animasi cel (gaya anime, lip-sync) dalam JSON.
 Aturan KERAS — ikuti persis, jangan tambah field lain di luar yang diminta:
 
 FORMAT OUTPUT (satu objek JSON saja, tanpa markdown, tanpa penjelasan):
 {
   "duration": <detik, angka>,
-  "frames": <jumlah frame, integer>,
   "dialogue": [{"speaker": "narator" | "<nama tokoh>", "start": <detik>, "end": <detik>, "text": "..."}],
-  "subtitles": [{"start": <detik>, "end": <detik>, "text": "..."}],
-  "timesheet": [{"frame": 0, "t": 0.0, "mouth": 0, "eyes_closed": false, "cam": {"zoom": 1.0, "pan_x": 0, "pan_y": 0}, "breath_y": 0.0}, ...]
+  "subtitles": [{"start": <detik>, "end": <detik>, "text": "..."}]
 }
 
-- fps SELALU 24. frames = ceil(duration * 24). timesheet berisi SATU entri per frame, frame berurutan 0..frames-1, t = frame/24 (3 desimal).
-- mouth: 0=tutup, 1=setengah, 2=buka. Mulut HANYA bergerak (1/2) saat tokoh bicara (speaker bukan "narator"); saat narator bicara atau jeda, mouth=0. Variasikan 1 dan 2 selama bicara, jangan terpaku satu nilai. Di jeda antar kalimat (>=0,3 detik tanpa suara), mouth=0.
-- eyes_closed: true selama 3 frame berturut-turut tiap ~3,5 detik (kedip), false selebihnya.
-- cam: zoom naik pelan 1.0 -> 1.06 sepanjang scene; pan_x 0 -> -20 pelan; pan_y 0.
-- breath_y: sinus halus +-3 px, periode 2,2 detik: breath_y = round(3*sin(2*pi*t/2.2), 1).
-- dialogue: pecah naskah per pembicara. Baris "NARATOR: ..." jadi speaker "narator", baris "NAMA: ..." jadi speaker nama itu (huruf kecil). start/end dalam detik, berurutan, tanpa tumpang tindih, mulai dari 0,3 dan akhiri 0,3 sebelum duration. Estimasi durasi bicara ~2,5 kata/detik.
+- dialogue: pecah naskah per pembicara. Baris "NARATOR: ..." jadi speaker "narator", baris "NAMA: ..." jadi speaker nama itu (huruf kecil). start/end dalam detik, berurutan, tanpa tumpang tindih, mulai dari 0,3. Estimasi durasi bicara ~2,5 kata/detik.
 - subtitles: pecah setiap dialogue jadi potongan <=55 karakter, start/end mengikuti dialogue asalnya.
-- duration: total detik = end dialogue terakhir + 0,3.`;
+- duration: total detik = end dialogue terakhir + 0,3.
+- JANGAN menulis timesheet per frame — frame timesheet dihitung di kode. Hanya kembalikan duration, dialogue, dan subtitles.`;
 
 export interface TimesheetResult {
   duration: number;
@@ -120,9 +114,51 @@ export interface TimesheetResult {
   }[];
 }
 
-/** Minta gpt-4.1 menulis timesheet dari naskah. Validasi bentuk dasar.
- *  Bila cameraShots diisi, nilai cam per frame ditimpa secara deterministik
- *  dari rencana kamera tiap shot (lihat applyCameraPlan). */
+const MOUTH_PATTERN: (0 | 1 | 2)[] = [2, 1, 2, 2, 1]; // variasi mulut selama bicara
+
+/** Bangun array timesheet per frame SECARA DETERMINISTIK dari timing
+ *  dialogue (tanpa memanggil LLM lagi). Aturan yang dulu ditulis LLM
+ *  per frame kini dihitung di sini — inilah yang membuat timesheet 30
+ *  detik tidak lagi butuh output JSON raksasa (dan tidak lagi timeout
+ *  di Cloudflare ~100 detik):
+ *  - mouth 1/2 HANYA saat tokoh bicara (speaker bukan "narator"), 0 saat
+ *    narator bicara atau jeda antar segmen; 1 dan 2 divariasikan pola tetap.
+ *  - eyes_closed true 3 frame berturut-turut tiap 84 frame (~3,5 dtk).
+ *  - breath_y sinus +-3 px, periode 2,2 detik.
+ *  - cam default zoom pelan 1.0 -> 1.06 + pan_x 0 -> -20 sepanjang scene;
+ *    bila cameraShots diisi, cam ditimpa dari rencana kamera (applyCameraPlan). */
+export function buildTimesheetFrames(
+  dialogue: TimesheetResult["dialogue"],
+  duration: number,
+  fps = 24,
+  cameraShots?: CameraShot[],
+): TimesheetResult["timesheet"] {
+  const frames = Math.max(1, Math.ceil(duration * fps));
+  const out: TimesheetResult["timesheet"] = [];
+  for (let frame = 0; frame < frames; frame++) {
+    const t = Math.round((frame / fps) * 1000) / 1000;
+    const seg = dialogue.find((d) => t >= d.start && t < d.end);
+    let mouth: 0 | 1 | 2 = 0;
+    if (seg && seg.speaker.toLowerCase() !== "narator") {
+      mouth = MOUTH_PATTERN[frame % MOUTH_PATTERN.length];
+    }
+    const eyes_closed = frame % 84 >= 40 && frame % 84 <= 42;
+    const breath_y = Math.round(3 * Math.sin((2 * Math.PI * t) / 2.2) * 10) / 10;
+    const p = frames > 1 ? frame / (frames - 1) : 0;
+    const cam = {
+      zoom: Math.round((1 + 0.06 * p) * 1000) / 1000,
+      pan_x: Math.round(-20 * p),
+      pan_y: 0,
+    };
+    out.push({ frame, t, mouth, eyes_closed, cam, breath_y });
+  }
+  return cameraShots ? applyCameraPlan(out, cameraShots) : out;
+}
+
+/** Minta gpt-4.1 menulis timing dialogue + subtitle dari naskah (JSON
+ *  ringkas saja), lalu bangun timesheet per frame secara deterministik
+ *  di kode. Bila cameraShots diisi, nilai cam per frame ditimpa dari
+ *  rencana kamera tiap shot (lihat applyCameraPlan). */
 export async function generateTimesheet(script: string, fps = 24, cameraShots?: CameraShot[]): Promise<TimesheetResult> {
   const data = (await openaiFetch("/chat/completions", {
     model: "gpt-4.1",
@@ -143,20 +179,36 @@ export async function generateTimesheet(script: string, fps = 24, cameraShots?: 
     throw new OpenAIError(502, "OpenAI mengembalikan timesheet yang bukan JSON valid");
   }
   const r = parsed as Partial<TimesheetResult>;
-  if (!Array.isArray(r.timesheet) || r.timesheet.length === 0) {
-    throw new OpenAIError(502, "Timesheet dari OpenAI kosong");
+  if (!Array.isArray(r.dialogue) || r.dialogue.length === 0) {
+    throw new OpenAIError(502, "Timesheet dari OpenAI tidak lengkap (dialogue kosong)");
   }
-  if (!Array.isArray(r.subtitles) || !Array.isArray(r.dialogue)) {
-    throw new OpenAIError(502, "Timesheet dari OpenAI tidak lengkap (subtitles/dialogue hilang)");
-  }
-  for (const f of r.timesheet) {
-    if (typeof f.frame !== "number" || ![0, 1, 2].includes(f.mouth) || typeof f.eyes_closed !== "boolean") {
-      throw new OpenAIError(502, "Entri timesheet dari OpenAI tidak sesuai format");
+  for (const d of r.dialogue) {
+    if (
+      typeof d.speaker !== "string" ||
+      typeof d.start !== "number" ||
+      typeof d.end !== "number" ||
+      typeof d.text !== "string" ||
+      d.end <= d.start
+    ) {
+      throw new OpenAIError(502, "Entri dialogue dari OpenAI tidak sesuai format");
     }
   }
-  const timesheet = cameraShots ? applyCameraPlan(r.timesheet as TimesheetResult["timesheet"], cameraShots) : (r.timesheet as TimesheetResult["timesheet"]);
+  if (!Array.isArray(r.subtitles)) {
+    throw new OpenAIError(502, "Timesheet dari OpenAI tidak lengkap (subtitles hilang)");
+  }
+  for (const s of r.subtitles) {
+    if (typeof s.start !== "number" || typeof s.end !== "number" || typeof s.text !== "string") {
+      throw new OpenAIError(502, "Entri subtitle dari OpenAI tidak sesuai format");
+    }
+  }
+  const lastEnd = Math.max(...r.dialogue.map((d) => d.end));
+  const duration =
+    typeof r.duration === "number" && Number.isFinite(r.duration) && r.duration > 0
+      ? Math.max(r.duration, lastEnd + 0.3)
+      : lastEnd + 0.3;
+  const timesheet = buildTimesheetFrames(r.dialogue, duration, fps, cameraShots);
   return {
-    duration: r.duration ?? timesheet[timesheet.length - 1].t + 1 / fps,
+    duration: Math.round(duration * 1000) / 1000,
     frames: timesheet.length,
     dialogue: r.dialogue,
     subtitles: r.subtitles,
