@@ -279,6 +279,18 @@ class Composer:
         t = held / self.fps
         frame = Image.new("RGBA", (W, H), (0, 0, 0, 255))
 
+        # Ekor scene: shot terakhir sering berakhir (show_to) sebelum
+        # frame terakhir timesheet — tanpa jepit ini semua layer hilang
+        # dan frame terakhir jadi HITAM (sama seperti preview StageCanvas
+        # memakai visibleTime di src/lib/scene.ts). Jepit ke setengah
+        # frame sebelum ujung shot terakhir; mulut/subtitle tetap
+        # memakai t asli.
+        _max_to = max(
+            (l.get("show_to") for l in sc["layers"] if isinstance(l.get("show_to"), (int, float))),
+            default=0,
+        )
+        t_vis = min(t, _max_to - 1 / (2 * self.fps)) if _max_to > 0 else t
+
         # Layer terlihat saja, urut z. Kategori dari field `category`
         # (scene baru) atau fallback id lama ("bg"/"sari"). Layer dengan
         # show_from/show_to (dari Agent Editor) hanya tampil selama
@@ -288,9 +300,9 @@ class Composer:
                 return False
             sf = l.get("show_from")
             st = l.get("show_to")
-            if sf is not None and t < sf:
+            if sf is not None and t_vis < sf:
                 return False
-            if st is not None and t >= st:
+            if st is not None and t_vis >= st:
                 return False
             return True
 

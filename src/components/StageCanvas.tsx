@@ -9,7 +9,7 @@
 // klik pilih, drag geser, handle pojok kanan-bawah resize (Shift =
 // proporsional). Preview saja — render final tetap di compose.py.
 import { useCallback, useEffect, useRef, useState } from "react";
-import { actorLayer, actorMotion, actorMouth, backgroundLayer, categoryOf, ibFor, layerVisibleAt, legacyFace, poseCelFor, speakerAt, type Scene, type SceneLayer } from "@/lib/scene";
+import { actorLayer, actorMotion, actorMouth, backgroundLayer, categoryOf, ibFor, layerVisibleAt, legacyFace, poseCelFor, speakerAt, visibleTime, type Scene, type SceneLayer } from "@/lib/scene";
 import { heldFrame } from "@/lib/poses";
 
 const SCALE = 0.5;
@@ -120,6 +120,10 @@ export default function StageCanvas({ scene, frame, selectedId, onSelect, onChan
     // genap ke bawah — tiap gambar unik ditahan 2 frame.
     const held = heldFrame(frame);
     const t = held / scene.fps;
+    // Visibilitas layer memakai waktu yang dijepit (visibleTime): di
+    // ekor scene shot terakhir sudah berakhir (show_to) sebelum frame
+    // terakhir — tanpa jepit ini semua layer hilang dan canvas HITAM.
+    const tVis = visibleTime(scene, t);
     const ts = scene.timesheet[held] ?? {
       mouth: 0,
       eyes_closed: false,
@@ -129,7 +133,7 @@ export default function StageCanvas({ scene, frame, selectedId, onSelect, onChan
     const actor = actorLayer(scene);
     const exploded = explode > 0.02;
     const rotRad = (rotate * Math.PI) / 180;
-    const layers = [...scene.layers].filter((l) => layerVisibleAt(l, t)).sort((a, b) => a.z - b.z);
+    const layers = [...scene.layers].filter((l) => layerVisibleAt(l, tVis)).sort((a, b) => a.z - b.z);
     // Offset "meledak" per kedalaman: makin depan makin menjauh dari pusat.
     const explodeOffset = (depth: number) => {
       if (!exploded) return { ox: 0, oy: 0, s: 1 };
@@ -270,7 +274,7 @@ export default function StageCanvas({ scene, frame, selectedId, onSelect, onChan
   };
 
   const hitTest = (p: { x: number; y: number }): SceneLayer | null => {
-    const t = frame / scene.fps;
+    const t = visibleTime(scene, frame / scene.fps);
     const layers = [...scene.layers].filter((l) => layerVisibleAt(l, t)).sort((a, b) => a.z - b.z);
     for (let i = layers.length - 1; i >= 0; i--) {
       const l = layers[i];

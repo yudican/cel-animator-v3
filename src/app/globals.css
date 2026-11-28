@@ -148,6 +148,13 @@ input[type="number"].fld { width: 100%; }
 .tag.blue { color: #7dd3fc; border-color: #075985; }
 .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
 .tabs .btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #1a140c; font-weight: 700; }
+
+/* Navigasi atas bersama (Studio | Generate Baru | Library). */
+.topnav { max-width: 1500px; margin: 0 auto 14px; display: flex; align-items: center; gap: 4px; }
+.topnav-brand { font-weight: 900; letter-spacing: .06em; font-size: 15px; margin-right: 14px; color: var(--fg); }
+.topnav a { color: var(--muted); text-decoration: none; padding: 6px 12px; border-radius: 8px; font-weight: 500; }
+.topnav a:hover { color: var(--fg); background: var(--raise); }
+.topnav a.active { color: #1a140c; background: var(--accent); font-weight: 700; }
 table.tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
 .tbl th, .tbl td { border-bottom: 1px solid var(--line); padding: 6px 4px; text-align: left; vertical-align: middle; }
 .tbl th { color: var(--muted); font-weight: 600; font-size: 12px; }

@@ -5,11 +5,14 @@
 // (viewer 16:9 + timesheet di kiri, inspector 340px di kanan).
 // TANPA Ant Design — semua kontrol HTML biasa + CSS Manzai.
 //
-// Fitur produksi v3 tetap ada, sebagai panel .sec di bawah layar utama:
-// Agent Editor (naskah -> rencana shot -> generate -> timesheet -> scene
-// baru), Generate, Naskah, Audio, Render, dan Asset Library.
-// Panel produksi tampil sebagai TAB (satu panel dalam satu waktu) supaya
-// halaman tidak memanjang ke bawah — tab default: Agen Studio.
+// Fitur produksi v3 yang butuh konteks scene yang sedang dibuka tetap
+// ada, sebagai panel .sec di bawah layar utama: Agent Editor (naskah ->
+// rencana shot -> generate -> timesheet -> scene baru), Generate,
+// Naskah, Audio, dan Render. Panel produksi tampil sebagai TAB (satu
+// panel dalam satu waktu) supaya halaman tidak memanjang ke bawah —
+// tab default: Agent Editor. Agen Studio pindah ke halaman /baru
+// ("Generate Baru") dan Asset Library ke /library; navigasi atas
+// bersama ada di layout.
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import StageCanvas from "@/components/StageCanvas";
 import TransportBar from "@/components/TransportBar";
@@ -26,11 +29,10 @@ import BackgroundPanel, { type BgGrade } from "@/components/BackgroundPanel";
 import ActorPanel from "@/components/ActorPanel";
 import MaterialPanel from "@/components/MaterialPanel";
 import AgentEditorPanel from "@/components/AgentEditorPanel";
-import LibraryPanel from "@/components/LibraryPanel";
-import StudioAgentsPanel from "@/components/StudioAgentsPanel";
-import { Sec, ToastHost, notify } from "@/components/ui";
+import { Sec, notify } from "@/components/ui";
 import {
   blankScene,
+  buildPosesMap,
   categoryOf,
   type LayerCategory,
   type Scene,
@@ -38,7 +40,6 @@ import {
   type TimesheetFrame,
 } from "@/lib/scene";
 import type { ShotPlan, TimesheetResult } from "@/lib/openai";
-import { classifyPose, POSE_LIST, type PoseId } from "@/lib/poses";
 
 interface SceneEntry {
   name: string;
@@ -56,18 +57,16 @@ function slugify(name: string): string {
   return slug || `agent-${Date.now().toString(36)}`;
 }
 
-/** Tab panel produksi (satu tampil dalam satu waktu). Tab default "agen"
- *  selalu ter-render di HTML awal; tab lain dirender saat pertama kali
- *  dibuka, lalu tetap terpasang (display:none saat tidak aktif) supaya
- *  isian panelnya tidak hilang. */
+/** Tab panel produksi (satu tampil dalam satu waktu). Tab default
+ *  "editor" selalu ter-render di HTML awal; tab lain dirender saat
+ *  pertama kali dibuka, lalu tetap terpasang (display:none saat tidak
+ *  aktif) supaya isian panelnya tidak hilang. */
 const PROD_TABS = [
-  { id: "agen", label: "Agen Studio" },
   { id: "editor", label: "Agent Editor" },
   { id: "generate", label: "Generate" },
   { id: "naskah", label: "Naskah" },
   { id: "audio", label: "Audio" },
   { id: "render", label: "Render" },
-  { id: "library", label: "Library" },
 ] as const;
 
 type ProdTabId = (typeof PROD_TABS)[number]["id"];
@@ -86,8 +85,8 @@ export default function StudioPage() {
   const [explode, setExplode] = useState(0);
   const [rotate, setRotate] = useState(0);
   const [showSubtitle, setShowSubtitle] = useState(true);
-  const [prodTab, setProdTab] = useState<ProdTabId>("agen");
-  const [visitedTabs, setVisitedTabs] = useState<ProdTabId[]>(["agen"]);
+  const [prodTab, setProdTab] = useState<ProdTabId>("editor");
+  const [visitedTabs, setVisitedTabs] = useState<ProdTabId[]>(["editor"]);
   const initialRef = useRef<Scene | null>(null);
 
   const selectTab = (id: ProdTabId) => {
@@ -111,11 +110,11 @@ export default function StudioPage() {
     }
   }, []);
 
-  const loadScene = useCallback(async (key: string, path: string) => {
+  const loadScene = useCallback(async (key: string, path: string): Promise<boolean> => {
     const res = await fetch(`/api/scenes/${encodeURIComponent(key)}`);
     if (!res.ok) {
       notify("Scene tidak bisa dimuat", "err");
-      return;
+      return false;
     }
     const data = (await res.json()) as Scene;
     setScene(data);
@@ -127,12 +126,25 @@ export default function StudioPage() {
     setDirty(false);
     setExplode(0);
     setRotate(0);
+    return true;
   }, []);
 
   useEffect(() => {
     loadScenes();
     loadAssets();
-    loadScene("demo", "demo/scene.json");
+    // Buka scene dari ?scene=<slug> (dipakai tombol "Buka di Studio" di
+    // /baru); bila tidak ada / gagal dimuat, buka scene demo.
+    const params = new URLSearchParams(window.location.search);
+    const want = params.get("scene");
+    if (want) {
+      const key = want === "demo" ? "demo" : want;
+      const path = want === "demo" ? "demo/scene.json" : `scenes/${want}/scene.json`;
+      void loadScene(key, path).then((ok) => {
+        if (!ok) void loadScene("demo", "demo/scene.json");
+      });
+    } else {
+      void loadScene("demo", "demo/scene.json");
+    }
     fetch("/api/agent/plan")
       .then((r) => r.json())
       .then((d) => {
@@ -349,29 +361,9 @@ export default function StudioPage() {
       frames: ts.frames,
       duration: ts.duration,
     };
-    // Peta pose -> cel sumber (ala Manzai): tiap pose tokoh memakai file +
-    // anchor wajah dari layer shot yang dialognya pertama kali menunjukkan
-    // pose itu; pose yang belum muncul memakai layer pertama (key). Tanpa
-    // peta ini, preview/render tetap jalan (fallback ke file layer sendiri).
-    const posesMap: Record<string, Partial<Record<PoseId, string>>> = {};
-    for (const l of layers) {
-      if (categoryOf(l) !== "actor" || !l.speaker) continue;
-      const sp = l.speaker.toLowerCase();
-      posesMap[sp] ??= {};
-      posesMap[sp].key ??= l.id;
-      const from = l.show_from ?? 0;
-      const to = l.show_to ?? Number.POSITIVE_INFINITY;
-      for (const d of ts.dialogue) {
-        if (d.speaker.toLowerCase() !== sp || d.start < from || d.start >= to) continue;
-        const p = d.pose ?? classifyPose(d.text);
-        posesMap[sp][p] ??= l.id;
-      }
-    }
-    for (const sp of Object.keys(posesMap)) {
-      const keyLayer = posesMap[sp].key;
-      if (!keyLayer) continue;
-      for (const p of POSE_LIST) posesMap[sp][p] ??= keyLayer;
-    }
+    // Peta pose -> cel sumber (ala Manzai) — lihat buildPosesMap di
+    // src/lib/scene.ts (dipakai juga sceneFromAgentJob).
+    const posesMap = buildPosesMap(layers, ts.dialogue);
     if (Object.keys(posesMap).length > 0) full.poses = posesMap;
     await saveScene(created.name, full);
     await loadScenes();
@@ -399,11 +391,6 @@ export default function StudioPage() {
   /** Isi tiap tab produksi — props/callback sama persis seperti sebelum
    *  ditab (tidak ada fitur yang hilang karena pemindahan). */
   const prodPanels: Record<ProdTabId, ReactNode> = {
-    agen: (
-      <Sec title="Agen Studio" sub="orkestrator: perencana → penjaga → generator → penilai → timesheet">
-        <StudioAgentsPanel keyConfigured={keyConfigured} />
-      </Sec>
-    ),
     editor: (
       <Sec title="Agent Editor" sub="naskah → rencana shot → gambar → timesheet → scene baru">
         <AgentEditorPanel keyConfigured={keyConfigured} imageModel={imageModel} onApplyPlan={applyAgentPlan} />
@@ -443,16 +430,10 @@ export default function StudioPage() {
         <RenderPanel scenePath={scenePath} hasVariant={Boolean(scene?.layers.find((l) => categoryOf(l) === "background")?.variant)} />
       </Sec>
     ),
-    library: (
-      <Sec title="Asset Library" sub="hemat GPT Image — cek dulu, generate belakangan">
-        <LibraryPanel />
-      </Sec>
-    ),
   };
 
   return (
     <div className="wrap">
-      <ToastHost />
       <header>
         <h1>Cel Animator</h1>
         <p>

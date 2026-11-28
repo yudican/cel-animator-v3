@@ -2,7 +2,7 @@
 // Field `category` dan `visible` di layer adalah tambahan baru (opsional,
 // scene lama tetap valid): category mengelompokkan layer di panel studio,
 // visible=false menyembunyikan layer di preview dan render.
-import { classifyPose, heldFrame, type PoseId } from "@/lib/poses";
+import { classifyPose, heldFrame, POSE_LIST, type PoseId } from "@/lib/poses";
 
 export type LayerCategory = "background" | "asset" | "actor";
 
@@ -298,6 +298,53 @@ export const CATEGORY_LABEL: Record<LayerCategory, string> = {
   asset: "Aset",
   actor: "Aktor",
 };
+
+/** Waktu yang dipakai untuk visibilitas layer (show_from/show_to):
+ *  di ekor scene, shot terakhir sering berakhir (show_to) SEBELUM frame
+ *  terakhir timesheet (mis. barbershop: shot5 show_to=30, timesheet
+ *  sampai 31,08 dtk) — tanpa jepit ini semua layer hilang dan layar
+ *  jadi HITAM di ~1 detik terakhir. Dijepit ke setengah frame sebelum
+ *  ujung shot terakhir, supaya frame terakhir tetap menampilkan shot
+ *  terakhir (aktor diam, mulut tertutup) — bukan hitam. */
+export function visibleTime(scene: Scene, t: number): number {
+  let maxTo = 0;
+  for (const l of scene.layers) {
+    if (typeof l.show_to === "number" && l.show_to > maxTo) maxTo = l.show_to;
+  }
+  if (maxTo <= 0) return t;
+  return Math.min(t, maxTo - 1 / (2 * scene.fps));
+}
+
+/** Peta pose -> cel sumber per tokoh (dipakai applyAgentPlan di studio
+ *  dan sceneFromAgentJob di endpoint /api/agent/apply — satu sumber,
+ *  bukan dua salinan logika): tiap pose tokoh memakai file + anchor
+ *  wajah dari layer shot yang dialognya pertama kali menunjukkan pose
+ *  itu; pose yang belum muncul memakai layer pertama (key). */
+export function buildPosesMap(
+  layers: SceneLayer[],
+  dialogue: DialogueSegment[],
+): Record<string, Partial<Record<PoseId, string>>> {
+  const posesMap: Record<string, Partial<Record<PoseId, string>>> = {};
+  for (const l of layers) {
+    if (categoryOf(l) !== "actor" || !l.speaker) continue;
+    const sp = l.speaker.toLowerCase();
+    posesMap[sp] ??= {};
+    posesMap[sp].key ??= l.id;
+    const from = l.show_from ?? 0;
+    const to = l.show_to ?? Number.POSITIVE_INFINITY;
+    for (const d of dialogue) {
+      if (d.speaker.toLowerCase() !== sp || d.start < from || d.start >= to) continue;
+      const p = d.pose ?? classifyPose(d.text);
+      posesMap[sp][p] ??= l.id;
+    }
+  }
+  for (const sp of Object.keys(posesMap)) {
+    const keyLayer = posesMap[sp].key;
+    if (!keyLayer) continue;
+    for (const p of POSE_LIST) posesMap[sp][p] ??= keyLayer;
+  }
+  return posesMap;
+}
 
 /** Template scene kosong (tanpa audio/timesheet; durasi 0). */
 export function blankScene(name: string): Scene {

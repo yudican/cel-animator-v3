@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import TopNav from "@/components/TopNav";
+import { ToastHost } from "@/components/ui";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -17,7 +19,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=JetBrains+Mono:wght@500&display=swap"
         />
       </head>
-      <body>{children}</body>
+      <body>
+        <TopNav />
+        <ToastHost />
+        {children}
+      </body>
     </html>
   );
 }

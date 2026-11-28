@@ -66,6 +66,11 @@ export default function TransportBar({ scene, frame, onFrameChange, showSubtitle
       return;
     }
     setMode("silent");
+    // Sudah di frame terakhir: putar ulang dari awal (kalau tidak,
+    // Putar langsung berhenti lagi di frame terakhir).
+    if (frameRef.current >= scene.frames - 1) {
+      onFrameChange(0);
+    }
     timerRef.current = setInterval(() => {
       const next = frameRef.current + 1;
       if (next >= scene.frames) {

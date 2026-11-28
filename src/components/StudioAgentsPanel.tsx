@@ -5,6 +5,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useRouter } from "next/navigation";
 import type { AgentJob, PoseJobItem, StepStatus } from "@/lib/agents/types";
 import { POSE_LABELS } from "@/lib/poses";
 import { notify } from "@/components/ui";
@@ -86,6 +87,7 @@ function Collapse({ title, defaultOpen, children }: { title: ReactNode; defaultO
 }
 
 export default function StudioAgentsPanel({ keyConfigured }: { keyConfigured: boolean | null }) {
+  const router = useRouter();
   const [title, setTitle] = useState("");
   const [prompt, setPrompt] = useState("");
   const [script, setScript] = useState("");
@@ -93,6 +95,7 @@ export default function StudioAgentsPanel({ keyConfigured }: { keyConfigured: bo
   const [jobId, setJobId] = useState<string | null>(null);
   const [job, setJob] = useState<AgentJob | null>(null);
   const [busy, setBusy] = useState(false);
+  const [opening, setOpening] = useState(false);
   const [showAllQueue, setShowAllQueue] = useState(false);
   const timer = useRef<number | null>(null);
 
@@ -149,6 +152,28 @@ export default function StudioAgentsPanel({ keyConfigured }: { keyConfigured: bo
   const needsMissing = job ? job.needs.filter((n) => n.status === "missing") : [];
   const needsReuse = job ? job.needs.filter((n) => n.status === "reuse") : [];
   const visibleQueue = job ? (showAllQueue ? job.queue : job.queue.slice(0, 5)) : [];
+
+  /** "Buka di Studio": terapkan hasil job ke scene baru (POST
+   *  /api/agent/apply — duplikasi panggung barbershop + dialogue +
+   *  subtitle + timesheet hasil agen), lalu navigasi ke studio dengan
+   *  scene itu terbuka. */
+  const openInStudio = async () => {
+    if (!jobId || !job || job.status !== "done" || !job.timesheet) return;
+    setOpening(true);
+    try {
+      const res = await fetch("/api/agent/apply", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ job_id: jobId }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error ?? `Gagal membuka di Studio (HTTP ${res.status})`);
+      router.push(`/?scene=${encodeURIComponent(data.name as string)}`);
+    } catch (e) {
+      notify(e instanceof Error ? e.message : "Gagal membuka di Studio", "err");
+      setOpening(false);
+    }
+  };
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
@@ -304,6 +329,11 @@ export default function StudioAgentsPanel({ keyConfigured }: { keyConfigured: bo
                 : " — Timesheet belum terbentuk."}
             </p>
             {jobId ? <p className="note">Job: {jobId}</p> : null}
+            {job.status === "done" && job.timesheet ? (
+              <button type="button" className="btn primary" disabled={opening} onClick={openInStudio} style={{ marginTop: 8 }}>
+                {opening ? "Membuka Studio…" : "Buka di Studio"}
+              </button>
+            ) : null}
           </div>
         </>
       )}
