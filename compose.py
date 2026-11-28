@@ -60,43 +60,68 @@ class Composer:
         ts = sc["timesheet"][i]
         frame = Image.new("RGBA", (W, H), (0, 0, 0, 255))
 
-        # --- background (full-bleed, z=0) ---
-        bg_layer = next(l for l in sc["layers"] if l["id"] == "bg")
-        bg_file = bg_layer["file"]
-        if self.variant and bg_layer.get("variant"):
-            bg_file = bg_layer["variant"]
-        bg = self.img(bg_file).resize((W, H), Image.LANCZOS)
-        frame.alpha_composite(bg)
+        # Layer terlihat saja, urut z. Kategori dari field `category`
+        # (scene baru) atau fallback id lama ("bg"/"sari").
+        layers = [l for l in sc["layers"] if l.get("visible", True)]
+        layers.sort(key=lambda l: l.get("z", 0))
 
-        # --- karakter (z=1), scale by-height, posisi dari scene.json ---
-        ch = next(l for l in sc["layers"] if l["id"] == "sari")
-        char_img = self.img(ch["file"])  # sudah crop ke bbox orang
-        scale = ch["h"] / char_img.height
-        cw, chh = int(char_img.width * scale), int(char_img.height * scale)
-        cx = ch["x"] + (ch["w"] - cw) // 2
-        cy = int(ch["y"] + ts["breath_y"])
-        char_r = char_img.resize((cw, chh), Image.LANCZOS)
-        frame.alpha_composite(char_r, (cx, cy))
+        def is_bg(l):
+            return l.get("category") == "background" or l["id"] == "bg"
 
-        # --- part mulut/mata: koordinat anchor kanvas asli -> lokal crop -> layar ---
-        anchors = sc["anchors"]
-        ox, oy = anchors["crop_box"][0], anchors["crop_box"][1]
+        def is_actor(l):
+            return l.get("category") == "actor" or l["id"] == "sari"
 
-        def place_part(part_rel, box):
-            part = self.img(part_rel)
-            pw, ph = int(part.width * scale), int(part.height * scale)
-            px = cx + int((box[0] - ox) * scale)
-            py = cy + int((box[1] - oy) * scale)
-            frame.alpha_composite(part.resize((pw, ph), Image.LANCZOS),
-                                  (px, py))
+        bg_layer = next((l for l in layers if is_bg(l)), layers[0] if layers else None)
+        actor = next((l for l in layers if is_actor(l)),
+                     next((l for l in layers if l is not bg_layer), None))
+        anchors = sc.get("anchors") or {}
+        mouth_parts = sc.get("mouth_parts") or {}
+        eye_parts = sc.get("eye_parts") or {}
+        scale = 1.0
+        cx = cy = 0
 
-        mouth_state = str(ts["mouth"])
-        mouth_file = sc["mouth_parts"].get(mouth_state)
-        if mouth_file:
-            place_part(mouth_file, anchors["mouth"]["box"])
-        if ts["eyes_closed"]:
-            place_part(sc["eye_parts"]["closed_L"], anchors["eye_L"]["box"])
-            place_part(sc["eye_parts"]["closed_R"], anchors["eye_R"]["box"])
+        for l in layers:
+            if l is bg_layer:
+                # background full-bleed (abaikan x/y/w/h layer)
+                bg_file = l["file"]
+                if self.variant and l.get("variant"):
+                    bg_file = l["variant"]
+                bg = self.img(bg_file).resize((W, H), Image.LANCZOS)
+                frame.alpha_composite(bg)
+            elif l is actor:
+                # karakter: fit by-height, posisi dari scene.json
+                char_img = self.img(l["file"])  # sudah crop ke bbox orang
+                scale = l["h"] / char_img.height
+                cw, chh = int(char_img.width * scale), int(char_img.height * scale)
+                cx = l["x"] + (l["w"] - cw) // 2
+                cy = int(l["y"] + ts["breath_y"])
+                char_r = char_img.resize((cw, chh), Image.LANCZOS)
+                frame.alpha_composite(char_r, (cx, cy))
+            else:
+                # aset/prop: gambar di rect-nya apa adanya
+                im = self.img(l["file"])
+                frame.alpha_composite(
+                    im.resize((int(l["w"]), int(l["h"])), Image.LANCZOS),
+                    (int(l["x"]), int(l["y"])))
+
+        # --- part mulut/mata: hanya bila scene punya anchors + parts ---
+        if actor is not None and anchors.get("crop_box"):
+            ox, oy = anchors["crop_box"][0], anchors["crop_box"][1]
+
+            def place_part(part_rel, box):
+                part = self.img(part_rel)
+                pw, ph = int(part.width * scale), int(part.height * scale)
+                px = cx + int((box[0] - ox) * scale)
+                py = cy + int((box[1] - oy) * scale)
+                frame.alpha_composite(part.resize((pw, ph), Image.LANCZOS),
+                                      (px, py))
+
+            mouth_file = mouth_parts.get(str(ts["mouth"]))
+            if mouth_file:
+                place_part(mouth_file, anchors["mouth"]["box"])
+            if ts["eyes_closed"] and eye_parts.get("closed_L") and eye_parts.get("closed_R"):
+                place_part(eye_parts["closed_L"], anchors["eye_L"]["box"])
+                place_part(eye_parts["closed_R"], anchors["eye_R"]["box"])
 
         # --- kamera: zoom + pan (crop lalu resize kembali) ---
         cam = ts["cam"]

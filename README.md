@@ -13,11 +13,11 @@ layer, ffmpeg merangkai jadi video.
 ## Cara kerja
 
 ```
-aset AI (gambar) ──► prep_assets.py ──► make_timesheet.py ──► compose.py ──► mp4
-  bg, tokoh, part        potong tokoh      lip-sync dari        render frame
-  mulut/mata,            (rembg), crop     amplitudo audio      demi frame (PIL)
-  varian bg              part, anchor      + kedip + kamera     + ffmpeg
-                         mulut/mata        + napas + subtitle
+aset AI (gambar) ──► prep ──► timesheet ──► compose.py ──► mp4
+  bg, tokoh, part     rembg      lip-sync dari     render frame
+  mulut/mata,         potong      amplitudo audio   demi frame (PIL)
+  varian bg           tokoh       + kedip + kamera  + ffmpeg
+                      transparan  + napas + subtitle
 ```
 
 1. **Aset (AI yang buat + AI yang menentukan posisi).** Untuk satu scene,
@@ -36,27 +36,93 @@ aset AI (gambar) ──► prep_assets.py ──► make_timesheet.py ──► 
    memasang part mulut/mata di anchor, menerapkan kamera + napas, menggambar
    subtitle, lalu ffmpeg menggabung jadi mp4 1920x1080 + audio.
    Frame yang sudah valid di-skip — bisa jalan via nohup / resume.
-4. **Editor (`editor.html`).** Buka dari folder proyek ini. Preview scene
-   di canvas, scrub timeline (lihat lip-sync + kedip per frame), klik layer
-   untuk memilih, **drag untuk menggeser**, handle pojok kanan-bawah untuk
-   resize (tahan Shift = proporsional), edit angka x/y/w/h/z di panel,
-   naik/turun z-order, hapus layer, lalu **ekspor scene.json**.
+4. **Studio (Next.js + Ant Design, `src/`).** Pengganti `editor.html`
+   lama: stage canvas 16:9 (klik layer, drag geser, resize handle,
+   scrub timeline + strip warna bentuk mulut), daftar layer
+   Background / Aset / Aktor, panel properti, Generator OpenAI,
+   Naskah → Timesheet, Audio + lip-sync, dan Render.
+
+## Studio (Next.js)
+
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm run build && npm run start   # produksi, PORT env (default 3000)
+```
+
+Halaman utama `/` adalah studio; `/health` mengembalikan `{"status":"ok"}`.
+
+### Halaman / panel
+
+- **Layer** — daftar layer dikelompokkan Background / Aset / Aktor:
+  tampil/sembunyi, naik/turun z, hapus, tambah dari `assets/prepared/`.
+  Drag di canvas untuk geser, handle pojok kanan-bawah untuk resize
+  (tahan Shift = proporsional), edit angka x/y/w/h/z di panel properti.
+- **Generate** — prompt → gambar lewat OpenAI `gpt-image-1`:
+  Background (1536×1024, tanpa orang), Aktor (1024×1536, full-body,
+  latar polos — lalu dipotong transparan otomatis via rembg),
+  Aset (1024×1024). Hasil masuk `assets/` dan bisa langsung jadi layer.
+- **Naskah** — tempel naskah (`NARATOR: ...` / `NAMA: ...`), gpt-4.1
+  menulis timesheet JSON (mouth/eyes/cam/breath/subtitles) mengikuti
+  format scene.json yang ada. Terapkan → simpan.
+- **Audio** — upload audio + segmen dialog (speaker/start/end) →
+  `lipsync.py` menghitung timesheet dari amplitudo (logika yang sama
+  dengan `make_timesheet.py`). TTS tetap Gemini — tidak ada TTS baru.
+- **Render** — jalankan `compose.py` di background (1 job dalam satu
+  waktu), polling status + log, unduh mp4 hasil.
+
+### API routes
+
+- `GET /api/scenes`, `POST /api/scenes` (buat/duplikasi),
+  `GET/PUT/DELETE /api/scenes/[name]` — scene di `demo/scene.json`
+  dan `scenes/<slug>/scene.json`.
+- `GET /api/assets` — daftar `assets/prepared/` + `assets/`.
+- `GET /api/files/<path>` — file `assets/`, `demo/`, `renders/`,
+  `scenes/` (proteksi traversal).
+- `POST /api/generate/image` — `{kind, prompt}` → gpt-image-1.
+- `POST /api/generate/timesheet` — `{script}` → gpt-4.1.
+- `POST /api/prep` — `{src}` → potong tokoh transparan (rembg).
+- `POST /api/lipsync` — form-data audio + dialogue → timesheet.
+- `GET/POST /api/render`, `GET /api/render/[id]` — job render.
+
+### OpenAI API key (WAJIB untuk Generator)
+
+Key **tidak ada di repo dan tidak boleh di-hardcode**. App membaca
+`OPENAI_API_KEY` dari env (process.env). Bila kosong, panel Generator
+menampilkan peringatan yang jelas.
+
+**Di deployment Semapod:** panel Semapod → deployment `cel-animator-v3`
+→ tab ENV → tambah `OPENAI_API_KEY` = key OpenAI kamu → restart
+deployment. Key tidak pernah tampil di halaman mana pun, tidak pernah
+ditulis ke file/log.
 
 ## Struktur folder
 
 ```
 cel-animator-v3/
+  src/                     Next.js App Router + Ant Design
+    app/                   halaman studio + /health + /api/*
+    components/            StageCanvas, LayerPanel, PropertiesPanel,
+                           GeneratorPanel, ScriptPanel, AudioPanel,
+                           RenderPanel
+    lib/                   scene.ts (tipe + validasi), fsx.ts,
+                           openai.ts, jobs.ts
+  compose.py               render frame (PIL) + ffmpeg
+  prep_assets.py           prep aset demo (rembg + part + anchor)
+  prep_one.py              potong SATU tokoh (dipakai /api/prep)
+  make_timesheet.py        timesheet demo dari 2 file suara
+  lipsync.py               timesheet dari 1 audio + dialog
   assets/                  gambar mentah hasil AI (bg, tokoh, varian)
   assets/prepared/         bg 1920x1080, tokoh PNG transparan (crop bbox),
                            part mulut/mata, anchors.json, contact_parts.png
   demo/                    narasi.mp3, dialog.mp3, audio_full.mp3,
                            scene.json, demo.mp4, demo_malam.mp4
+  scenes/                  scene buatan user (scene.json + audio)
+  renders/                 hasil render (mp4 + frame + jobs.json)
   frames/  frames_variant/ frame JPG hasil render (skip jika sudah valid)
-  prep_assets.py  make_timesheet.py  compose.py  editor.html
-  .venv/                   venv Python (rembg, PIL, numpy)
 ```
 
-## Cara pakai
+## Cara pakai (pipeline Python, tetap jalan)
 
 ```bash
 cd ~/workspace/cel-animator-v3
@@ -72,20 +138,23 @@ OMP_NUM_THREADS=2 nohup .venv/bin/python3 compose.py \
 
 ## Cara tambah scene baru
 
-1. Generate aset scene baru (bg, tokoh, part mulut/mata) ke `assets/`.
-2. Jalankan `prep_assets.py` (sesuaikan nama file di script bila perlu).
-3. Buat suara dialog dengan Gemini TTS, lalu buat `scene.json` baru —
-   paling mudah: duplikasi `demo/scene.json`, ganti `layers`, `anchors`,
-   `dialogue`, `subtitles`, dan jalankan ulang `make_timesheet.py`
-   (atau tulis timesheet sendiri mengikuti format di bawah).
-4. Render dengan `compose.py --scene <scene-baru>.json`.
+1. Generate aset scene baru (bg, tokoh, part mulut/mata) — bisa dari
+   panel Generate di studio, atau taruh gambar AI di `assets/`.
+2. Untuk tokoh baru: panel Generate → "Potong transparan & jadikan
+   layer" (rembg di server). Catatan: aktor baru tampil **tanpa part
+   mulut/mata** — lip-sync butuh anchor wajah, dan baru scene demo
+   yang punya anchor + part. Napas + kamera tetap jalan.
+3. Buat timesheet: panel Naskah (gpt-4.1) atau panel Audio (upload
+   audio + dialog → lip-sync amplitudo).
+4. Render dari panel Render — atau CLI:
+   `python3 compose.py --scene scenes/<slug>/scene.json ...`.
 
 ## Cara re-render varian (bukti keunggulan konsep)
 
 Timesheet yang sama, aset diganti — tanpa membuat ulang video:
 
 ```bash
-.venv/bin/python3 compose.py --scene demo/scene.json \
+python3 compose.py --scene demo/scene.json \
   --frames frames_variant --out demo/demo_malam.mp4 \
   --audio demo/audio_full.mp3 --variant malam
 ```
@@ -103,10 +172,10 @@ persis, hanya latar yang berubah.
   "duration": 13.54, "frames": 325, "audio": "audio_full.mp3",
   "layers": [
     {"id": "bg", "file": "assets/prepared/bg-warung-siang.png",
-     "x": 0, "y": 0, "w": 1920, "h": 1080, "z": 0,
+     "x": 0, "y": 0, "w": 1920, "h": 1080, "z": 0, "category": "background",
      "variant": "assets/prepared/bg-warung-malam.png"},
     {"id": "sari", "file": "assets/prepared/char-sari.png",
-     "x": 1120, "y": 180, "w": 660, "h": 900, "z": 1}
+     "x": 1120, "y": 180, "w": 660, "h": 900, "z": 1, "category": "actor"}
   ],
   "anchors": {"crop_box": [446, 29, 1468, 1280],
               "mouth": {"box": [...], "center": {"x": 964, "y": 502}}, ...},
@@ -121,6 +190,9 @@ persis, hanya latar yang berubah.
 }
 ```
 
+Field `category` ("background" | "asset" | "actor") dan `visible`
+di layer adalah tambahan baru (opsional — scene lama tetap valid,
+fallback dari id: `bg` → background, `sari` → actor).
 Koordinat anchor dalam kanvas asli tokoh (1920x1280); `crop_box` adalah
 posisi crop tokoh di kanvas itu. Composer menghitung posisi part dari
 anchor + crop + scale otomatis.
@@ -149,6 +221,10 @@ anchor + crop + scale otomatis.
   panjang (menit) butuh waktu proporsional.
 - **Suara Gemini TTS** (Rasalgethi) — satu suara untuk narator + tokoh di
   demo ini; untuk multi-tokoh, generate per tokoh dengan voice berbeda.
+- **Scene + render buatan user tersimpan di disk container** (`scenes/`,
+  `renders/`). Redeploy tanpa volume akan menghapusnya — scene demo
+  aman karena ada di repo. Backup scene penting dengan mengunduh
+  scene.json-nya (atau commit ke repo).
 
 ## Demo yang sudah jadi (terverifikasi)
 
@@ -157,29 +233,33 @@ anchor + crop + scale otomatis.
   pelan + subtitle. Dicek visual frame 1/7/12 dtk.
 - `demo/demo_malam.mp4` — varian re-render timesheet sama, latar malam.
 
-## Deploy (Semapod) — server web
+## Deploy (Semapod) — Next.js + Python
 
-`server.py` (Python stdlib saja) menyajikan editor + aset + demo dan
-endpoint render. Jalan sebagai deployment Semapod di
-**https://studiov3.klipnode.id** (domain dipasang di deployment;
-DNS klipnode.id diatur manual yudi di Cloudflare — A record ke IP node
-tempat deployment jalan, lihat `semapod_get_deployment`).
+Dockerfile multi-stage: build Next.js (Node 20) → runtime berisi Node 20
++ Python 3.12 + ffmpeg + pillow/numpy/rembg. `CMD ["node", "server.js"]`
+(Next.js standalone), PORT 8080, health check `/health`.
+
+Deployment Semapod `cel-animator-v3` di node-02 (server publik pribadi):
+**https://studiov3.klipnode.id** — domain dipasang di deployment;
+DNS klipnode.id diatur manual di Cloudflare (CNAME ke tunnel node-02).
 
 ```bash
-python3 server.py          # PORT env, default 8080
+# Lokal:
+npm install && npm run build && PORT=8080 npm run start
 ```
 
-- `GET /` → redirect ke `/editor.html`
-- `GET /health` → `{"status": "ok"}` (health check Semapod)
-- `GET /assets/...`, `/demo/...`, `/renders/...` → file statis
+- `GET /` → studio; `GET /health` → `{"status": "ok"}`
+- `GET /api/files/assets/...`, `/demo/...`, `/renders/...`,
+  `/scenes/...` → file statis
 - `POST /api/render` `{"scene": "demo/scene.json", "variant": null|"malam"}`
-  → `202 {"job_id", "status": "running"}`; render jalan di background
-  (1 job dalam satu waktu).
+  → `202 {"job_id", "status": "running", "output": "/renders/<id>.mp4"}`;
+  render jalan di background (1 job dalam satu waktu).
 - `GET /api/render/<job_id>` → status + log + `/renders/<job>.mp4`
   bila selesai. `GET /api/render` → daftar job.
 
-Runtime butuh **ffmpeg + pillow + numpy** (lihat `Dockerfile`).
-**rembg TIDAK perlu di image runtime** — pemotongan aset sudah selesai
-di `prep_assets.py` saat build aset; container hanya me-render scene
-yang sudah ada. Scene baru (aset + timesheet baru) dibuat di lokal,
-lalu push ke repo — auto-deploy branch `main` akan men-deploy ulang.
+Runtime butuh **ffmpeg + pillow + numpy + rembg** (lihat `Dockerfile`).
+**rembg TIDAK perlu saat build aset demo** — pemotongan aset demo sudah
+selesai di `prep_assets.py` saat build aset; container hanya me-render
+scene yang sudah ada + memotong tokoh baru dari panel Generate.
+Scene baru (aset + timesheet baru) dibuat di studio, lalu push ke repo
+bila ingin permanen — auto-deploy branch `main` akan men-deploy ulang.
