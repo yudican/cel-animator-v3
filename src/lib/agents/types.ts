@@ -78,6 +78,10 @@ export interface AgentJobSummary {
 export interface AgentJob {
   job_id: string;
   status: "running" | "done" | "failed";
+  /** Judul episode/scene baru yang dibuat (label job saja — tidak menimpa scene yang sudah ada). */
+  title: string;
+  /** Arahan tambahan pengguna untuk agen (diteruskan ke Perencana + Penjaga Karakter). */
+  prompt: string;
   script: string;
   dry_run: boolean;
   created_at: string;
@@ -99,11 +103,13 @@ export const AGENT_LABELS: Record<AgentId, string> = {
   timesheet: "Timesheet",
 };
 
-export function newAgentJob(job_id: string, script: string, dry_run: boolean): AgentJob {
+export function newAgentJob(job_id: string, script: string, dry_run: boolean, title = "", prompt = ""): AgentJob {
   const agents: AgentId[] = ["perencana", "penjaga", "generator", "penilai", "timesheet"];
   return {
     job_id,
     status: "running",
+    title,
+    prompt,
     script,
     dry_run,
     created_at: new Date().toISOString(),

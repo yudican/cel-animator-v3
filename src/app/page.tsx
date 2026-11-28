@@ -8,7 +8,9 @@
 // Fitur produksi v3 tetap ada, sebagai panel .sec di bawah layar utama:
 // Agent Editor (naskah -> rencana shot -> generate -> timesheet -> scene
 // baru), Generate, Naskah, Audio, Render, dan Asset Library.
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+// Panel produksi tampil sebagai TAB (satu panel dalam satu waktu) supaya
+// halaman tidak memanjang ke bawah — tab default: Agen Studio.
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import StageCanvas from "@/components/StageCanvas";
 import TransportBar from "@/components/TransportBar";
 import SheetBar from "@/components/SheetBar";
@@ -54,6 +56,22 @@ function slugify(name: string): string {
   return slug || `agent-${Date.now().toString(36)}`;
 }
 
+/** Tab panel produksi (satu tampil dalam satu waktu). Tab default "agen"
+ *  selalu ter-render di HTML awal; tab lain dirender saat pertama kali
+ *  dibuka, lalu tetap terpasang (display:none saat tidak aktif) supaya
+ *  isian panelnya tidak hilang. */
+const PROD_TABS = [
+  { id: "agen", label: "Agen Studio" },
+  { id: "editor", label: "Agent Editor" },
+  { id: "generate", label: "Generate" },
+  { id: "naskah", label: "Naskah" },
+  { id: "audio", label: "Audio" },
+  { id: "render", label: "Render" },
+  { id: "library", label: "Library" },
+] as const;
+
+type ProdTabId = (typeof PROD_TABS)[number]["id"];
+
 export default function StudioPage() {
   const [scenes, setScenes] = useState<SceneEntry[]>([]);
   const [sceneKey, setSceneKey] = useState<string>("demo");
@@ -68,7 +86,14 @@ export default function StudioPage() {
   const [explode, setExplode] = useState(0);
   const [rotate, setRotate] = useState(0);
   const [showSubtitle, setShowSubtitle] = useState(true);
+  const [prodTab, setProdTab] = useState<ProdTabId>("agen");
+  const [visitedTabs, setVisitedTabs] = useState<ProdTabId[]>(["agen"]);
   const initialRef = useRef<Scene | null>(null);
+
+  const selectTab = (id: ProdTabId) => {
+    setProdTab(id);
+    setVisitedTabs((cur) => (cur.includes(id) ? cur : [...cur, id]));
+  };
 
   const loadScenes = useCallback(async () => {
     const res = await fetch("/api/scenes");
@@ -371,6 +396,60 @@ export default function StudioPage() {
   );
   const selectedLayer = scene?.layers.find((l) => l.id === selectedId) ?? null;
 
+  /** Isi tiap tab produksi — props/callback sama persis seperti sebelum
+   *  ditab (tidak ada fitur yang hilang karena pemindahan). */
+  const prodPanels: Record<ProdTabId, ReactNode> = {
+    agen: (
+      <Sec title="Agen Studio" sub="orkestrator: perencana → penjaga → generator → penilai → timesheet">
+        <StudioAgentsPanel keyConfigured={keyConfigured} />
+      </Sec>
+    ),
+    editor: (
+      <Sec title="Agent Editor" sub="naskah → rencana shot → gambar → timesheet → scene baru">
+        <AgentEditorPanel keyConfigured={keyConfigured} imageModel={imageModel} onApplyPlan={applyAgentPlan} />
+      </Sec>
+    ),
+    generate: (
+      <Sec title="Generate" sub="gambar + unggah aset sendiri">
+        <GeneratorPanel
+          keyConfigured={keyConfigured}
+          imageModel={imageModel}
+          onUseAsLayer={addLayer}
+          onPrepAndUseAsLayer={prepAndAddActor}
+          onAssetsChanged={loadAssets}
+        />
+      </Sec>
+    ),
+    naskah: (
+      <Sec title="Naskah → Timesheet" sub="manual">
+        <ScriptPanel keyConfigured={keyConfigured} onApply={applyTimesheet} />
+      </Sec>
+    ),
+    audio: (
+      <Sec title="Audio & Lip-sync" sub="dari amplitudo audio">
+        {scene && (
+          <AudioPanel
+            key={scenePath}
+            scenePath={scenePath}
+            initialDialogue={scene.dialogue}
+            currentAudio={scene.audio}
+            onApply={applyLipsync}
+          />
+        )}
+      </Sec>
+    ),
+    render: (
+      <Sec title="Render" sub="ffmpeg → mp4">
+        <RenderPanel scenePath={scenePath} hasVariant={Boolean(scene?.layers.find((l) => categoryOf(l) === "background")?.variant)} />
+      </Sec>
+    ),
+    library: (
+      <Sec title="Asset Library" sub="hemat GPT Image — cek dulu, generate belakangan">
+        <LibraryPanel />
+      </Sec>
+    ),
+  };
+
   return (
     <div className="wrap">
       <ToastHost />
@@ -477,45 +556,32 @@ export default function StudioPage() {
         )}
       </aside>
 
-      {/* Produksi — panel tambahan di bawah layar utama (bukan bagian artefak). */}
+      {/* Produksi — satu tab tampil dalam satu waktu (bukan tumpukan). */}
       <section style={{ gridColumn: "1 / -1", display: "flex", flexDirection: "column", gap: 10 }} aria-label="Produksi">
-        <Sec title="Agen Studio" sub="orkestrator: perencana → penjaga → generator → penilai → timesheet">
-          <StudioAgentsPanel keyConfigured={keyConfigured} />
-        </Sec>
-        <Sec title="Agent Editor" sub="naskah → rencana shot → gambar → timesheet → scene baru">
-          <AgentEditorPanel keyConfigured={keyConfigured} imageModel={imageModel} onApplyPlan={applyAgentPlan} />
-        </Sec>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))", gap: 10, alignItems: "start" }}>
-          <Sec title="Generate" sub="gambar + unggah aset sendiri">
-            <GeneratorPanel
-              keyConfigured={keyConfigured}
-              imageModel={imageModel}
-              onUseAsLayer={addLayer}
-              onPrepAndUseAsLayer={prepAndAddActor}
-              onAssetsChanged={loadAssets}
-            />
-          </Sec>
-          <Sec title="Naskah → Timesheet" sub="manual">
-            <ScriptPanel keyConfigured={keyConfigured} onApply={applyTimesheet} />
-          </Sec>
-          <Sec title="Audio & Lip-sync" sub="dari amplitudo audio">
-            {scene && (
-              <AudioPanel
-                key={scenePath}
-                scenePath={scenePath}
-                initialDialogue={scene.dialogue}
-                currentAudio={scene.audio}
-                onApply={applyLipsync}
-              />
-            )}
-          </Sec>
-          <Sec title="Render" sub="ffmpeg → mp4">
-            <RenderPanel scenePath={scenePath} hasVariant={Boolean(scene?.layers.find((l) => categoryOf(l) === "background")?.variant)} />
-          </Sec>
-          <Sec title="Asset Library" sub="hemat GPT Image — cek dulu, generate belakangan">
-            <LibraryPanel />
-          </Sec>
+        <div className="tabs" role="tablist" aria-label="Panel produksi">
+          {PROD_TABS.map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              role="tab"
+              aria-selected={prodTab === t.id}
+              aria-pressed={prodTab === t.id}
+              className="btn"
+              onClick={() => selectTab(t.id)}
+            >
+              {t.label}
+            </button>
+          ))}
         </div>
+        {PROD_TABS.map((t) => {
+          const active = prodTab === t.id;
+          if (!active && !visitedTabs.includes(t.id)) return null;
+          return (
+            <div key={t.id} role="tabpanel" style={{ display: active ? undefined : "none" }}>
+              {prodPanels[t.id]}
+            </div>
+          );
+        })}
       </section>
 
       <p className="foot">

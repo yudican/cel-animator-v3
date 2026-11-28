@@ -138,12 +138,17 @@ Kembalikan SATU objek JSON saja, tanpa penjelasan: {"pose": "<salah satu di atas
 /** Penengah LLM untuk kalimat yang klasifikasi aturannya tidak yakin
  *  (jatuh ke pose default "key"). Mengembalikan pose dari gpt-4.1, atau
  *  "key" bila jawaban tidak valid. Dipakai Agen Perencana Pose. */
-export async function classifyPoseLLM(text: string): Promise<PoseId> {
+export async function classifyPoseLLM(text: string, instruction?: string): Promise<PoseId> {
   const data = (await openaiFetch("/chat/completions", {
     model: "gpt-4.1",
     messages: [
       { role: "system", content: POSE_LLM_SYSTEM },
-      { role: "user", content: `Kalimat: ${text.trim()}` },
+      {
+        role: "user",
+        content:
+          `Kalimat: ${text.trim()}` +
+          (instruction?.trim() ? `\nArahan tambahan dari pengguna (ikuti bila relevan dengan pose): ${instruction.trim()}` : ""),
+      },
     ],
     response_format: { type: "json_object" },
   })) as { choices?: { message?: { content?: string } }[] };

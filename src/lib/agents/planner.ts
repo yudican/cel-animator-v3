@@ -67,10 +67,13 @@ export function poseLibraryStatus(
 }
 
 /** Rencanakan pose tiap segmen dialog. `allowLLM` = true hanya bila
- *  bukan dry-run dan key tersedia (diputuskan orkestrator). */
+ *  bukan dry-run dan key tersedia (diputuskan orkestrator). `extraPrompt`
+ *  = arahan tambahan pengguna: bila LLM dipakai, disertakan dalam
+ *  pesannya; bila hanya aturan, dicatat di detail langkah orkestrator. */
 export async function planPoses(
   dialogue: DialogueSegment[],
   allowLLM: boolean,
+  extraPrompt?: string,
 ): Promise<{ dialogue: DialogueSegment[]; needs: PoseNeed[] }> {
   const needs: PoseNeed[] = [];
   const planned: DialogueSegment[] = [];
@@ -85,7 +88,7 @@ export async function planPoses(
     let method: PoseNeed["method"] = detailed.confident ? "aturan" : "aturan-default";
     if (!detailed.confident && allowLLM) {
       try {
-        pose = await classifyPoseLLM(d.text);
+        pose = await classifyPoseLLM(d.text, extraPrompt);
         method = pose === "key" ? "aturan-default" : "llm";
       } catch {
         method = "aturan-default";

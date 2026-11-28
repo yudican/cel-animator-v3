@@ -79,8 +79,8 @@ function setStep(job: AgentJob, agent: AgentId, status: StepStatus, detail: stri
 }
 
 /** Buat job baru dan jalankan pipeline di latar belakang. */
-export function startAgentRun(script: string, dryRun: boolean): AgentJob {
-  const job = newAgentJob(randomUUID(), script, dryRun);
+export function startAgentRun(script: string, dryRun: boolean, title = "", prompt = ""): AgentJob {
+  const job = newAgentJob(randomUUID(), script, dryRun, title, prompt);
   jobs.set(job.job_id, job);
   persistJobs();
   void runAgentPipeline(job.job_id).catch((e) => {
@@ -106,7 +106,7 @@ async function runAgentPipeline(jobId: string): Promise<void> {
     setStep(job, "perencana", "running", "Memecah naskah dan menentukan pose tiap kalimat…");
     const dialogue = parseScript(job.script);
     if (dialogue.length === 0) throw new Error("naskah tidak menghasilkan segmen dialog (format 'NAMA: kalimat')");
-    const planned = await planPoses(dialogue, allowLLM);
+    const planned = await planPoses(dialogue, allowLLM, job.prompt || undefined);
     job.dialogue = planned.dialogue;
     job.needs = planned.needs;
     const characters = charactersOf(planned.dialogue);
@@ -118,7 +118,8 @@ async function runAgentPipeline(jobId: string): Promise<void> {
       "done",
       `${planned.dialogue.length} segmen, ${characters.length} tokoh (${characters.join(", ") || "-"}): ` +
         `${planned.needs.length} kebutuhan pose — ${reuseNeeds} reuse, ${missingNeeds} missing` +
-        (allowLLM ? " (LLM dipakai sebagai penengah kalimat ragu)" : " (klasifikasi aturan saja — LLM dilewati)"),
+        (allowLLM ? " (LLM dipakai sebagai penengah kalimat ragu)" : " (klasifikasi aturan saja — LLM dilewati)") +
+        (job.prompt ? ` Arahan tambahan: “${job.prompt}”` : ""),
     );
 
     // -- 2. Penjaga Karakter -------------------------------------------
@@ -128,7 +129,7 @@ async function runAgentPipeline(jobId: string): Promise<void> {
       const base = characterBase(item.character);
       item.baseFile = base?.file ?? null;
       const stored = item.prompt;
-      item.prompt = buildPosePrompt(item.character, item.pose, stored || undefined);
+      item.prompt = buildPosePrompt(item.character, item.pose, stored || undefined, job.prompt || undefined);
     }
     job.queue = queue;
     job.summary.reuse = queue.filter((q) => q.status === "reuse").length;
@@ -138,7 +139,8 @@ async function runAgentPipeline(jobId: string): Promise<void> {
       "done",
       `${queue.length} pose masih missing di library — prompt disusun sebagai edit dari gambar dasar ` +
         `(mode edit; bila tidak ada gambar dasar, text-to-image). ` +
-        (queue.length === 0 ? "Library cast sudah lengkap." : ""),
+        (queue.length === 0 ? "Library cast sudah lengkap." : "") +
+        (job.prompt ? ` Arahan tambahan diteruskan ke tiap prompt generate: “${job.prompt}”` : ""),
     );
 
     // -- 3. Generator ----------------------------------------------------

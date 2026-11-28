@@ -49,21 +49,24 @@ export function characterBase(character: string): { file: string } | null {
 
 /** Susun prompt generate satu pose. `storedPrompt` = prompt yang sudah
  *  tercatat di library (dipakai apa adanya sebagai isi). Bila tidak ada,
- *  prompt disusun dari deskripsi tokoh + aksi pose + penutup gaya baku. */
+ *  prompt disusun dari deskripsi tokoh + aksi pose + penutup gaya baku.
+ *  `extraInstruction` = arahan tambahan pengguna — ditempel di akhir
+ *  prompt generate, setelah penutup gaya baku. */
 export function buildPosePrompt(
   character: string,
   pose: PoseId,
   storedPrompt?: string,
+  extraInstruction?: string,
 ): string {
   const action = POSE_ACTION[pose];
   const label = POSE_LABELS[pose];
   const body = storedPrompt?.trim()
     ? storedPrompt.trim()
     : `${characterDescription(character)}, ${action}. ${ACTOR_STYLE_SUFFIX}`;
-  return (
+  const base =
     `Edit gambar referensi ini menjadi pose ${label} (tokoh yang sama — wajah, rambut, dan baju TIDAK BOLEH berubah). ` +
-    body
-  );
+    body;
+  return extraInstruction?.trim() ? `${base}\n\nArahan tambahan: ${extraInstruction.trim()}` : base;
 }
 
 /** Penutup gaya baku (dipakai ulang di tempat lain bila perlu). */

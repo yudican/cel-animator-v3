@@ -15,7 +15,7 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
-  let body: { script?: string; dryRun?: boolean };
+  let body: { script?: string; dryRun?: boolean; title?: string; prompt?: string };
   try {
     body = await req.json();
   } catch {
@@ -25,6 +25,9 @@ export async function POST(req: NextRequest) {
   if (script.length < 10) {
     return Response.json({ error: "naskah terlalu pendek (minimal 10 karakter)" }, { status: 400 });
   }
-  const job = startAgentRun(script, body.dryRun === true);
+  // Judul boleh kosong (label job jadi "Tanpa judul"); prompt arahan juga opsional.
+  const title = (body.title ?? "").trim().slice(0, 200);
+  const prompt = (body.prompt ?? "").trim().slice(0, 1000);
+  const job = startAgentRun(script, body.dryRun === true, title, prompt);
   return Response.json({ job_id: job.job_id, status: job.status });
 }
