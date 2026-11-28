@@ -1,0 +1,7 @@
+.venv/
+frames/
+frames_variant/
+renders/
+__pycache__/
+*.log
+*.pyc
