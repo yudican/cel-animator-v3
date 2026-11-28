@@ -2,7 +2,7 @@
 // tidak pernah di-hardcode, tidak pernah ditulis ke file/log, dan tidak
 // pernah dikirim ke browser. Bila env kosong, pemanggil mendapat error
 // yang jelas (UI menampilkan instruksi pengaturan key).
-import { classifyPose, heldFrame, IB_FRAMES, type PoseId } from "@/lib/poses";
+import { classifyPose, heldFrame, IB_FRAMES, isPoseId, type PoseId } from "@/lib/poses";
 import type { DialogueSegment, TimesheetFrame } from "@/lib/scene";
 
 const API_BASE = "https://api.openai.com/v1";
@@ -73,6 +73,10 @@ const STYLE_SUFFIX: Record<GenerateKind, string> = {
     "Gaya anime 2D, satu objek/properti saja di tengah, latar polos satu warna terang, tanpa orang, tanpa teks.",
 };
 
+/** Penutup gaya yang sama dipakai Agen Penjaga Karakter saat menyusun
+ *  prompt pose (supaya prompt generate dan prompt edit tidak melenceng). */
+export const ACTOR_STYLE_SUFFIX = STYLE_SUFFIX.actor;
+
 /** Generate gambar lewat model image yang terkonfigurasi. Mengembalikan PNG sebagai Buffer. */
 export async function generateImage(kind: GenerateKind, prompt: string): Promise<Buffer> {
   const data = (await openaiFetch("/images/generations", {
@@ -84,6 +88,120 @@ export async function generateImage(kind: GenerateKind, prompt: string): Promise
   const b64 = data.data?.[0]?.b64_json;
   if (!b64) throw new OpenAIError(502, "OpenAI tidak mengembalikan gambar");
   return Buffer.from(b64, "base64");
+}
+
+/** Edit gambar dasar (image-to-image) lewat /images/edits — dipakai Agen
+ *  Penjaga Karakter supaya pose baru digambar dari gambar dasar tokoh
+ *  yang sama (wajah/baju tidak berubah), bukan dari nol. `base` = buffer
+ *  PNG gambar dasar. Mengembalikan PNG sebagai Buffer. */
+export async function generateImageEdit(base: Buffer, prompt: string): Promise<Buffer> {
+  const key = process.env.OPENAI_API_KEY;
+  if (!key) {
+    throw new OpenAIError(503, "OPENAI_API_KEY belum diatur di server");
+  }
+  const form = new FormData();
+  form.append("model", imageModelName());
+  form.append("image", new Blob([new Uint8Array(base)], { type: "image/png" }), "base.png");
+  form.append("prompt", prompt.trim());
+  form.append("size", "1024x1536");
+  form.append("n", "1");
+  let res: Response;
+  try {
+    res = await fetch(`${API_BASE}/images/edits`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${key}` },
+      body: form,
+    });
+  } catch (e) {
+    throw new OpenAIError(502, `Tidak bisa menghubungi api.openai.com: ${e instanceof Error ? e.message : e}`);
+  }
+  const text = await res.text();
+  let data: Record<string, unknown> = {};
+  try {
+    data = JSON.parse(text) as Record<string, unknown>;
+  } catch {
+    // respons bukan JSON: pakai teks mentah sebagai pesan
+  }
+  if (!res.ok) {
+    const err = (data.error as Record<string, unknown> | undefined)?.message;
+    throw new OpenAIError(res.status, typeof err === "string" ? err : `OpenAI error HTTP ${res.status}`);
+  }
+  const b64 = (data as { data?: { b64_json?: string }[] }).data?.[0]?.b64_json;
+  if (!b64) throw new OpenAIError(502, "OpenAI tidak mengembalikan gambar");
+  return Buffer.from(b64, "base64");
+}
+
+const POSE_LLM_SYSTEM = `Kamu memilih SATU pose untuk satu kalimat dialog animasi cel gaya anime.
+Pilih dari daftar ini saja: key (dasar/netral), delight (senang), hmm (berpikir), point (menunjuk), turn (berbalik), tsk (tsukkomi/menyanggah kesal), deadpan (datar/pasrah), shock (kaget).
+Kembalikan SATU objek JSON saja, tanpa penjelasan: {"pose": "<salah satu di atas>"}`;
+
+/** Penengah LLM untuk kalimat yang klasifikasi aturannya tidak yakin
+ *  (jatuh ke pose default "key"). Mengembalikan pose dari gpt-4.1, atau
+ *  "key" bila jawaban tidak valid. Dipakai Agen Perencana Pose. */
+export async function classifyPoseLLM(text: string): Promise<PoseId> {
+  const data = (await openaiFetch("/chat/completions", {
+    model: "gpt-4.1",
+    messages: [
+      { role: "system", content: POSE_LLM_SYSTEM },
+      { role: "user", content: `Kalimat: ${text.trim()}` },
+    ],
+    response_format: { type: "json_object" },
+  })) as { choices?: { message?: { content?: string } }[] };
+  const content = data.choices?.[0]?.message?.content ?? "";
+  try {
+    const parsed = JSON.parse(content) as { pose?: unknown };
+    if (isPoseId(parsed.pose)) return parsed.pose;
+  } catch {
+    // jatuh ke default di bawah
+  }
+  return "key";
+}
+
+const REVIEW_SYSTEM = `Kamu penilai (reviewer) gambar cel animasi gaya anime. Diberi GAMBAR DASAR tokoh dan GAMBAR HASIL (pose baru tokoh yang sama).
+Nilai dengan jujur dan kembalikan SATU objek JSON saja, tanpa penjelasan:
+{"pass": true/false, "score": <0-100>, "reason": "<satu kalimat Bahasa Indonesia>"}
+LOLOS bila: tokohnya sama (wajah, rambut, baju, warna), pose sesuai deskripsi, satu tokoh full-body, latar polos terang.
+TIDAK LOLOS bila: wajah/baju berubah jelas, pose salah, ada orang lain, ada teks, atau gambar rusak.
+Score: 80+ lolos, 60-79 ragu (tetap tidak lolos bila ada yang salah fatal), <60 tidak lolos.`;
+
+/** Review visual hasil generate dengan gpt-4.1 (vision): bandingkan
+ *  gambar hasil dengan gambar dasar + deskripsi pose. Dipakai Agen
+ *  Penilai. `candidateB64`/`baseB64` = PNG sebagai base64 (tanpa prefix
+ *  data:). Mengembalikan {pass, score, reason}. */
+export async function reviewImageVision(
+  candidateB64: string,
+  baseB64: string | null,
+  context: string,
+): Promise<{ pass: boolean; score: number; reason: string }> {
+  const content: unknown[] = [
+    { type: "text", text: `Konteks: ${context}\n\nNilai GAMBAR HASIL terhadap GAMBAR DASAR (bila ada) dan konteks di atas.` },
+  ];
+  if (baseB64) {
+    content.push({ type: "image_url", image_url: { url: `data:image/png;base64,${baseB64}` } });
+  }
+  content.push({ type: "image_url", image_url: { url: `data:image/png;base64,${candidateB64}` } });
+  const data = (await openaiFetch("/chat/completions", {
+    model: "gpt-4.1",
+    messages: [
+      { role: "system", content: REVIEW_SYSTEM },
+      { role: "user", content },
+    ],
+    response_format: { type: "json_object" },
+  })) as { choices?: { message?: { content?: string } }[] };
+  const raw = data.choices?.[0]?.message?.content ?? "";
+  try {
+    const parsed = JSON.parse(raw) as { pass?: unknown; score?: unknown; reason?: unknown };
+    if (typeof parsed.pass !== "boolean" || typeof parsed.score !== "number") {
+      throw new Error("format review tidak valid");
+    }
+    return {
+      pass: parsed.pass,
+      score: Math.max(0, Math.min(100, Math.round(parsed.score))),
+      reason: typeof parsed.reason === "string" && parsed.reason.trim() ? parsed.reason.trim() : "tanpa alasan",
+    };
+  } catch {
+    return { pass: false, score: 0, reason: "Hasil review visual tidak bisa dibaca (bukan JSON valid)" };
+  }
 }
 
 const TIMESHEET_SYSTEM = `Kamu menulis timing dialog dan subtitle untuk animasi cel (gaya anime, lip-sync) dalam JSON.

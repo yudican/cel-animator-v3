@@ -106,6 +106,15 @@ export function isPoseId(v: unknown): v is PoseId {
   return typeof v === "string" && (POSE_LIST as string[]).includes(v);
 }
 
+/** Klasifikasi + tingkat keyakinan. "key" dari aturan default (tidak ada
+ *  kata kunci yang cocok) berarti TIDAK yakin — LLM boleh jadi penengah
+ *  bila tersedia; "key" yang yakin tidak pernah terjadi lewat jalur ini
+ *  karena aturan default adalah satu-satunya jalan ke "key". */
+export function classifyPoseDetailed(text: string): { pose: PoseId; confident: boolean } {
+  const pose = classifyPose(text);
+  return { pose, confident: pose !== "key" };
+}
+
 /** Nama file in-between yang dicari di library saat pose berubah dari
  *  `from` ke `to` (pola Manzai: ib_<kode>_<33|67>). `char` = nama tokoh
  *  huruf kecil. Dua file (33 dan 67) dipakai bergantian selama jendela

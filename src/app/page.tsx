@@ -25,6 +25,7 @@ import ActorPanel from "@/components/ActorPanel";
 import MaterialPanel from "@/components/MaterialPanel";
 import AgentEditorPanel from "@/components/AgentEditorPanel";
 import LibraryPanel from "@/components/LibraryPanel";
+import StudioAgentsPanel from "@/components/StudioAgentsPanel";
 import { Sec, ToastHost, notify } from "@/components/ui";
 import {
   blankScene,
@@ -478,6 +479,9 @@ export default function StudioPage() {
 
       {/* Produksi — panel tambahan di bawah layar utama (bukan bagian artefak). */}
       <section style={{ gridColumn: "1 / -1", display: "flex", flexDirection: "column", gap: 10 }} aria-label="Produksi">
+        <Sec title="Agen Studio" sub="orkestrator: perencana → penjaga → generator → penilai → timesheet">
+          <StudioAgentsPanel keyConfigured={keyConfigured} />
+        </Sec>
         <Sec title="Agent Editor" sub="naskah → rencana shot → gambar → timesheet → scene baru">
           <AgentEditorPanel keyConfigured={keyConfigured} imageModel={imageModel} onApplyPlan={applyAgentPlan} />
         </Sec>
